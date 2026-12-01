@@ -20,6 +20,33 @@ bound holds for every shape, phase and duration and for any number of bus modes,
 inequalities (3) of the Setting. For the loss ratio of an IBM link ($\kappa/\gamma=4.2$) the best pulses found by
 optimal control lie within $4$–$12\%$ of it (Figure 1). Machine-checked in Isabelle (\texttt{loss\_floor}), for
 derivatives outside a countable set.</p><a class="next" href="#s3">next ↓</a></section><section class="lm-card screen" id="s3"><h2>🛠️ How it is proved <span class="n">3 / 5</span></h2><h2>What the paper contributes</h2>
+<div class="paper-video" id="paper-video" style="margin:1rem 0">
+<div style="margin-top:.8rem">
+<p><label for="paper-video-language"><b>Language / Idioma:</b></label>
+<select id="paper-video-language" aria-label="Video language / Idioma del vídeo" style="font:inherit;padding:.35rem .5rem;margin-left:.4rem;border-radius:6px"><option value="en" selected>English</option><option value="es">Español</option></select></p>
+<video controls playsinline preload="none" poster="https://huggingface.co/datasets/karlexmarin/research-videos/resolve/main/fisica/computacion-cuantica/relevo-cuantico/poster.jpg" data-src-es="https://huggingface.co/datasets/karlexmarin/research-videos/resolve/main/fisica/computacion-cuantica/relevo-cuantico/quantum-relay_full_es_web.mp4" data-src-en="https://huggingface.co/datasets/karlexmarin/research-videos/resolve/main/fisica/computacion-cuantica/relevo-cuantico/quantum-relay_full_en_web.mp4" data-poster-es="https://huggingface.co/datasets/karlexmarin/research-videos/resolve/main/fisica/computacion-cuantica/relevo-cuantico/poster.jpg" data-poster-en="https://huggingface.co/datasets/karlexmarin/research-videos/resolve/main/fisica/computacion-cuantica/relevo-cuantico/poster.jpg" style="display:block;width:100%;max-width:900px;aspect-ratio:16/9;background:#101828" aria-label="Vídeo del paper / Paper video">
+<source src="https://huggingface.co/datasets/karlexmarin/research-videos/resolve/main/fisica/computacion-cuantica/relevo-cuantico/quantum-relay_full_en_web.mp4" type="video/mp4">
+Your browser does not support video playback. / Tu navegador no admite vídeo.
+</video>
+<p><a href="https://huggingface.co/datasets/karlexmarin/research-videos/blob/main/fisica/computacion-cuantica/relevo-cuantico/quantum-relay_full_bilingual.mp4">Open bilingual file on Hugging Face / Abrir archivo bilingüe en Hugging Face</a> · <a href="https://www.youtube.com/watch?v=PJccYgYrPHU">Watch on YouTube / Ver en YouTube</a></p>
+</div>
+<script>
+(function () {
+  const root = document.currentScript.closest('.paper-video');
+  const video = root.querySelector('video');
+  const source = video.querySelector('source');
+  const select = root.querySelector('select');
+  function choose(lang) {
+    video.pause();
+    source.src = lang === 'es' ? video.dataset.srcEs : video.dataset.srcEn;
+    video.poster = lang === 'es' ? video.dataset.posterEs : video.dataset.posterEn;
+    video.load();
+    select.value = lang;
+  }
+  select.addEventListener('change', function () { choose(select.value); });
+})();
+</script>
+</div>
 <p>A qubit hands its state to another qubit through a lossy bus (a resonator, a waveguide or a cable mode), with each
 coupler bounded by $G$. The paper gives error floors that hold for <em>every</em> control pulse, every duration and any
 number of bus modes, and applies them to IBM’s meter-scale interconnect.</p>
@@ -71,8 +98,16 @@ against measured errors $11$–$16$ times larger; which hardware change lowers t
   function start(){
     apply();
     var due = null;
-    new MutationObserver(function () {
-      if (due === null) due = setTimeout(function () { due = null; apply(); }, 300);
+    // 24-nov: los cambios DENTRO de una figura viva (3D, niveles, svg, canvas) no cuentan: una figura que se repinta en
+    // cada fotograma relanzaba apply() sobre toda la página cada 300 ms (dilogarithm-clock: Chrome sin ventana no
+    // terminaba nunca y el navegador gastaba CPU sin parar)
+    var FIG = '.l3, .lv, .lm-3d, svg, canvas';
+    new MutationObserver(function (records) {
+      var fuera = records.some(function (r) {
+        var t = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+        return !(t && t.closest && t.closest(FIG));
+      });
+      if (fuera && due === null) due = setTimeout(function () { due = null; apply(); }, 300);
     }).observe(document.body, {childList: true, subtree: true});
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
