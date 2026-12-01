@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<title>Dependency graph</title>
+<meta content="plasTeX" name="generator"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="styles/theme-blue.css" rel="stylesheet"/>
+<link href="styles/dep_graph.css" rel="stylesheet"/>
+<script type="text/x-mathjax-config">
+  
+    MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+  
+  </script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" type="text/javascript"> </script>
+<link href="styles/extra_styles.css" rel="stylesheet"/>
+<link data-lm="pdf-css" href="../lemmario-assets/pdf-css.css" rel="stylesheet"/><script data-lm="pc-embed" src="../lemmario-assets/pc-embed.js"></script>
+<link data-lm="pc-embed-css" href="../lemmario-assets/pc-embed-css.css" rel="stylesheet"/>
+<link data-lm="pc-head-css" href="../lemmario-assets/pc-head-css.css" rel="stylesheet"/></head>
+<body><svg aria-hidden="true" id="lm-icons" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="icon-cross" viewbox="0 0 32 32">
+<title>cross</title>
+<path class="path1" d="M31.708 25.708c-0-0-0-0-0-0l-9.708-9.708 9.708-9.708c0-0 0-0 0-0 0.105-0.105 0.18-0.227 0.229-0.357 0.133-0.356 0.057-0.771-0.229-1.057l-4.586-4.586c-0.286-0.286-0.702-0.361-1.057-0.229-0.13 0.048-0.252 0.124-0.357 0.228 0 0-0 0-0 0l-9.708 9.708-9.708-9.708c-0-0-0-0-0-0-0.105-0.104-0.227-0.18-0.357-0.228-0.356-0.133-0.771-0.057-1.057 0.229l-4.586 4.586c-0.286 0.286-0.361 0.702-0.229 1.057 0.049 0.13 0.124 0.252 0.229 0.357 0 0 0 0 0 0l9.708 9.708-9.708 9.708c-0 0-0 0-0 0-0.104 0.105-0.18 0.227-0.229 0.357-0.133 0.355-0.057 0.771 0.229 1.057l4.586 4.586c0.286 0.286 0.702 0.361 1.057 0.229 0.13-0.049 0.252-0.124 0.357-0.229 0-0 0-0 0-0l9.708-9.708 9.708 9.708c0 0 0 0 0 0 0.105 0.105 0.227 0.18 0.357 0.229 0.356 0.133 0.771 0.057 1.057-0.229l4.586-4.586c0.286-0.286 0.362-0.702 0.229-1.057-0.049-0.13-0.124-0.252-0.229-0.357z"></path>
+</symbol></defs></svg>
+<header>
+<a class="toc" href="index.html">Home</a>
+<h1 id="doc_title">Dependencies</h1>
+<nav class="pc-links" style="display:flex;gap:.9em;font-size:.95em"><a href="index.html">📘 Blueprint</a><a href="tour.html">📱 In 5 screens</a><a href="mapa.html">🗺️ Map</a><a href="pdf.html">📕 PDF</a><a class="on" href="dep_graph_document.html">🕸️ Graph</a><a href="referee.html">🔎 Referee</a><a class="lm-help" href="guide.html" title="How to use this site">❓ How to use</a></nav></header>
+<div class="wrapper">
+<div class="content">
+<div id="Legend">
+<span class="title" id="legend_title">Legend
+    <div class="btn">
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+</div></span>
+<dl class="legend">
+<dt>Boxes</dt><dd>definitions</dd>
+<dt>Ellipses</dt><dd>theorems and lemmas</dd>
+<dt>Blue border</dt><dd>the <em>statement</em> of this result is ready to be formalized; all prerequisites are done</dd>
+<dt>Orange border</dt><dd>the <em>statement</em> of this result is not ready to be formalized; the blueprint needs more work</dd>
+<dt>Blue background</dt><dd>the <em>proof</em> of this result is ready to be formalized; all prerequisites are done</dd>
+<dt>Green border</dt><dd>the <em>statement</em> of this result is formalized</dd>
+<dt>Green background</dt><dd>the <em>proof</em> of this result is formalized</dd>
+<dt>Dark green background</dt><dd>the <em>proof</em> of this result and all its ancestors are formalized</dd>
+<dt>Dark green border</dt><dd>this is in Mathlib</dd>
+</dl>
+</div>
+<div id="graph"></div>
+<div id="statements">
+<div class="dep-modal-container" id="lem:length_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="lem:length" style="display: none">
+<div class="thm_thmheading">
+<span class="lemma_thmcaption">
+      Lemma
+      </span>
+<span class="lemma_thmlabel">5</span></div>
+<div class="thm_thmcontent"><p>   Uniformly for \(\theta \) in any compact \(J\subset (0,\infty )\), </p>
+<div class="displaymath" id="a0000000043">
+  \[  (b+2\theta )A_{2,b}(\theta ) =bU_1(\theta )+\frac b3U_2(\theta )+O_J(1).  \]
+</div>
+</div>
+<a class="latex_link" href="index.html#lem:length">LaTeX</a>
+<a class="lean_link lean_decl" href="https://github.com/karlesmarin/formalizations/blob/43f3a47aecb754ad89644f0265b6288dc990c120/Formalizations/Combinatorics/Caballero/AngularPhase2.lean#L1550" rel="noopener" target="_blank">Lean</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="lem:phases_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="lem:phases" style="display: none">
+<div class="thm_thmheading">
+<span class="lemma_thmcaption">
+      Lemma
+      </span>
+<span class="lemma_thmlabel">3</span></div>
+<div class="thm_thmcontent"><p>  \(U_1\) and \(U_2\) are continuous and vanish outside \([0,1]\). For every real \(\theta \), </p>
+<div class="displaymath" id="a0000000028">
+  \[  U_2(\theta )=U_1(1-\theta ).  \]
+</div>
+<p> The entire phase table is therefore determined by </p>
+<div class="displaymath" id="a0000000029">
+  \[  \begin{array}{c|rrrr} \theta &amp; [0,\frac14]&amp; [\frac14,\frac13]&amp; [\frac13,\frac12]&amp; [\frac12,1]\\ \hline U_1(\theta )&amp; 2\theta &amp; 6\theta -1&amp; 3-6\theta &amp; 0 \end{array}  \]
+</div>
+<p> The union of the breakpoints of \(U_1\) and \(U_2\) in \([0,1]\), including the support endpoints, is the Farey sequence of order four: </p>
+<div class="displaymath" id="a0000000030">
+  \[  \mathcal F_4=\left\{ 0,\frac14,\frac13,\frac12, \frac23,\frac34,1\right\} .  \]
+</div>
+<p> At the generating slopes, </p>
+<div class="displaymath" id="a0000000031">
+  \[  U_1(1/3)=U_2(2/3)=1, \qquad U_1(2/3)=U_2(1/3)=0.  \]
+</div>
+</div>
+<a class="latex_link" href="index.html#lem:phases">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/43f3a47aecb754ad89644f0265b6288dc990c120/Formalizations/Combinatorics/Caballero/AngularPhaseLemma.lean#L170" rel="noopener" target="_blank">CaballeroPhaseLemma.phases</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/43f3a47aecb754ad89644f0265b6288dc990c120/Formalizations/Combinatorics/Caballero/AngularPhaseTable.lean#L489" rel="noopener" target="_blank">CaballeroPhaseTable.fases_continuas</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="prop:peaks_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="prop:peaks" style="display: none">
+<div class="thm_thmheading">
+<span class="proposition_thmcaption">
+      Proposition
+      </span>
+<span class="proposition_thmlabel">6</span></div>
+<div class="thm_thmcontent"><p>  For every integer \(b\ge 3\), </p>
+<div class="displaymath" id="a0000000048">
+  \[  \begin{aligned}  A_{2,b}(1/3)&amp; =\frac{3b+1}{3b+2} =1-\frac1{3b+2},\\ A_{2,b}(2/3)&amp; =\frac{b+3}{3b+4} =\frac13+\frac5{9b+12}. \end{aligned}  \]
+</div>
+</div>
+<a class="latex_link" href="index.html#prop:peaks">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/43f3a47aecb754ad89644f0265b6288dc990c120/Formalizations/Combinatorics/Caballero/AngularPeaks.lean#L501" rel="noopener" target="_blank">CaballeroPeaks.pico_un_tercio_condicional</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/43f3a47aecb754ad89644f0265b6288dc990c120/Formalizations/Combinatorics/Caballero/AngularPeaks.lean#L377" rel="noopener" target="_blank">CaballeroPeaks.pico_dos_tercios_condicional</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="thm:diagonal_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="thm:diagonal" style="display: none">
+<div class="thm_thmheading">
+<span class="theorem_thmcaption">
+      Theorem
+      </span>
+<span class="theorem_thmlabel">7</span></div>
+<div class="thm_thmcontent"><p>  For every \(b\ge 1\), every cell meeting the line \(\{ (\Lambda ,1):\Lambda {\gt}0\} \) has a singleton fibre. In particular \(A_{2,b}(1)=0\) exactly, not merely in the limit. </p>
+</div>
+<a class="latex_link" href="index.html#thm:diagonal">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/43f3a47aecb754ad89644f0265b6288dc990c120/Formalizations/Combinatorics/Caballero/AngularDiagonal.lean#L159" rel="noopener" target="_blank">CaballeroDiagonal.diagonal</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/43f3a47aecb754ad89644f0265b6288dc990c120/Formalizations/Combinatorics/Caballero/AngularDiagonal.lean#L134" rel="noopener" target="_blank">CaballeroDiagonal.diagonal_pequena</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="thm:exact_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="thm:exact" style="display: none">
+<div class="thm_thmheading">
+<span class="theorem_thmcaption">
+      Theorem
+      </span>
+<span class="theorem_thmlabel">1</span><span class="theorem_thmtitle"><a href="https://karlesmarin.github.io/blueprints/dyck-divisors-profile/index.html#thm:exact">Exact finite-section profile</a></span></div>
+<div class="thm_thmcontent"><p>    Let \(0{\lt}\theta \le 1\) and let \(b\) be an integer with \(b\ge 12\theta +18\). With \((\varepsilon _0,\varepsilon _1,\varepsilon _2)=(0,1,5)\), </p>
+<div class="displaymath" id="a0000000013">
+  \[  L_b(\theta )=bF_2(\theta )+\kappa (\theta ) +\frac{\varepsilon _{b\bmod 3}}3\, \delta (\theta ).  \]
+</div>
+<p> The residue correction is nonzero exactly when \(2/3{\lt}\theta {\lt}1\) and \(b\not\equiv 0\pmod3\). </p>
+</div>
+<a class="latex_link" href="index.html#thm:exact">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/43f3a47aecb754ad89644f0265b6288dc990c120/Formalizations/Combinatorics/Caballero/AngularPaper3Final.lean#L39" rel="noopener" target="_blank">CaballeroPaper3Final.exact_profile_final</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/43f3a47aecb754ad89644f0265b6288dc990c120/Formalizations/Combinatorics/Caballero/AngularExact.lean#L1310" rel="noopener" target="_blank">CaballeroExact.base_54</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="thm:profile_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="thm:profile" style="display: none">
+<div class="thm_thmheading">
+<span class="corollary_thmcaption">
+      Corollary
+      </span>
+<span class="corollary_thmlabel">2</span></div>
+<div class="thm_thmcontent"><p>   For every compact interval \(J\subset (0,\infty )\), </p>
+<div class="displaymath" id="a0000000018">
+  \[  \sup _{\theta \in J}|A_{2,b}(\theta )-F_2(\theta )|=O_J(b^{-1}).  \]
+</div>
+<p> In particular, \(F_2(1/3)=1\), \(F_2(2/3)=1/3\), and \(\int _0^\infty F_2(\theta )\, d\theta =5/18\). For \(I=[7/50,69/10]\), </p>
+<div class="displaymath" id="a0000000019">
+  \[  \frac1{|I|}\int _I A_{2,b}(\theta )\, d\theta =\frac{5809}{152100}+O(b^{-1}).  \]
+</div>
+</div>
+<a class="latex_link" href="index.html#thm:profile">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/43f3a47aecb754ad89644f0265b6288dc990c120/Formalizations/Combinatorics/Caballero/AngularPhase2.lean#L1721" rel="noopener" target="_blank">CaballeroFase2.integral_F2</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/43f3a47aecb754ad89644f0265b6288dc990c120/Formalizations/Combinatorics/Caballero/AngularPaper3Final.lean#L51" rel="noopener" target="_blank">CaballeroPaper3Final.perfil_uniforme_final</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/43f3a47aecb754ad89644f0265b6288dc990c120/Formalizations/Combinatorics/Caballero/AngularPaper3Final.lean#L59" rel="noopener" target="_blank">CaballeroPaper3Final.media_perfil_final</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/43f3a47aecb754ad89644f0265b6288dc990c120/Formalizations/Combinatorics/Caballero/AngularExact.lean#L281" rel="noopener" target="_blank">CaballeroExact.control_peak_values</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="thm:step_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="thm:step" style="display: none">
+<div class="thm_thmheading">
+<span class="theorem_thmcaption">
+      Theorem
+      </span>
+<span class="theorem_thmlabel">4</span><span class="theorem_thmtitle"><a href="https://karlesmarin.github.io/blueprints/dyck-divisors-profile/index.html#thm:step">Three-step law</a></span></div>
+<div class="thm_thmcontent"><p>    For every \(\theta {\gt}0\) and integer \(b\ge 12\theta +18\), </p>
+<div class="displaymath" id="a0000000038">
+  \[  L_{b+3}(\theta )-L_b(\theta ) =3U_1(\theta )+U_2(\theta )=3F_2(\theta ).  \]
+</div>
+</div>
+<a class="latex_link" href="index.html#thm:step">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/43f3a47aecb754ad89644f0265b6288dc990c120/Formalizations/Combinatorics/Caballero/AngularThreeStep.lean#L108" rel="noopener" target="_blank">CaballeroExact.three_step</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/43f3a47aecb754ad89644f0265b6288dc990c120/Formalizations/Combinatorics/Caballero/AngularStepPartition.lean#L141" rel="noopener" target="_blank">CaballeroStepPartition.new_partition</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/43f3a47aecb754ad89644f0265b6288dc990c120/Formalizations/Combinatorics/Caballero/AngularSectionTransport.lean#L106" rel="noopener" target="_blank">CaballeroSectionTransport.region_word</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/43f3a47aecb754ad89644f0265b6288dc990c120/Formalizations/Combinatorics/Caballero/AngularListStability.lean#L275" rel="noopener" target="_blank">CaballeroListStability.estabilidad</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/43f3a47aecb754ad89644f0265b6288dc990c120/Formalizations/Combinatorics/Caballero/AngularGapPatterns.lean#L85" rel="noopener" target="_blank">CaballeroGapPatterns.gap_iff</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/43f3a47aecb754ad89644f0265b6288dc990c120/Formalizations/Combinatorics/Caballero/AngularPhaseFiber.lean#L75" rel="noopener" target="_blank">CaballeroPhaseFiber.volume_phase_fiber</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/43f3a47aecb754ad89644f0265b6288dc990c120/Formalizations/Combinatorics/Caballero/AngularPhaseMass.lean#L142" rel="noopener" target="_blank">CaballeroPhaseMass.phase_sum</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div> <!-- content -->
+</div> <!-- wrapper -->
+<script src="js/jquery.min.js" type="text/javascript"></script>
+<script src="js/d3.min.js"></script>
+<script src="js/hpcc.min.js"></script>
+<script src="js/d3-graphviz.js"></script>
+<script type="text/javascript">
+const graphContainer = d3.select("#graph");
+const width = graphContainer.node().clientWidth;
+const height = graphContainer.node().clientHeight;
+
+
+graphContainer.graphviz({useWorker: true})
+    .width(width)
+    .height(height)
+    .fit(true)
+    .renderDot(`strict digraph "" {	graph [bgcolor=transparent];	node [label="\N",		penwidth=1.8	];	edge [arrowhead=vee];	"prop:peaks"	[color=green,		fillcolor="#1CAC78",		label=peaks,		shape=ellipse,		style=filled];	"thm:exact"	[color=green,		fillcolor="#1CAC78",		label=exact,		shape=ellipse,		style=filled];	"thm:diagonal"	[color=green,		fillcolor="#1CAC78",		label=diagonal,		shape=ellipse,		style=filled];	"thm:profile"	[color=green,		fillcolor="#1CAC78",		label=profile,		shape=ellipse,		style=filled];	"lem:phases"	[color=green,		fillcolor="#1CAC78",		label=phases,		shape=ellipse,		style=filled];	"lem:length"	[color=green,		fillcolor="#1CAC78",		label=length,		shape=ellipse,		style=filled];	"lem:phases" -> "lem:length"	[style=dashed];	"thm:step"	[color=green,		fillcolor="#1CAC78",		label=step,		shape=ellipse,		style=filled];	"lem:phases" -> "thm:step"	[style=dashed];	"lem:length" -> "thm:profile"	[style=dashed];	"thm:step" -> "thm:exact"	[style=dashed];	"thm:step" -> "thm:profile"	[style=dashed];}`)
+    .on("end", interactive);
+
+latexLabelEscaper = function(label) {
+  return label.replace(/\./g, '\\.').replace(/:/g, '\\:')
+}
+
+clickNode = function() {
+  $("#statements div").hide()
+  var node_id = $('text', this).text();
+  $('.thm').hide();
+  $('#'+latexLabelEscaper(node_id)).show().children().show();
+}
+function interactive() {
+    $("span#legend_title").on("click", function () {
+           $(this).siblings('dl').toggle();
+        })
+
+    d3.selectAll('.node')
+        .attr('pointer-events', 'fill')
+        .on('click', function () {
+           var title = d3.select(this).selectAll('title').text().trim();
+           $('#statements > div').hide()
+           $('.thm').hide();
+           $('#'+latexLabelEscaper(title)+'_modal').show().children().show().children().show();
+           $('#statements').show()
+        });
+
+    d3.selectAll('.dep-closebtn').on('click', function() {
+        var modal =
+            d3.select(this).node().parentNode.parentNode.parentNode ;
+        d3.select(modal).style('display', 'none');
+    });
+}
+
+</script>
+<div id="lm-static-graph" style="display:none;padding:1em;overflow:auto"><p style="font:13px Arial,sans-serif;color:#555">Static copy of the dependency graph (this page is open as a local file, where the interactive graph cannot load).</p><svg height="188pt" viewbox="0.00 0.00 264.00 188.00" width="264pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" id="graph0" transform="scale(1 1) rotate(0) translate(4 184)">
+<!-- prop:peaks -->
+<g class="node" id="node1">
+<title>prop:peaks</title>
+<ellipse cx="31.9" cy="-162" fill="#1cac78" rx="31.9" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="31.9" xml:space="preserve" y="-156.95">peaks</text>
+</g>
+<!-- thm:exact -->
+<g class="node" id="node2">
+<title>thm:exact</title>
+<ellipse cx="160.9" cy="-18" fill="#1cac78" rx="30.37" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="160.9" xml:space="preserve" y="-12.95">exact</text>
+</g>
+<!-- thm:diagonal -->
+<g class="node" id="node3">
+<title>thm:diagonal</title>
+<ellipse cx="212.9" cy="-162" fill="#1cac78" rx="42.65" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="212.9" xml:space="preserve" y="-156.95">diagonal</text>
+</g>
+<!-- thm:profile -->
+<g class="node" id="node4">
+<title>thm:profile</title>
+<ellipse cx="76.9" cy="-18" fill="#1cac78" rx="35.49" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="76.9" xml:space="preserve" y="-12.95">profile</text>
+</g>
+<!-- lem:phases -->
+<g class="node" id="node5">
+<title>lem:phases</title>
+<ellipse cx="116.9" cy="-162" fill="#1cac78" rx="35.49" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="116.9" xml:space="preserve" y="-156.95">phases</text>
+</g>
+<!-- lem:length -->
+<g class="node" id="node6">
+<title>lem:length</title>
+<ellipse cx="76.9" cy="-90" fill="#1cac78" rx="33.95" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="76.9" xml:space="preserve" y="-84.95">length</text>
+</g>
+<!-- lem:phases&#45;&gt;lem:length -->
+<g class="edge" id="edge1">
+<title>lem:phases-&gt;lem:length</title>
+<path d="M107.22,-144.05C102.65,-136.06 97.09,-126.33 91.99,-117.4" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="87.1,-108.85 95.97,-115.3 88.98,-112.13 92.06,-117.53 92.06,-117.53 92.06,-117.53 88.98,-112.13 88.16,-119.76 87.1,-108.85" stroke="black"></polygon>
+</g>
+<!-- thm:step -->
+<g class="node" id="node7">
+<title>thm:step</title>
+<ellipse cx="155.9" cy="-90" fill="#1cac78" rx="27" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="155.9" xml:space="preserve" y="-84.95">step</text>
+</g>
+<!-- lem:phases&#45;&gt;thm:step -->
+<g class="edge" id="edge2">
+<title>lem:phases-&gt;thm:step</title>
+<path d="M126.34,-144.05C130.8,-136.06 136.22,-126.33 141.19,-117.4" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="145.96,-108.85 145.02,-119.78 144.11,-112.16 141.09,-117.59 141.09,-117.59 141.09,-117.59 144.11,-112.16 137.16,-115.4 145.96,-108.85" stroke="black"></polygon>
+</g>
+<!-- lem:length&#45;&gt;thm:profile -->
+<g class="edge" id="edge3">
+<title>lem:length-&gt;thm:profile</title>
+<path d="M76.9,-71.34C76.9,-64.07 76.9,-55.47 76.9,-47.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="76.9,-37.63 81.4,-47.63 76.9,-41.42 76.9,-47.63 76.9,-47.63 76.9,-47.63 76.9,-41.42 72.4,-47.63 76.9,-37.63" stroke="black"></polygon>
+</g>
+<!-- thm:step&#45;&gt;thm:exact -->
+<g class="edge" id="edge4">
+<title>thm:step-&gt;thm:exact</title>
+<path d="M157.16,-71.34C157.68,-64.07 158.3,-55.47 158.88,-47.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="159.57,-37.63 163.35,-47.93 159.3,-41.4 158.86,-47.61 158.86,-47.61 158.86,-47.61 159.3,-41.4 154.37,-47.29 159.57,-37.63" stroke="black"></polygon>
+</g>
+<!-- thm:step&#45;&gt;thm:profile -->
+<g class="edge" id="edge5">
+<title>thm:step-&gt;thm:profile</title>
+<path d="M139.92,-74.83C129.15,-65.29 114.71,-52.5 102.37,-41.57" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="95.15,-35.17 105.62,-38.43 97.98,-37.68 102.63,-41.8 102.63,-41.8 102.63,-41.8 97.98,-37.68 99.65,-45.17 95.15,-35.17" stroke="black"></polygon>
+</g>
+</g>
+</svg>
+</div>
+<script>
+(function () {
+  if (location.protocol !== 'file:') return;
+  function swap() {
+    var g = document.getElementById('graph'), s = document.getElementById('lm-static-graph');
+    if (g) g.style.display = 'none';
+    if (s) s.style.display = 'block';
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', swap); else swap();
+})();
+</script>
+<script id="lm-tooltips">
+(function(){
+  var RULES = [["a[href$=\"index.html\"]:not([href*=\"#\"])", "The blueprint: every statement of the paper, with its proof"], ["a[href$=\"mapa.html\"]", "The whole paper on one page: main results, tools and what they serve"], ["a[href$=\"pdf.html\"]", "The paper itself, as a PDF (English or Español)"], ["a[href$=\"dep_graph_document.html\"]", "The graph of all the statements and their dependencies"], ["a[download]", "Download the PDF of the paper"], ["a.libbtn", "All the papers: the library of blueprints"], ["button[data-v=\"paper\"]", "Statements and proofs, as in the paper"], ["button[data-v=\"explore\"]", "Adds explanations, figures, other mathematical languages and labs"], ["a[href$=\"completo/index.html\"], a.lm-completo", "The whole paper: every section, its prose and every statement"], ["a[href$=\"../index.html\"]", "Back to the blueprint (the statements and how they depend on each other)"], ["a[href$=\"tour.html\"]", "The paper in five short screens: the result, in words, how it is proved, what is checked, where to try it"], ["a[href$=\"referee.html\"]", "What a referee has to check by hand: every statement with what supports it"], ["#showmore-minus", "Fold every block of the page (proofs, evidence, figures)"], ["#showmore-plus", "Unfold every block of the page"], ["nav.prev_up_next a", "Back to the start of the blueprint"], ["a.icon:has(svg.icon-cogs)", "Go to the proof"], ["button.modal:has(svg.icon-mindmap)", "Its dependencies: what this statement uses and where it is used"], [".closebtn, .dep-closebtn", "Close"], ["a.icon", "Link to this statement"], ["nav.toc a, nav.pc-toc a", "Read this part of the paper"], ["button.modal.lean", "The parts of this statement checked in Lean, with the code"], [".lean_decl, a.lean_decl", "Open the Lean code of this declaration"], ["a.bib-search", "Search for this reference online"], ["summary", null], ["button.lm-run", "Run the computation with these values"], [".lm-ex button", "Fill in this example and run it"], ["button.lm-goto", "Go to the figure, drawn with these values"], ["button.lm-figlink", "Open the lab of this figure: your own values and the exact results"], ["button.lm-figtoggle", "Show or hide the static figure of the paper"], [".lv-tabs button", "Show this panel of the figure"], [".lv-bar input, .l3-bar input", "Move the slider: the figure follows"], ["a.lm-tourbtn", "A guided tour of this page"], ["a[href*=\"doi.org\"], a[href^=\"doi:\"]", "Open the reference (DOI)"], ["a[href*=\"arxiv.org\"]", "Open the reference on arXiv"], ["a.show", "Show this on the page"]], SUMMARY = [["🛡️", "What was checked besides the written proof, and how far"], ["🖼️", "Show the figure"], ["🧪", "Open the lab: run the computation in your browser"], ["📐", "The definitions this statement uses, copied from the paper"], ["🗺️", "The map of the results"], ["🔎", "Show more"]], NAMES = {"thm:exact": "Theorem 1 — \\bp{thm:exact}{Exact finite-section profile}", "thm:profile": "Corollary 2", "lem:phases": "Lemma 3", "thm:step": "Theorem 4 — \\bp{thm:step}{Three-step law}", "lem:length": "Lemma 5", "prop:peaks": "Proposition 6", "thm:diagonal": "Theorem 7"};
+  function label(a){
+    var h = a.getAttribute('href') || '';
+    var k = h.indexOf('#'); if (k < 0) return null;
+    var id = decodeURIComponent(h.slice(k + 1).split('&')[0]);
+    if (NAMES[id]) return NAMES[id];
+    if (h.charAt(0) !== '#') return null;
+    var t = document.getElementById(id);  // a citation: its entry in the bibliography
+    if (t && /bib|ref/i.test((t.className || '') + ' ' + (t.parentElement && t.parentElement.className || ''))) {
+      var s = (t.closest('li, dd, p') || t).textContent.replace(/\s+/g, ' ').trim();
+      return s.length > 180 ? s.slice(0, 177) + '…' : s;
+    }
+    return null;
+  }
+  function apply(){
+    RULES.forEach(function (r) {
+      if (!r[1]) return;
+      document.querySelectorAll(r[0]).forEach(function (e) { if (!e.getAttribute('title')) e.setAttribute('title', r[1]); });
+    });
+    document.querySelectorAll('summary').forEach(function (e) {
+      if (e.getAttribute('title')) return;
+      var t = e.textContent.trim();
+      for (var i = 0; i < SUMMARY.length; i++) if (t.indexOf(SUMMARY[i][0]) === 0) { e.setAttribute('title', SUMMARY[i][1]); return; }
+    });
+    document.querySelectorAll('a[href*="#"]').forEach(function (a) {
+      if (a.getAttribute('title') || a.closest('svg')) return;
+      var t = label(a); if (t) a.setAttribute('title', t);
+    });
+  }
+  function start(){
+    apply();
+    var due = null;
+    // 24-nov: los cambios DENTRO de una figura viva (3D, niveles, svg, canvas) no cuentan: una figura que se repinta en
+    // cada fotograma relanzaba apply() sobre toda la página cada 300 ms (dilogarithm-clock: Chrome sin ventana no
+    // terminaba nunca y el navegador gastaba CPU sin parar)
+    var FIG = '.l3, .lv, .lm-3d, svg, canvas';
+    new MutationObserver(function (records) {
+      var fuera = records.some(function (r) {
+        var t = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+        return !(t && t.closest && t.closest(FIG));
+      });
+      if (fuera && due === null) due = setTimeout(function () { due = null; apply(); }, 300);
+    }).observe(document.body, {childList: true, subtree: true});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<script data-lm="lm-notranslate" src="../lemmario-assets/lm-notranslate.js"></script>
+</body>
+</html>
