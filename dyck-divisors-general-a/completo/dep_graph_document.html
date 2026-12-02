@@ -1,0 +1,1067 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<title>Dependency graph</title>
+<meta content="plasTeX" name="generator"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="styles/theme-blue.css" rel="stylesheet"/>
+<link href="styles/dep_graph.css" rel="stylesheet"/>
+<script type="text/x-mathjax-config">
+  
+    MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+  
+  </script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" type="text/javascript"> </script>
+<link href="styles/extra_styles.css" rel="stylesheet"/>
+<link data-lm="pdf-css" href="../../lemmario-assets/pdf-css.css" rel="stylesheet"/><script data-lm="pc-embed" src="../../lemmario-assets/pc-embed.js"></script>
+<link data-lm="pc-embed-css" href="../../lemmario-assets/pc-embed-css.css" rel="stylesheet"/>
+<link data-lm="pc-head-css" href="../../lemmario-assets/pc-head-css.css" rel="stylesheet"/></head>
+<body><svg aria-hidden="true" id="lm-icons" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="icon-cross" viewbox="0 0 32 32">
+<title>cross</title>
+<path class="path1" d="M31.708 25.708c-0-0-0-0-0-0l-9.708-9.708 9.708-9.708c0-0 0-0 0-0 0.105-0.105 0.18-0.227 0.229-0.357 0.133-0.356 0.057-0.771-0.229-1.057l-4.586-4.586c-0.286-0.286-0.702-0.361-1.057-0.229-0.13 0.048-0.252 0.124-0.357 0.228 0 0-0 0-0 0l-9.708 9.708-9.708-9.708c-0-0-0-0-0-0-0.105-0.104-0.227-0.18-0.357-0.228-0.356-0.133-0.771-0.057-1.057 0.229l-4.586 4.586c-0.286 0.286-0.361 0.702-0.229 1.057 0.049 0.13 0.124 0.252 0.229 0.357 0 0 0 0 0 0l9.708 9.708-9.708 9.708c-0 0-0 0-0 0-0.104 0.105-0.18 0.227-0.229 0.357-0.133 0.355-0.057 0.771 0.229 1.057l4.586 4.586c0.286 0.286 0.702 0.361 1.057 0.229 0.13-0.049 0.252-0.124 0.357-0.229 0-0 0-0 0-0l9.708-9.708 9.708 9.708c0 0 0 0 0 0 0.105 0.105 0.227 0.18 0.357 0.229 0.356 0.133 0.771 0.057 1.057-0.229l4.586-4.586c0.286-0.286 0.362-0.702 0.229-1.057-0.049-0.13-0.124-0.252-0.229-0.357z"></path>
+</symbol></defs></svg>
+<header>
+<a class="toc" href="index.html">Home</a>
+<h1 id="doc_title">Dependencies</h1>
+<nav class="pc-links" style="display:flex;gap:.9em;font-size:.95em"><a href="index.html">📘 Blueprint</a><a href="tour.html">📱 In 5 screens</a><a href="mapa.html">🗺️ Map</a><a href="pdf.html">📕 PDF</a><a class="on" href="dep_graph_document.html">🕸️ Graph</a><a href="referee.html">🔎 Referee</a><a class="lm-help" href="guide.html" title="How to use this site">❓ How to use</a></nav></header>
+<div class="wrapper">
+<div class="content">
+<div id="Legend">
+<span class="title" id="legend_title">Legend
+    <div class="btn">
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+</div></span>
+<dl class="legend">
+<dt>Boxes</dt><dd>definitions</dd>
+<dt>Ellipses</dt><dd>theorems and lemmas</dd>
+<dt>Blue border</dt><dd>the <em>statement</em> of this result is ready to be formalized; all prerequisites are done</dd>
+<dt>Orange border</dt><dd>the <em>statement</em> of this result is not ready to be formalized; the blueprint needs more work</dd>
+<dt>Blue background</dt><dd>the <em>proof</em> of this result is ready to be formalized; all prerequisites are done</dd>
+<dt>Green border</dt><dd>the <em>statement</em> of this result is formalized</dd>
+<dt>Green background</dt><dd>the <em>proof</em> of this result is formalized</dd>
+<dt>Dark green background</dt><dd>the <em>proof</em> of this result and all its ancestors are formalized</dd>
+<dt>Dark green border</dt><dd>this is in Mathlib</dd>
+</dl>
+</div>
+<div id="graph"></div>
+<div id="statements">
+<div class="dep-modal-container" id="auto:remark-10_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="auto:remark-10" style="display: none">
+<div class="thm_thmheading">
+<span class="remark_thmcaption">
+      Remark
+      </span>
+<span class="remark_thmlabel">10</span></div>
+<div class="thm_thmcontent"><p>  Lemma <a href="index.html#lem:E1">8</a> uses no lower margin: the cells may reach \(c_{-a}=-1\). It does use \(v_{-a}\ge -1\), and this cannot be dropped on the partner’s side without changing the argument: the partners of \(G(b)\) and \(G(b+1)\) in Part III have \(c_{-2}=-b\). Lemma <a href="index.html#lem:E2">9</a> holds for floor forms of arbitrary slopes and needs no margin at all; the linear map \(v\mapsto (S_k(v))_k\) has an \(a\)-dimensional kernel, but no non-zero difference of two floor forms lies in it. </p>
+</div>
+<a class="latex_link" href="index.html#auto:remark-10">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="conj:K4_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="conj:K4" style="display: none">
+<div class="thm_thmheading">
+<span class="conjecture_thmcaption">
+      Conjecture
+      </span>
+<span class="conjecture_thmlabel">22</span><span class="conjecture_thmtitle">K4</span></div>
+<div class="thm_thmcontent"><p>  For every \(a\ge 2\), \(F_a\) exists, vanishes on \([2/a,\infty )\), and on \((0,2/a)\) vanishes exactly at \(\theta =1/j\) with \(a/2{\lt}j\le a\). </p>
+</div>
+<a class="latex_link" href="index.html#conj:K4">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="conj:K5_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="conj:K5" style="display: none">
+<div class="thm_thmheading">
+<span class="conjecture_thmcaption">
+      Conjecture
+      </span>
+<span class="conjecture_thmlabel">23</span><span class="conjecture_thmtitle">K5</span></div>
+<div class="thm_thmcontent"><p>  For every \(a\ge 2\) and \(\theta {\gt}0\) there is \(b_0\) with \(L_{b+a+1}(\theta )-L_b(\theta )=(a+1)F_a(\theta )\) for \(b\ge b_0\). </p>
+</div>
+<a class="latex_link" href="index.html#conj:K5">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="conj:K6_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="conj:K6" style="display: none">
+<div class="thm_thmheading">
+<span class="conjecture_thmcaption">
+      Conjecture
+      </span>
+<span class="conjecture_thmlabel">20</span><span class="conjecture_thmtitle">K6\('\)</span></div>
+<div class="thm_thmcontent"><p>  \(F_a(\frac2{a+1})=\frac1{a+1}\) for even \(a\) and \(F_a(\frac2{a+2})=\frac2{(a+1)(a+2)}\) for odd \(a\). </p>
+</div>
+<a class="latex_link" href="index.html#conj:K6">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="conj:K7_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="conj:K7" style="display: none">
+<div class="thm_thmheading">
+<span class="conjecture_thmcaption">
+      Conjecture
+      </span>
+<span class="conjecture_thmlabel">21</span><span class="conjecture_thmtitle">K7</span></div>
+<div class="thm_thmcontent"><p>  For every \(a\ge 3\) and every odd \(q\) with \(a+2\le q\le 2a-1\), \(F_a(\frac2q)=\frac2{q(a+1)}\). </p>
+</div>
+<a class="latex_link" href="index.html#conj:K7">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="cor:peak1_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="cor:peak1" style="display: none">
+<div class="thm_thmheading">
+<span class="corollary_thmcaption">
+      Corollary
+      </span>
+<span class="corollary_thmlabel">6</span><span class="corollary_thmtitle">first peak</span></div>
+<div class="thm_thmcontent"><p>    For every \(a\ge 2\), \(\lim _{b\to \infty }A_{a,b}\bigl(\frac1{a+1}\bigr)=1\). </p>
+</div>
+<a class="latex_link" href="index.html#cor:peak1">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularFirstPeak.lean#L50" rel="noopener" target="_blank">CaballeroFirstPeak.tendsto_ambProportion_first_peak</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularFirstPeak.lean#L39" rel="noopener" target="_blank">CaballeroFirstPeak.primaryPhase_first_peak</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="lem:band_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="lem:band" style="display: none">
+<div class="thm_thmheading">
+<span class="lemma_thmcaption">
+      Lemma
+      </span>
+<span class="lemma_thmlabel">13</span></div>
+<div class="thm_thmcontent"><p>   Let \(c\) be central. For every \(k\ge z_0\), \(|D(k)-z_0|\le m\), and the constant \(m\) cannot be lowered. </p>
+</div>
+<a class="latex_link" href="index.html#lem:band">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularBand.lean#L206" rel="noopener" target="_blank">CaballeroGeneralA.band_le</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularBand.lean#L272" rel="noopener" target="_blank">CaballeroGeneralA.band_sharp</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="lem:block_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="lem:block" style="display: none">
+<div class="thm_thmheading">
+<span class="lemma_thmcaption">
+      Lemma
+      </span>
+<span class="lemma_thmlabel">11</span></div>
+<div class="thm_thmcontent"><p>   Let \(0{\lt}\theta {\lt}1/a\) and let \(c\) be central. Put \(\delta _i=c_{a-i}-c_{-i-1}\) for \(0\le i{\lt}a\) and \(\delta _a=m-\sum _{i{\lt}a}\delta _i\). Then \(\delta (k)=\delta _{k\bmod m}\) for \(m(J+1)\le k\le K-2\), and \(mJ\le z_0\le m(J+1)\). Moreover \(\delta _i=1\) for all \(i\) if and only if \(c=O_1(s)\), that is \(c_h=\left\lfloor (s+h)/m\right\rfloor \), for some \(s\). </p>
+</div>
+<a class="latex_link" href="index.html#lem:block">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularBlock.lean#L617" rel="noopener" target="_blank">CaballeroBlock.block_structure</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularBlock.lean#L326" rel="noopener" target="_blank">CaballeroBlock.Zk_eq</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularBlock.lean#L140" rel="noopener" target="_blank">CaballeroBlock.pk_eq</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularBlock.lean#L523" rel="noopener" target="_blank">CaballeroBlock.block_iff</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularBlock.lean#L431" rel="noopener" target="_blank">CaballeroBlock.z0_bounds</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="lem:E1_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="lem:E1" style="display: none">
+<div class="thm_thmheading">
+<span class="lemma_thmcaption">
+      Lemma
+      </span>
+<span class="lemma_thmlabel">8</span><span class="lemma_thmtitle">upper tail</span></div>
+<div class="thm_thmcontent"><p>    Let \(E\ge 1\) be an integer and \(v,v'\) non-decreasing integer vectors with entries in \([-1,b]\) and spreads at most \(E\). If \(v_a\le b-E\) and \(Z^{\mathrm r}(v)=Z^{\mathrm r}(v')\), then \(S_k(v)=S_k(v')\) for \(0\le k\le a\). </p>
+</div>
+<a class="latex_link" href="index.html#lem:E1">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularUpperTail.lean#L334" rel="noopener" target="_blank">CaballeroGeneralA.upper_tail</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularUpperTail.lean#L49" rel="noopener" target="_blank">CaballeroGeneralA.windowSum</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularUpperTail.lean#L302" rel="noopener" target="_blank">CaballeroGeneralA.count_diff</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularUpperTail.lean#L103" rel="noopener" target="_blank">CaballeroGeneralA.R_hi</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="lem:E2_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="lem:E2" style="display: none">
+<div class="thm_thmheading">
+<span class="lemma_thmcaption">
+      Lemma
+      </span>
+<span class="lemma_thmlabel">9</span><span class="lemma_thmtitle">window sums determine a floor form</span></div>
+<div class="thm_thmcontent"><p>   Let \(v_h=\left\lfloor \alpha +h\theta \right\rfloor \) and \(v'_h=\left\lfloor \alpha '+h\theta '\right\rfloor \) \((-a\le h\le a)\) with real \(\alpha ,\alpha ',\theta ,\theta '\). If \(S_k(v)=S_k(v')\) for \(0\le k\le a\), then \(v=v'\). </p>
+</div>
+<a class="latex_link" href="index.html#lem:E2">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularWindows.lean#L176" rel="noopener" target="_blank">CaballeroWindows.windowSums_determine_floorVec</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularWindows.lean#L140" rel="noopener" target="_blank">CaballeroWindows.core</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="lem:marker_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="lem:marker" style="display: none">
+<div class="thm_thmheading">
+<span class="lemma_thmcaption">
+      Lemma
+      </span>
+<span class="lemma_thmlabel">12</span><span class="lemma_thmtitle">one marker</span></div>
+<div class="thm_thmcontent"><p>    Let \(0{\lt}\theta \le 1/a\) and let \(c\) be central and not of the form \(O_1(s)\). Then exactly one of \(\delta _0,\dots ,\delta _a\) is at least \(2\). </p>
+</div>
+<a class="latex_link" href="index.html#lem:marker">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularMarker.lean#L266" rel="noopener" target="_blank">CaballeroMarker.exactly_one_marker</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularMarker.lean#L143" rel="noopener" target="_blank">CaballeroMarker.isO1_of_periodic</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="lem:rows_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="lem:rows" style="display: none">
+<div class="thm_thmheading">
+<span class="lemma_thmcaption">
+      Lemma
+      </span>
+<span class="lemma_thmlabel">7</span></div>
+<div class="thm_thmcontent"><p>  For realisable \(c,d\): \(Z^{\mathrm r}(c)=Z^{\mathrm r}(d)\) if and only if \(Z(c)=Z(d)\). </p>
+</div>
+<a class="latex_link" href="index.html#lem:rows">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularGeneralA.lean#L415" rel="noopener" target="_blank">CaballeroGeneralA.rows_iff</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularGeneralA.lean#L321" rel="noopener" target="_blank">CaballeroGeneralA.H_eq</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularGeneralA.lean#L351" rel="noopener" target="_blank">CaballeroGeneralA.R_eq</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularGeneralA.lean#L267" rel="noopener" target="_blank">CaballeroGeneralA.conj_iff</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="lem:slope2_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="lem:slope2" style="display: none">
+<div class="thm_thmheading">
+<span class="lemma_thmcaption">
+      Lemma
+      </span>
+<span class="lemma_thmlabel">15</span><span class="lemma_thmtitle">rows of a slope-\(2/q\) vector</span></div>
+<div class="thm_thmcontent"><p>    If \(T{\lt}q(b+1)\), the positive part of \(Z^{\mathrm r}(g)\) is the multiset \(\{ \! \{ \Phi (T-v):v\in \Sigma ,\  v\le T\} \! \} \). </p>
+</div>
+<a class="latex_link" href="index.html#lem:slope2">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularSlopeTwo.lean#L246" rel="noopener" target="_blank">CaballeroSlopeTwo.rows_slopeTwo</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularSlopeTwo.lean#L72" rel="noopener" target="_blank">CaballeroSlopeTwo.slope2_repr_unique</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularSlopeTwo.lean#L215" rel="noopener" target="_blank">CaballeroSlopeTwo.slope2_row_Phi</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularSlopeTwo.lean#L101" rel="noopener" target="_blank">CaballeroSlopeTwo.slope2_count</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="lem:twostep_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="lem:twostep" style="display: none">
+<div class="thm_thmheading">
+<span class="lemma_thmcaption">
+      Lemma
+      </span>
+<span class="lemma_thmlabel">16</span></div>
+<div class="thm_thmcontent"><p>   The positive part of \(Z^{\mathrm r}(c)\) is </p>
+<div class="displaymath" id="a0000000098">
+  \[  \{ \! \{ 1,\dots ,\rho \} \! \} \uplus \{ \! \{ 1,\dots ,\Delta -\rho \} \! \} \uplus \{ \! \{ \Delta -\rho +2,\Delta -\rho +4,\dots ,\Delta +\rho \} \! \} .  \]
+</div>
+<p> If \(\Delta \ge 2\rho -1\), \(c\) is realisable: it is the vector of the point with \(\theta =y-x+\frac12\) and \(\Lambda =x+\frac14+a\theta \). </p>
+</div>
+<a class="latex_link" href="index.html#lem:twostep">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularTwoStep.lean#L317" rel="noopener" target="_blank">CaballeroTwoStep.lem_twostep</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularTwoStep.lean#L332" rel="noopener" target="_blank">CaballeroTwoStep.twoStep_realisable</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularTwoStep.lean#L91" rel="noopener" target="_blank">CaballeroTwoStep.R_twoStep</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="lem:widths_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="lem:widths" style="display: none">
+<div class="thm_thmheading">
+<span class="lemma_thmcaption">
+      Lemma
+      </span>
+<span class="lemma_thmlabel">4</span><span class="lemma_thmtitle">phase widths</span></div>
+<div class="thm_thmcontent"><p>    Let \(a\ge 2\) and \(0{\lt}\theta \le 1/a\). Then </p>
+<div class="displaymath" id="a0000000041">
+  \[  w_{k^{(0)}}(\theta )=w_{k^{(a)}}(\theta )=\min (\theta ,1-a\theta ), \qquad w_{k^{(r)}}(\theta )=\bigl[\min (\theta ,(a+2)\theta -1,1-a\theta )\bigr]_+\quad (1\le r\le a-1).  \]
+</div>
+<p> In particular \(U_a\) is given on \((0,1/a]\) by the three-piece formula of Theorem <a href="index.html#thm:K3">1</a>. </p>
+</div>
+<a class="latex_link" href="index.html#lem:widths">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularWidths.lean#L172" rel="noopener" target="_blank">CaballeroWidths.phaseWidth_pattern_mid</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularWidths.lean#L289" rel="noopener" target="_blank">CaballeroWidths.phaseWidth_pattern_zero</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularWidths.lean#L359" rel="noopener" target="_blank">CaballeroWidths.phaseWidth_pattern_last</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularWidths.lean#L445" rel="noopener" target="_blank">CaballeroWidths.primaryPhase_first</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularWidths.lean#L464" rel="noopener" target="_blank">CaballeroWidths.primaryPhase_second</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularWidths.lean#L484" rel="noopener" target="_blank">CaballeroWidths.primaryPhase_third</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="prop:rigid_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="prop:rigid" style="display: none">
+<div class="thm_thmheading">
+<span class="proposition_thmcaption">
+      Proposition
+      </span>
+<span class="proposition_thmlabel">14</span><span class="proposition_thmtitle">central rigidity</span></div>
+<div class="thm_thmcontent"><p>    Let \(0{\lt}\theta \le 1/a\). A central cell of the section at \(\theta \) that is not of the form \(O_1(s)\) has a singleton fibre. </p>
+</div>
+<a class="latex_link" href="index.html#prop:rigid">LaTeX</a>
+<a class="lean_link lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularRigid.lean#L1603" rel="noopener" target="_blank">Lean</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="q:K3plus_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="q:K3plus" style="display: none">
+<div class="thm_thmheading">
+<span class="question_thmcaption">
+      Question
+      </span>
+<span class="question_thmlabel">24</span><span class="question_thmtitle">K3\(^+\)</span></div>
+<div class="thm_thmcontent"><p>  At every slope \(p/q\le 1/a\) of the exact sections (\(a\le 5\)), \(0\le L_b(\theta )-bU_a(\theta )\le 1\). Is the excess bounded by an absolute constant, or by \(1\)? Our constant \(12a+11=(4a+5)+(8a+6)\) comes from the margins that cases B and C of Section 4 need. In the same sections (\(a=2,3,4\), the values of \(b\) and slopes of <span class="ttfamily">s27_rigidez_lineal.py</span>), every ambiguous cell outside \(O_1\) has \(b-J\le 1\), near either end or not, and every central ambiguous fibre has exactly two vectors. If the first held for all \(b\), the excess would be at most \(2\), a constant independent of \(a\). </p>
+</div>
+<a class="latex_link" href="index.html#q:K3plus">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="q:margin_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="q:margin" style="display: none">
+<div class="thm_thmheading">
+<span class="question_thmcaption">
+      Question
+      </span>
+<span class="question_thmlabel">25</span></div>
+<div class="thm_thmcontent"><p> Can the condition \(c_h\le b-E\) be replaced by \(c_h\le b-1\)? In an exhaustive search (\(a=2,3\), \(b=10,\dots ,14\), \(E=2,\dots ,5\), all realisable vectors) every pair with \(Z(c)=Z(d)\), \(c\ne d\), both of spread at most \(E\) and coordinates in \([-1,b]\), has a coordinate equal to \(b\). A positive answer would exclude every partner with coordinates in \([-1,b-1]\) without a spread bound (case A of Section 4 without the estimate \(\theta '\le 8/a\)); partners that reach \(b\) or go below \(-1\) (cases B and C, and the families of Section 5) would still need a separate argument. </p>
+</div>
+<a class="latex_link" href="index.html#q:margin">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="rem:K6_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="rem:K6" style="display: none">
+<div class="thm_thmheading">
+<span class="remark_thmcaption">
+      Remark
+      </span>
+<span class="remark_thmlabel">19</span></div>
+<div class="thm_thmcontent"><p>  (1) The ranges are sharp within these families: for even \(a\) by the following examples; for odd \(a\) only by computation (\(a=3,5,7\), \(b\le 30\): \(\Delta =b+2,\dots ,b+a+1\) always gives a different word). For \(a=2r\ge 4\) and \(x=b-a+2\) one finds \(Z^{\mathrm r}(g)= (Z^{\mathrm r}(c)\setminus \{ \! \{ r\} \! \} )\uplus \{ \! \{ r-1\} \! \} \) (for \(a=4\), \(b=10\), \(x=8\): \(c=(8,8,10^7)\), \(g=(8,9,9,10^6)\)); for \(x\le -2\) the maxima differ. For \(a=2\) and \(x=b-2,b-1\) the multisets agree but \(c=g\). (2) For \(a=3\) the family of Theorem <a href="index.html#thm:K6odd">18</a> is the family \(S_1\) of <span class="cite">
+	[
+	<a href="index.html#PartII">2</a>
+	, 
+	Theorem
+	
+	9.4
+	]
+</span> with \(m=2\); that theorem also contains a family of slope \(3/5\) (\(m=3\)). Whether slope \(3/(a+2)\) gives an infinite family for odd \(a\ge 5\) is not known to us. (3) The two-step vector \(c\) always has coordinates equal to \(b\); the vector \(g\) need not: \(g_a=b\) if and only if \(\Delta \le 3a\) (\(a\) even) or \(T\le 4a-1\) (\(a\) odd). So Theorem <a href="index.html#thm:E-intro">2</a> is consistent with these fibres but does not exclude them: the partner \(c\) reaches \(b\). The upper half at the second peak (Conjecture <a href="index.html#conj:K6">20</a>) therefore needs control of partners that reach \(b\), which the argument of Section 4 does not give. (4) For even \(a\) the reflection has a classical meaning: \(\Sigma =\langle 2,q\rangle \) is a numerical semigroup with Frobenius number \(F=q-2\), it is symmetric, and \(T=\Delta +F\); so the removed indices \(T-v\), \(v\) a gap of \(\Sigma \), are exactly \(\Delta +s\) with \(s\in \Sigma \), \(s\le F\) <span class="cite">
+	[
+	<a href="index.html#RosalesGS">12</a>
+	]
+</span>. Checked for even \(a\le 20\) and \(\Delta {\lt}60\) (<span class="ttfamily">fig_reflejo_semigrupo.py</span>). </p>
+</div>
+<a class="latex_link" href="index.html#rem:K6">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="thm:E-intro_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="thm:E-intro" style="display: none">
+<div class="thm_thmheading">
+<span class="theorem_thmcaption">
+      Theorem
+      </span>
+<span class="theorem_thmlabel">2</span><span class="theorem_thmtitle">central injectivity</span></div>
+<div class="thm_thmcontent"><p>    Let \(E\ge 1\) be an integer. Let \(c\) be a realisable vector with \(-1\le c_h\le b-E\) for all \(h\) and \(\max _hc_h-\min _hc_h\le E\). Then every realisable \(d\ne c\) with \(-1\le d_h\le b-1\) for all \(h\) and \(\max _hd_h-\min _hd_h\le E\) has \(Z(d)\ne Z(c)\). </p>
+</div>
+<a class="latex_link" href="index.html#thm:E-intro">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularCentralInjective.lean#L100" rel="noopener" target="_blank">CaballeroCentralInjective.central_injectivity</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularCentralInjective.lean#L69" rel="noopener" target="_blank">CaballeroCentralInjective.eq_of_Z_eq</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="thm:K3_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="thm:K3" style="display: none">
+<div class="thm_thmheading">
+<span class="theorem_thmcaption">
+      Theorem
+      </span>
+<span class="theorem_thmlabel">1</span><span class="theorem_thmtitle">primary phase</span></div>
+<div class="thm_thmcontent"><p>    Let \(a\ge 2\). For \(0{\lt}\theta \le 1/a\) and every \(b\ge 1\), </p>
+<div class="displaymath" id="a0000000022">
+  \[  0\  \le \  L_b(\theta )-b\, U_a(\theta )\  \le \  12a+11 .  \]
+</div>
+<p> Consequently \(F_a\) exists on \((0,1/a]\), the convergence \(A_{a,b}\to F_a\) is uniform there with rate \(O_a(b^{-1})\), and </p>
+<div class="displaymath" id="a0000000023">
+  \[  F_a(\theta )=U_a(\theta )= \begin{cases}  2\theta , &amp;  0{\lt}\theta \le \frac1{a+2},\\[2pt] a(a+1)\theta -a+1, &amp;  \frac1{a+2}\le \theta \le \frac1{a+1},\\[2pt] a+1-a(a+1)\theta , &amp;  \frac1{a+1}\le \theta \le \frac1a . \end{cases}  \]
+</div>
+</div>
+<a class="latex_link" href="index.html#thm:K3">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularPrimaryPhase.lean#L237" rel="noopener" target="_blank">CaballeroPrimaryPhase.primary_phase</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularPrimaryPhase.lean#L142" rel="noopener" target="_blank">CaballeroPrimaryPhase.ambLength_le_primaryPhase</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularPrimaryPhase.lean#L63" rel="noopener" target="_blank">CaballeroPrimaryPhase.phase_of_isO1</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularPrimaryPhase.lean#L128" rel="noopener" target="_blank">CaballeroPrimaryPhase.isO1_of_ambiguous_central</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="thm:K6_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="thm:K6" style="display: none">
+<div class="thm_thmheading">
+<span class="theorem_thmcaption">
+      Theorem
+      </span>
+<span class="theorem_thmlabel">3</span><span class="theorem_thmtitle">second peak, lower bounds</span></div>
+<div class="thm_thmcontent"><p>    If \(a\) is even, \(\liminf _{b}A_{a,b}\bigl(\tfrac 2{a+1}\bigr)\ge \frac1{a+1}\). If \(a\) is odd, \(\liminf _bA_{a,b}\bigl(\tfrac 2{a+2}\bigr)\ge \frac2{(a+1)(a+2)}\). </p>
+</div>
+<a class="latex_link" href="index.html#thm:K6">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularSecondPeakLiminf.lean#L363" rel="noopener" target="_blank">CaballeroSecondPeak.thm_K6</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularSecondPeakLiminf.lean#L96" rel="noopener" target="_blank">CaballeroSecondPeak.le_ambLength</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularSecondPeakLiminf.lean#L80" rel="noopener" target="_blank">CaballeroSecondPeak.cellVec_of_mem</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularSecondPeakLiminf.lean#L157" rel="noopener" target="_blank">CaballeroSecondPeak.le_liminf_of_linear</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="thm:K6even_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="thm:K6even" style="display: none">
+<div class="thm_thmheading">
+<span class="theorem_thmcaption">
+      Theorem
+      </span>
+<span class="theorem_thmlabel">17</span><span class="theorem_thmtitle">\(a\) even</span></div>
+<div class="thm_thmcontent"><p>    Let \(a=2r\ge 2\), \(q=a+1\), and \(-1\le x\le \min (b-3,\, b-a+1)\). Put \(y=b-r\), \(c=(x,y,b,\dots ,b)\), \(k=ab+a+x\) and \(g_h=\operatorname {clip}\left\lfloor (k+2h)/q\right\rfloor \). Then \(c\) and \(g\) are distinct realisable vectors with \(Z(c)=Z(g)\). </p>
+</div>
+<a class="latex_link" href="index.html#thm:K6even">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularK6Even.lean#L409" rel="noopener" target="_blank">CaballeroK6Even.k6_even</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularK6Even.lean#L491" rel="noopener" target="_blank">CaballeroK6Even.k6_even_ambiguous</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularK6Even.lean#L221" rel="noopener" target="_blank">CaballeroK6Even.key_multiset</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularK6Even.lean#L127" rel="noopener" target="_blank">CaballeroK6Even.Phi_closed</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularK6Even.lean#L60" rel="noopener" target="_blank">CaballeroK6Even.mem_Sigma_iff</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="thm:K6odd_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="thm:K6odd" style="display: none">
+<div class="thm_thmheading">
+<span class="theorem_thmcaption">
+      Theorem
+      </span>
+<span class="theorem_thmlabel">18</span><span class="theorem_thmtitle">\(a\) odd</span></div>
+<div class="thm_thmcontent"><p>    Let \(a=2r+1\ge 3\), \(q=a+2\), \(\ell \ge 1\), \(\varepsilon \in \{ 0,1\} \), and \(\Delta =\ell (a+1)-1+\varepsilon \) with \(\Delta \le b+1\). Put \(x=b-\Delta \), \(y=b-r\), \(c=(x,y,b,\dots ,b)\), \(T=(\ell +1)q-5+\varepsilon \), \(k=qb+2a-T-1\) and \(g_h=\operatorname {clip}\left\lfloor (k+2h)/q\right\rfloor \). Then \(c\) and \(g\) are distinct realisable vectors with \(Z(c)=Z(g)\). </p>
+</div>
+<a class="latex_link" href="index.html#thm:K6odd">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularSecondPeakOdd.lean#L652" rel="noopener" target="_blank">CaballeroK6Odd.thm_K6odd</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularSecondPeakOdd.lean#L74" rel="noopener" target="_blank">CaballeroK6Odd.mem_sigma_iff</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularSecondPeakOdd.lean#L147" rel="noopener" target="_blank">CaballeroK6Odd.phiN_closed</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularSecondPeakOdd.lean#L342" rel="noopener" target="_blank">CaballeroK6Odd.core</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="thm:lower_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="thm:lower" style="display: none">
+<div class="thm_thmheading">
+<span class="theorem_thmcaption">
+      Theorem
+      </span>
+<span class="theorem_thmlabel">5</span><span class="theorem_thmtitle">lower bound</span></div>
+<div class="thm_thmcontent"><p>   For all \(a\ge 2\), \(b\ge 1\) and \(\theta {\gt}0\), </p>
+<div class="displaymath" id="a0000000045">
+  \[  L_b(\theta )\  \ge \  b\, U_a(\theta ).  \]
+</div>
+<p> Hence \(\liminf _bA_{a,b}(\theta )\ge U_a(\theta )\) for every \(\theta {\gt}0\). </p>
+</div>
+<a class="latex_link" href="index.html#thm:lower">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularLowerBound.lean#L446" rel="noopener" target="_blank">CaballeroLowerBound.lower_bound</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularLowerBound.lean#L504" rel="noopener" target="_blank">CaballeroLowerBound.le_liminf_ambProportion</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularLowerBound.lean#L107" rel="noopener" target="_blank">CaballeroLowerBound.volume_phaseSet</a></li>
+<li><a class="lean_decl" href="https://github.com/karlesmarin/formalizations/blob/62e160445dfc99d678ccc95ad2588f161b9fb629/Formalizations/Combinatorics/Caballero/AngularLowerBound.lean#L370" rel="noopener" target="_blank">CaballeroLowerBound.ambiguous_of_mem_phaseSet</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div> <!-- content -->
+</div> <!-- wrapper -->
+<script src="js/jquery.min.js" type="text/javascript"></script>
+<script src="js/d3.min.js"></script>
+<script src="js/hpcc.min.js"></script>
+<script src="js/d3-graphviz.js"></script>
+<script type="text/javascript">
+const graphContainer = d3.select("#graph");
+const width = graphContainer.node().clientWidth;
+const height = graphContainer.node().clientHeight;
+
+
+graphContainer.graphviz({useWorker: true})
+    .width(width)
+    .height(height)
+    .fit(true)
+    .renderDot(`strict digraph "" {	graph [bgcolor=transparent];	node [label="\N",		penwidth=1.8	];	edge [arrowhead=vee];	"thm:K3"	[color=green,		fillcolor="#1CAC78",		label=K3,		shape=ellipse,		style=filled];	"lem:widths"	[color=green,		fillcolor="#1CAC78",		label=widths,		shape=ellipse,		style=filled];	"thm:K3" -> "lem:widths"	[style=dashed];	"cor:peak1"	[color=green,		fillcolor="#1CAC78",		label=peak1,		shape=ellipse,		style=filled];	"lem:widths" -> "cor:peak1"	[style=dashed];	"thm:lower"	[color=green,		fillcolor="#1CAC78",		label=lower,		shape=ellipse,		style=filled];	"thm:lower" -> "thm:K3"	[style=dashed];	"lem:rows"	[color=green,		fillcolor="#1CAC78",		label=rows,		shape=ellipse,		style=filled];	"lem:E1"	[color=green,		fillcolor="#1CAC78",		label=E1,		shape=ellipse,		style=filled];	"lem:rows" -> "lem:E1"	[style=dashed];	"lem:block"	[color=green,		fillcolor="#1CAC78",		label=block,		shape=ellipse,		style=filled];	"lem:rows" -> "lem:block"	[style=dashed];	"lem:slope2"	[color=green,		fillcolor="#1CAC78",		label=slope2,		shape=ellipse,		style=filled];	"lem:rows" -> "lem:slope2"	[style=dashed];	"lem:twostep"	[color=green,		fillcolor="#1CAC78",		label=twostep,		shape=ellipse,		style=filled];	"lem:rows" -> "lem:twostep"	[style=dashed];	"thm:E-intro"	[color=green,		fillcolor="#1CAC78",		label="E-intro",		shape=ellipse,		style=filled];	"lem:E1" -> "thm:E-intro"	[style=dashed];	"auto:remark-10"	[color=blue,		label="remark-10",		shape=ellipse];	"lem:E1" -> "auto:remark-10"	[style=dashed];	"lem:marker"	[color=green,		fillcolor="#1CAC78",		label=marker,		shape=ellipse,		style=filled];	"lem:block" -> "lem:marker"	[style=dashed];	"lem:band"	[color=green,		fillcolor="#1CAC78",		label=band,		shape=ellipse,		style=filled];	"lem:block" -> "lem:band"	[style=dashed];	"thm:K6odd"	[color=green,		fillcolor="#1CAC78",		label=K6odd,		shape=ellipse,		style=filled];	"lem:slope2" -> "thm:K6odd"	[style=dashed];	"thm:K6even"	[color=green,		fillcolor="#1CAC78",		label=K6even,		shape=ellipse,		style=filled];	"lem:slope2" -> "thm:K6even"	[style=dashed];	"lem:twostep" -> "thm:K6odd"	[style=dashed];	"lem:twostep" -> "thm:K6even"	[style=dashed];	"rem:K6"	[color=blue,		label=K6,		shape=ellipse];	"thm:E-intro" -> "rem:K6"	[style=dashed];	"prop:rigid"	[color=green,		fillcolor="#1CAC78",		label=rigid,		shape=ellipse,		style=filled];	"thm:E-intro" -> "prop:rigid"	[style=dashed];	"prop:rigid" -> "thm:K3"	[style=dashed];	"thm:K6odd" -> "rem:K6"	[style=dashed];	"thm:K6"	[color=green,		fillcolor="#1CAC78",		label=K6,		shape=ellipse,		style=filled];	"thm:K6odd" -> "thm:K6"	[style=dashed];	"lem:marker" -> "prop:rigid"	[style=dashed];	"lem:band" -> "prop:rigid"	[style=dashed];	"thm:K6even" -> "thm:K6"	[style=dashed];	"q:K3plus"	[color=blue,		label=K3plus,		shape=ellipse];	"conj:K6"	[color=blue,		label=K6,		shape=ellipse];	"lem:E2"	[color=green,		fillcolor="#1CAC78",		label=E2,		shape=ellipse,		style=filled];	"lem:E2" -> "thm:E-intro"	[style=dashed];	"lem:E2" -> "auto:remark-10"	[style=dashed];	"conj:K7"	[color=blue,		label=K7,		shape=ellipse];	"q:margin"	[color=blue,		label=margin,		shape=ellipse];	"conj:K4"	[color=blue,		label=K4,		shape=ellipse];	"conj:K5"	[color=blue,		label=K5,		shape=ellipse];}`)
+    .on("end", interactive);
+
+latexLabelEscaper = function(label) {
+  return label.replace(/\./g, '\\.').replace(/:/g, '\\:')
+}
+
+clickNode = function() {
+  $("#statements div").hide()
+  var node_id = $('text', this).text();
+  $('.thm').hide();
+  $('#'+latexLabelEscaper(node_id)).show().children().show();
+}
+function interactive() {
+    $("span#legend_title").on("click", function () {
+           $(this).siblings('dl').toggle();
+        })
+
+    d3.selectAll('.node')
+        .attr('pointer-events', 'fill')
+        .on('click', function () {
+           var title = d3.select(this).selectAll('title').text().trim();
+           $('#statements > div').hide()
+           $('.thm').hide();
+           $('#'+latexLabelEscaper(title)+'_modal').show().children().show().children().show();
+           $('#statements').show()
+        });
+
+    d3.selectAll('.dep-closebtn').on('click', function() {
+        var modal =
+            d3.select(this).node().parentNode.parentNode.parentNode ;
+        d3.select(modal).style('display', 'none');
+    });
+}
+
+</script>
+<div id="lm-static-graph" style="display:none;padding:1em;overflow:auto"><p style="font:13px Arial,sans-serif;color:#555">Static copy of the dependency graph (this page is open as a local file, where the interactive graph cannot load).</p><svg height="476pt" viewbox="0.00 0.00 732.00 476.00" width="732pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" id="graph0" transform="scale(1 1) rotate(0) translate(4 472)">
+<!-- thm:K3 -->
+<g class="node" id="node1">
+<title>thm:K3</title>
+<ellipse cx="167.58" cy="-162" fill="#1cac78" rx="27" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="167.58" xml:space="preserve" y="-156.95">K3</text>
+</g>
+<!-- lem:widths -->
+<g class="node" id="node2">
+<title>lem:widths</title>
+<ellipse cx="167.58" cy="-90" fill="#1cac78" rx="35.49" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="167.58" xml:space="preserve" y="-84.95">widths</text>
+</g>
+<!-- thm:K3&#45;&gt;lem:widths -->
+<g class="edge" id="edge1">
+<title>thm:K3-&gt;lem:widths</title>
+<path d="M167.58,-143.34C167.58,-136.07 167.58,-127.47 167.58,-119.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="167.58,-109.64 172.08,-119.64 167.58,-113.42 167.58,-119.64 167.58,-119.64 167.58,-119.64 167.58,-113.42 163.08,-119.64 167.58,-109.64" stroke="black"></polygon>
+</g>
+<!-- cor:peak1 -->
+<g class="node" id="node3">
+<title>cor:peak1</title>
+<ellipse cx="167.58" cy="-18" fill="#1cac78" rx="32.93" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="167.58" xml:space="preserve" y="-12.95">peak1</text>
+</g>
+<!-- lem:widths&#45;&gt;cor:peak1 -->
+<g class="edge" id="edge2">
+<title>lem:widths-&gt;cor:peak1</title>
+<path d="M167.58,-71.34C167.58,-64.07 167.58,-55.47 167.58,-47.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="167.58,-37.63 172.08,-47.63 167.58,-41.42 167.58,-47.63 167.58,-47.63 167.58,-47.63 167.58,-41.42 163.08,-47.63 167.58,-37.63" stroke="black"></polygon>
+</g>
+<!-- thm:lower -->
+<g class="node" id="node4">
+<title>thm:lower</title>
+<ellipse cx="56.58" cy="-234" fill="#1cac78" rx="31.9" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="56.58" xml:space="preserve" y="-228.95">lower</text>
+</g>
+<!-- thm:lower&#45;&gt;thm:K3 -->
+<g class="edge" id="edge3">
+<title>thm:lower-&gt;thm:K3</title>
+<path d="M77.72,-219.67C94.97,-208.79 119.51,-193.31 138.6,-181.28" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="146.98,-175.99 140.93,-185.13 143.78,-178.01 138.52,-181.33 138.52,-181.33 138.52,-181.33 143.78,-178.01 136.12,-177.52 146.98,-175.99" stroke="black"></polygon>
+</g>
+<!-- lem:rows -->
+<g class="node" id="node5">
+<title>lem:rows</title>
+<ellipse cx="219.58" cy="-450" fill="#1cac78" rx="28.83" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="219.58" xml:space="preserve" y="-444.95">rows</text>
+</g>
+<!-- lem:E1 -->
+<g class="node" id="node6">
+<title>lem:E1</title>
+<ellipse cx="296.58" cy="-378" fill="#1cac78" rx="27" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="296.58" xml:space="preserve" y="-372.95">E1</text>
+</g>
+<!-- lem:rows&#45;&gt;lem:E1 -->
+<g class="edge" id="edge4">
+<title>lem:rows-&gt;lem:E1</title>
+<path d="M235.53,-434.5C246.17,-424.83 260.35,-411.94 272.36,-401.02" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="279.75,-394.31 275.37,-404.36 276.95,-396.85 272.35,-401.03 272.35,-401.03 272.35,-401.03 276.95,-396.85 269.32,-397.7 279.75,-394.31" stroke="black"></polygon>
+</g>
+<!-- lem:block -->
+<g class="node" id="node7">
+<title>lem:block</title>
+<ellipse cx="434.58" cy="-378" fill="#1cac78" rx="31.39" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="434.58" xml:space="preserve" y="-372.95">block</text>
+</g>
+<!-- lem:rows&#45;&gt;lem:block -->
+<g class="edge" id="edge5">
+<title>lem:rows-&gt;lem:block</title>
+<path d="M242.06,-438.06C246.81,-435.92 251.82,-433.79 256.58,-432 303.34,-414.4 358.72,-398.68 395.14,-389.02" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="404.63,-386.53 396.1,-393.42 400.97,-387.49 394.96,-389.07 394.96,-389.07 394.96,-389.07 400.97,-387.49 393.82,-384.71 404.63,-386.53" stroke="black"></polygon>
+</g>
+<!-- lem:slope2 -->
+<g class="node" id="node8">
+<title>lem:slope2</title>
+<ellipse cx="138.58" cy="-378" fill="#1cac78" rx="34.97" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="138.58" xml:space="preserve" y="-372.95">slope2</text>
+</g>
+<!-- lem:rows&#45;&gt;lem:slope2 -->
+<g class="edge" id="edge6">
+<title>lem:rows-&gt;lem:slope2</title>
+<path d="M202.8,-434.5C191.73,-424.93 177.01,-412.21 164.46,-401.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="157.1,-395.01 167.61,-398.14 159.96,-397.48 164.67,-401.54 164.67,-401.54 164.67,-401.54 159.96,-397.48 161.73,-404.95 157.1,-395.01" stroke="black"></polygon>
+</g>
+<!-- lem:twostep -->
+<g class="node" id="node9">
+<title>lem:twostep</title>
+<ellipse cx="45.58" cy="-378" fill="#1cac78" rx="39.58" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="45.58" xml:space="preserve" y="-372.95">twostep</text>
+</g>
+<!-- lem:rows&#45;&gt;lem:twostep -->
+<g class="edge" id="edge7">
+<title>lem:rows-&gt;lem:twostep</title>
+<path d="M195.39,-439.27C166.87,-427.79 119.07,-408.56 85.14,-394.91" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="76.22,-391.32 87.18,-390.88 79.73,-392.74 85.5,-395.05 85.5,-395.05 85.5,-395.05 79.73,-392.74 83.82,-399.23 76.22,-391.32" stroke="black"></polygon>
+</g>
+<!-- thm:E&#45;intro -->
+<g class="node" id="node10">
+<title>thm:E-intro</title>
+<ellipse cx="224.58" cy="-306" fill="#1cac78" rx="37.02" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="224.58" xml:space="preserve" y="-300.95">E-intro</text>
+</g>
+<!-- lem:E1&#45;&gt;thm:E&#45;intro -->
+<g class="edge" id="edge8">
+<title>lem:E1-&gt;thm:E-intro</title>
+<path d="M281.66,-362.5C272.21,-353.31 259.76,-341.2 248.9,-330.65" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="241.86,-323.8 252.17,-327.55 244.57,-326.44 249.03,-330.78 249.03,-330.78 249.03,-330.78 244.57,-326.44 245.89,-334 241.86,-323.8" stroke="black"></polygon>
+</g>
+<!-- auto:remark&#45;10 -->
+<g class="node" id="node11">
+<title>auto:remark-10</title>
+<ellipse cx="329.58" cy="-306" fill="none" rx="49.82" ry="18" stroke="blue" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="329.58" xml:space="preserve" y="-300.95">remark-10</text>
+</g>
+<!-- lem:E1&#45;&gt;auto:remark&#45;10 -->
+<g class="edge" id="edge9">
+<title>lem:E1-&gt;auto:remark-10</title>
+<path d="M304.57,-360.05C308.2,-352.35 312.6,-343.03 316.68,-334.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="320.92,-325.38 320.72,-336.35 319.3,-328.8 316.65,-334.42 316.65,-334.42 316.65,-334.42 319.3,-328.8 312.58,-332.5 320.92,-325.38" stroke="black"></polygon>
+</g>
+<!-- lem:marker -->
+<g class="node" id="node12">
+<title>lem:marker</title>
+<ellipse cx="434.58" cy="-306" fill="#1cac78" rx="37.53" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="434.58" xml:space="preserve" y="-300.95">marker</text>
+</g>
+<!-- lem:block&#45;&gt;lem:marker -->
+<g class="edge" id="edge10">
+<title>lem:block-&gt;lem:marker</title>
+<path d="M434.58,-359.34C434.58,-352.07 434.58,-343.47 434.58,-335.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="434.58,-325.64 439.08,-335.64 434.58,-329.42 434.58,-335.64 434.58,-335.64 434.58,-335.64 434.58,-329.42 430.08,-335.64 434.58,-325.64" stroke="black"></polygon>
+</g>
+<!-- lem:band -->
+<g class="node" id="node13">
+<title>lem:band</title>
+<ellipse cx="518.58" cy="-306" fill="#1cac78" rx="28.83" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="518.58" xml:space="preserve" y="-300.95">band</text>
+</g>
+<!-- lem:block&#45;&gt;lem:band -->
+<g class="edge" id="edge11">
+<title>lem:block-&gt;lem:band</title>
+<path d="M451.98,-362.5C463.89,-352.58 479.86,-339.26 493.18,-328.16" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="500.54,-322.03 495.74,-331.89 497.64,-324.45 492.86,-328.43 492.86,-328.43 492.86,-328.43 497.64,-324.45 489.98,-324.97 500.54,-322.03" stroke="black"></polygon>
+</g>
+<!-- thm:K6odd -->
+<g class="node" id="node14">
+<title>thm:K6odd</title>
+<ellipse cx="133.58" cy="-306" fill="#1cac78" rx="36" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="133.58" xml:space="preserve" y="-300.95">K6odd</text>
+</g>
+<!-- lem:slope2&#45;&gt;thm:K6odd -->
+<g class="edge" id="edge12">
+<title>lem:slope2-&gt;thm:K6odd</title>
+<path d="M137.32,-359.34C136.8,-352.07 136.18,-343.47 135.61,-335.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="134.91,-325.64 140.12,-335.29 135.18,-329.41 135.63,-335.61 135.63,-335.61 135.63,-335.61 135.18,-329.41 131.14,-335.93 134.91,-325.64" stroke="black"></polygon>
+</g>
+<!-- thm:K6even -->
+<g class="node" id="node15">
+<title>thm:K6even</title>
+<ellipse cx="39.58" cy="-306" fill="#1cac78" rx="39.58" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="39.58" xml:space="preserve" y="-300.95">K6even</text>
+</g>
+<!-- lem:slope2&#45;&gt;thm:K6even -->
+<g class="edge" id="edge13">
+<title>lem:slope2-&gt;thm:K6even</title>
+<path d="M118.07,-362.5C104.05,-352.59 85.25,-339.29 69.57,-328.2" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="61.74,-322.67 72.51,-324.77 64.83,-324.86 69.91,-328.44 69.91,-328.44 69.91,-328.44 64.83,-324.86 67.31,-332.12 61.74,-322.67" stroke="black"></polygon>
+</g>
+<!-- lem:twostep&#45;&gt;thm:K6odd -->
+<g class="edge" id="edge14">
+<title>lem:twostep-&gt;thm:K6odd</title>
+<path d="M65.11,-361.46C77.12,-351.91 92.7,-339.51 105.97,-328.96" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="113.76,-322.77 108.73,-332.51 110.8,-325.12 105.93,-328.99 105.93,-328.99 105.93,-328.99 110.8,-325.12 103.13,-325.47 113.76,-322.77" stroke="black"></polygon>
+</g>
+<!-- lem:twostep&#45;&gt;thm:K6even -->
+<g class="edge" id="edge15">
+<title>lem:twostep-&gt;thm:K6even</title>
+<path d="M44.07,-359.34C43.44,-352.07 42.71,-343.47 42.01,-335.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="41.18,-325.63 46.51,-335.21 41.5,-329.4 42.03,-335.6 42.03,-335.6 42.03,-335.6 41.5,-329.4 37.55,-335.98 41.18,-325.63" stroke="black"></polygon>
+</g>
+<!-- rem:K6 -->
+<g class="node" id="node16">
+<title>rem:K6</title>
+<ellipse cx="214.58" cy="-234" fill="none" rx="27" ry="18" stroke="blue" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="214.58" xml:space="preserve" y="-228.95">K6</text>
+</g>
+<!-- thm:E&#45;intro&#45;&gt;rem:K6 -->
+<g class="edge" id="edge16">
+<title>thm:E-intro-&gt;rem:K6</title>
+<path d="M222.06,-287.34C221.02,-280.07 219.79,-271.47 218.63,-263.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="217.24,-253.63 223.11,-262.89 217.78,-257.37 218.65,-263.53 218.65,-263.53 218.65,-263.53 217.78,-257.37 214.2,-264.16 217.24,-253.63" stroke="black"></polygon>
+</g>
+<!-- prop:rigid -->
+<g class="node" id="node17">
+<title>prop:rigid</title>
+<ellipse cx="360.58" cy="-234" fill="#1cac78" rx="28.32" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="360.58" xml:space="preserve" y="-228.95">rigid</text>
+</g>
+<!-- thm:E&#45;intro&#45;&gt;prop:rigid -->
+<g class="edge" id="edge17">
+<title>thm:E-intro-&gt;prop:rigid</title>
+<path d="M249.84,-292C272.16,-280.51 304.8,-263.71 328.87,-251.32" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="337.52,-246.87 330.69,-255.45 334.15,-248.6 328.63,-251.45 328.63,-251.45 328.63,-251.45 334.15,-248.6 326.57,-247.44 337.52,-246.87" stroke="black"></polygon>
+</g>
+<!-- lem:marker&#45;&gt;prop:rigid -->
+<g class="edge" id="edge21">
+<title>lem:marker-&gt;prop:rigid</title>
+<path d="M417.79,-289.12C407.87,-279.73 395.15,-267.7 384.22,-257.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="377.18,-250.7 387.53,-254.3 379.92,-253.3 384.44,-257.57 384.44,-257.57 384.44,-257.57 379.92,-253.3 381.35,-260.84 377.18,-250.7" stroke="black"></polygon>
+</g>
+<!-- lem:band&#45;&gt;prop:rigid -->
+<g class="edge" id="edge22">
+<title>lem:band-&gt;prop:rigid</title>
+<path d="M495.52,-294.33C490.91,-292.21 486.09,-290.03 481.58,-288 452.05,-274.75 418.31,-260 393.97,-249.44" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="384.95,-245.53 395.91,-245.38 388.42,-247.03 394.12,-249.51 394.12,-249.51 394.12,-249.51 388.42,-247.03 392.33,-253.63 384.95,-245.53" stroke="black"></polygon>
+</g>
+<!-- thm:K6odd&#45;&gt;rem:K6 -->
+<g class="edge" id="edge19">
+<title>thm:K6odd-&gt;rem:K6</title>
+<path d="M151.16,-289.81C162.5,-280.01 177.41,-267.12 189.93,-256.3" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="197.22,-250.01 192.59,-259.95 194.36,-252.48 189.65,-256.54 189.65,-256.54 189.65,-256.54 194.36,-252.48 186.71,-253.14 197.22,-250.01" stroke="black"></polygon>
+</g>
+<!-- thm:K6 -->
+<g class="node" id="node18">
+<title>thm:K6</title>
+<ellipse cx="133.58" cy="-234" fill="#1cac78" rx="27" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="133.58" xml:space="preserve" y="-228.95">K6</text>
+</g>
+<!-- thm:K6odd&#45;&gt;thm:K6 -->
+<g class="edge" id="edge20">
+<title>thm:K6odd-&gt;thm:K6</title>
+<path d="M133.58,-287.34C133.58,-280.07 133.58,-271.47 133.58,-263.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="133.58,-253.64 138.08,-263.64 133.58,-257.42 133.58,-263.64 133.58,-263.64 133.58,-263.64 133.58,-257.42 129.08,-263.64 133.58,-253.64" stroke="black"></polygon>
+</g>
+<!-- thm:K6even&#45;&gt;thm:K6 -->
+<g class="edge" id="edge23">
+<title>thm:K6even-&gt;thm:K6</title>
+<path d="M59.98,-289.81C73.75,-279.55 92.07,-265.91 106.98,-254.81" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="114.78,-249 109.45,-258.58 111.75,-251.26 106.76,-254.97 106.76,-254.97 106.76,-254.97 111.75,-251.26 104.07,-251.36 114.78,-249" stroke="black"></polygon>
+</g>
+<!-- prop:rigid&#45;&gt;thm:K3 -->
+<g class="edge" id="edge18">
+<title>prop:rigid-&gt;thm:K3</title>
+<path d="M336.14,-224.13C302.11,-211.79 240.31,-189.38 201.74,-175.39" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="192.67,-172.1 203.6,-171.28 196.22,-173.39 202.06,-175.51 202.06,-175.51 202.06,-175.51 196.22,-173.39 200.53,-179.74 192.67,-172.1" stroke="black"></polygon>
+</g>
+<!-- q:K3plus -->
+<g class="node" id="node19">
+<title>q:K3plus</title>
+<ellipse cx="303.58" cy="-450" fill="none" rx="37.53" ry="18" stroke="blue" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="303.58" xml:space="preserve" y="-444.95">K3plus</text>
+</g>
+<!-- conj:K6 -->
+<g class="node" id="node20">
+<title>conj:K6</title>
+<ellipse cx="386.58" cy="-450" fill="none" rx="27" ry="18" stroke="blue" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="386.58" xml:space="preserve" y="-444.95">K6</text>
+</g>
+<!-- lem:E2 -->
+<g class="node" id="node21">
+<title>lem:E2</title>
+<ellipse cx="224.58" cy="-378" fill="#1cac78" rx="27" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="224.58" xml:space="preserve" y="-372.95">E2</text>
+</g>
+<!-- lem:E2&#45;&gt;thm:E&#45;intro -->
+<g class="edge" id="edge24">
+<title>lem:E2-&gt;thm:E-intro</title>
+<path d="M224.58,-359.34C224.58,-352.07 224.58,-343.47 224.58,-335.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="224.58,-325.64 229.08,-335.64 224.58,-329.42 224.58,-335.64 224.58,-335.64 224.58,-335.64 224.58,-329.42 220.08,-335.64 224.58,-325.64" stroke="black"></polygon>
+</g>
+<!-- lem:E2&#45;&gt;auto:remark&#45;10 -->
+<g class="edge" id="edge25">
+<title>lem:E2-&gt;auto:remark-10</title>
+<path d="M243.35,-364.49C258.32,-354.51 279.63,-340.3 297.32,-328.5" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="305.18,-323.27 299.35,-332.56 302.03,-325.36 296.85,-328.81 296.85,-328.81 296.85,-328.81 302.03,-325.36 294.36,-325.07 305.18,-323.27" stroke="black"></polygon>
+</g>
+<!-- conj:K7 -->
+<g class="node" id="node22">
+<title>conj:K7</title>
+<ellipse cx="458.58" cy="-450" fill="none" rx="27" ry="18" stroke="blue" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="458.58" xml:space="preserve" y="-444.95">K7</text>
+</g>
+<!-- q:margin -->
+<g class="node" id="node23">
+<title>q:margin</title>
+<ellipse cx="541.58" cy="-450" fill="none" rx="37.53" ry="18" stroke="blue" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="541.58" xml:space="preserve" y="-444.95">margin</text>
+</g>
+<!-- conj:K4 -->
+<g class="node" id="node24">
+<title>conj:K4</title>
+<ellipse cx="624.58" cy="-450" fill="none" rx="27" ry="18" stroke="blue" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="624.58" xml:space="preserve" y="-444.95">K4</text>
+</g>
+<!-- conj:K5 -->
+<g class="node" id="node25">
+<title>conj:K5</title>
+<ellipse cx="696.58" cy="-450" fill="none" rx="27" ry="18" stroke="blue" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="696.58" xml:space="preserve" y="-444.95">K5</text>
+</g>
+</g>
+</svg>
+</div>
+<script>
+(function () {
+  if (location.protocol !== 'file:') return;
+  function swap() {
+    var g = document.getElementById('graph'), s = document.getElementById('lm-static-graph');
+    if (g) g.style.display = 'none';
+    if (s) s.style.display = 'block';
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', swap); else swap();
+})();
+</script>
+<script id="lm-tooltips">
+(function(){
+  var RULES = [["a[href$=\"index.html\"]:not([href*=\"#\"])", "The blueprint: every statement of the paper, with its proof"], ["a[href$=\"mapa.html\"]", "The whole paper on one page: main results, tools and what they serve"], ["a[href$=\"pdf.html\"]", "The paper itself, as a PDF (English or Español)"], ["a[href$=\"dep_graph_document.html\"]", "The graph of all the statements and their dependencies"], ["a[download]", "Download the PDF of the paper"], ["a.libbtn", "All the papers: the library of blueprints"], ["button[data-v=\"paper\"]", "Statements and proofs, as in the paper"], ["button[data-v=\"explore\"]", "Adds explanations, figures, other mathematical languages and labs"], ["a[href$=\"completo/index.html\"], a.lm-completo", "The whole paper: every section, its prose and every statement"], ["a[href$=\"../index.html\"]", "Back to the blueprint (the statements and how they depend on each other)"], ["a[href$=\"tour.html\"]", "The paper in five short screens: the result, in words, how it is proved, what is checked, where to try it"], ["a[href$=\"referee.html\"]", "What a referee has to check by hand: every statement with what supports it"], ["#showmore-minus", "Fold every block of the page (proofs, evidence, figures)"], ["#showmore-plus", "Unfold every block of the page"], ["nav.prev_up_next a", "Back to the start of the blueprint"], ["a.icon:has(svg.icon-cogs)", "Go to the proof"], ["button.modal:has(svg.icon-mindmap)", "Its dependencies: what this statement uses and where it is used"], [".closebtn, .dep-closebtn", "Close"], ["a.icon", "Link to this statement"], ["nav.toc a, nav.pc-toc a", "Read this part of the paper"], ["button.modal.lean", "The parts of this statement checked in Lean, with the code"], [".lean_decl, a.lean_decl", "Open the Lean code of this declaration"], ["a.bib-search", "Search for this reference online"], ["summary", null], ["button.lm-run", "Run the computation with these values"], [".lm-ex button", "Fill in this example and run it"], ["button.lm-goto", "Go to the figure, drawn with these values"], ["button.lm-figlink", "Open the lab of this figure: your own values and the exact results"], ["button.lm-figtoggle", "Show or hide the static figure of the paper"], [".lv-tabs button", "Show this panel of the figure"], [".lv-bar input, .l3-bar input", "Move the slider: the figure follows"], ["a.lm-tourbtn", "A guided tour of this page"], ["a[href*=\"doi.org\"], a[href^=\"doi:\"]", "Open the reference (DOI)"], ["a[href*=\"arxiv.org\"]", "Open the reference on arXiv"], ["a.show", "Show this on the page"]], SUMMARY = [["🛡️", "What was checked besides the written proof, and how far"], ["🖼️", "Show the figure"], ["🧪", "Open the lab: run the computation in your browser"], ["📐", "The definitions this statement uses, copied from the paper"], ["🗺️", "The map of the results"], ["🔎", "Show more"]], NAMES = {"thm:K3": "Theorem 1 — primary phase", "thm:E-intro": "Theorem 2 — central injectivity", "thm:K6": "Theorem 3 — second peak, lower bounds", "lem:widths": "Lemma 4 — phase widths", "thm:lower": "Theorem 5 — lower bound", "cor:peak1": "Corollary 6 — first peak", "lem:rows": "Lemma 7", "lem:E1": "Lemma 8 — upper tail", "lem:E2": "Lemma 9 — window sums determine a floor form", "auto:remark-10": "Remark 10", "lem:block": "Lemma 11", "lem:marker": "Lemma 12 — one marker", "lem:band": "Lemma 13", "prop:rigid": "Proposition 14 — central rigidity", "lem:slope2": "Lemma 15 — rows of a slope-$2/q$ vector", "lem:twostep": "Lemma 16", "thm:K6even": "Theorem 17 — $a$ even", "thm:K6odd": "Theorem 18 — $a$ odd", "rem:K6": "Remark 19", "conj:K6": "Conjecture 20 — K6$'$", "conj:K7": "Conjecture 21 — K7", "conj:K4": "Conjecture 22 — K4", "conj:K5": "Conjecture 23 — K5", "q:K3plus": "Question 24 — K3$^+$", "q:margin": "Question 25"};
+  function label(a){
+    var h = a.getAttribute('href') || '';
+    var k = h.indexOf('#'); if (k < 0) return null;
+    var id = decodeURIComponent(h.slice(k + 1).split('&')[0]);
+    if (NAMES[id]) return NAMES[id];
+    if (h.charAt(0) !== '#') return null;
+    var t = document.getElementById(id);  // a citation: its entry in the bibliography
+    if (t && /bib|ref/i.test((t.className || '') + ' ' + (t.parentElement && t.parentElement.className || ''))) {
+      var s = (t.closest('li, dd, p') || t).textContent.replace(/\s+/g, ' ').trim();
+      return s.length > 180 ? s.slice(0, 177) + '…' : s;
+    }
+    return null;
+  }
+  function apply(){
+    RULES.forEach(function (r) {
+      if (!r[1]) return;
+      document.querySelectorAll(r[0]).forEach(function (e) { if (!e.getAttribute('title')) e.setAttribute('title', r[1]); });
+    });
+    document.querySelectorAll('summary').forEach(function (e) {
+      if (e.getAttribute('title')) return;
+      var t = e.textContent.trim();
+      for (var i = 0; i < SUMMARY.length; i++) if (t.indexOf(SUMMARY[i][0]) === 0) { e.setAttribute('title', SUMMARY[i][1]); return; }
+    });
+    document.querySelectorAll('a[href*="#"]').forEach(function (a) {
+      if (a.getAttribute('title') || a.closest('svg')) return;
+      var t = label(a); if (t) a.setAttribute('title', t);
+    });
+  }
+  function start(){
+    apply();
+    var due = null;
+    // 24-nov: los cambios DENTRO de una figura viva (3D, niveles, svg, canvas) no cuentan: una figura que se repinta en
+    // cada fotograma relanzaba apply() sobre toda la página cada 300 ms (dilogarithm-clock: Chrome sin ventana no
+    // terminaba nunca y el navegador gastaba CPU sin parar)
+    var FIG = '.l3, .lv, .lm-3d, svg, canvas';
+    new MutationObserver(function (records) {
+      var fuera = records.some(function (r) {
+        var t = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+        return !(t && t.closest && t.closest(FIG));
+      });
+      if (fuera && due === null) due = setTimeout(function () { due = null; apply(); }, 300);
+    }).observe(document.body, {childList: true, subtree: true});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<script data-lm="lm-notranslate" src="../../lemmario-assets/lm-notranslate.js"></script>
+</body>
+</html>
