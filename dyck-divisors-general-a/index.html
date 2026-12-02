@@ -2017,11 +2017,18 @@ of $8$ in $b$. Source: <code>s23_K4_borde.py</code>, <code>s24_K4_b_consecutivo.
     for (var i = 0; i < outs.length; i++) if (outs[i].children.length || outs[i].textContent.trim()) return false;
     return true;
   }
+  function closed(box) {   /* 2-dic: a lab in a closed <details> computes only when opened; judge it then, not before */
+    for (var e = box.parentElement; e; e = e.parentElement) if (e.tagName === 'DETAILS' && !e.open) return true;
+    return false;
+  }
+  document.addEventListener('toggle', function (ev) {
+    if (ev.target && ev.target.open) setTimeout(check, 4000);
+  }, true);
   function check() {
     var boxes = document.querySelectorAll('.lm-jslab');
     for (var i = 0; i < boxes.length; i++) {
       var box = boxes[i];
-      if (!blank(box) || box.querySelector('.lm-lab-fail')) continue;
+      if (closed(box) || !blank(box) || box.querySelector('.lm-lab-fail')) continue;
       var d = document.createElement('div');
       d.className = 'lm-lab-fail'; d.setAttribute('role', 'alert');
       d.innerHTML = '<b>This lab did not start.</b> <span></span>';
