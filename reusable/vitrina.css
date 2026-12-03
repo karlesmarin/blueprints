@@ -183,3 +183,53 @@ dl.meta{margin:.3em 0 0;display:grid;gap:.15em}
   .tarjetas{grid-template-columns:minmax(0,1fr)}
   .buscar{top:40px}
 }
+
+/* 3-dic: «How it is proved» (vitrina_prueba.py + mapa.js + vitrina_mapa.js): map extracted from Lean */
+.prueba-sec{margin-top:1.2em;border-top:2px solid var(--line)}
+.prueba{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px;align-items:start;margin-top:.6em}
+.mapa-caja{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 14px 8px;min-width:0;overflow-x:auto}
+.mapa{width:100%;max-width:none;height:auto;display:block;overflow:visible}
+.mapa-arista{fill:none;stroke:var(--line);stroke-width:1.6;transition:stroke .2s}
+.mapa-arista.on{stroke:var(--acc);stroke-width:2.4}
+.mapa-punta{fill:var(--mut)}
+.mapa-nodo{cursor:pointer;outline:none;transition:opacity .2s}
+.mapa-nodo .mapa-caja{fill:var(--bg);stroke:var(--line);stroke-width:1.2;filter:drop-shadow(0 2px 4px rgba(16,24,40,.12))}
+.mapa-nodo.propio .mapa-caja{stroke:var(--ok);fill:color-mix(in srgb,var(--ok) 7%,var(--bg))}
+.mapa-nodo.def .mapa-caja{stroke:var(--up);fill:color-mix(in srgb,var(--up) 8%,var(--bg))}
+.mapa-nodo.teorema .mapa-caja{stroke-width:2.2}
+.mapa-nodo.mathlib .mapa-caja{stroke-dasharray:4 3;fill:var(--card)}
+.mapa-nodo:hover .mapa-caja,.mapa-nodo:focus-visible .mapa-caja{stroke:var(--acc)}
+.mapa-nodo.elegido .mapa-caja{stroke:var(--acc);stroke-width:2.4;fill:color-mix(in srgb,var(--acc) 13%,var(--bg))}
+.mapa.foco .mapa-nodo:not(.vecino){opacity:.32}
+.mapa-et{font:600 13px Arial,sans-serif;fill:var(--fg);pointer-events:none}
+.mapa-nodo.mathlib .mapa-et{font-weight:500;fill:var(--mut)}
+.mapa-ins{font:700 13px Arial,sans-serif;fill:var(--ok);pointer-events:none}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 16px;font:12px Arial,sans-serif;color:var(--mut);margin:8px 0 0}
+.leyenda i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px;border:1.5px solid var(--line)}
+.leyenda .lg-teorema{border:2.2px solid var(--ok)}.leyenda .lg-propio{border-color:var(--ok)}
+.leyenda .lg-def{border-color:var(--up)}.leyenda .lg-mathlib{border-style:dashed}
+.panel{font-size:.9rem;position:sticky;top:16px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;
+  box-shadow:0 2px 6px rgba(15,23,42,.10);min-width:0}
+.panel h3{margin:2px 0 4px;font-size:1rem;overflow-wrap:anywhere}
+.pn-clase{font:600 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:0}
+.pn-lean{display:block;font-size:11.5px;color:var(--mut);overflow-wrap:anywhere;margin-bottom:.4em}
+.pn-rel{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:.4em 0}
+.pn-rel span,.comparte span{font:600 11px Arial,sans-serif;text-transform:uppercase;color:var(--mut);margin-right:4px}
+.enl{font:12px Arial,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;
+  padding:2px 9px;cursor:pointer;text-decoration:none}
+.enl:hover{border-color:var(--acc)}
+.enl b{color:var(--acc)}
+.comparte{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:.5em 0}
+.esbozo{margin:.8em 0 0;padding:0;list-style:none;counter-reset:paso;display:grid;gap:10px;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.esbozo li{counter-increment:paso;position:relative;padding:10px 12px 10px 40px;font-size:.9rem;line-height:1.5;
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;cursor:pointer;transition:box-shadow .2s,transform .2s}
+.esbozo li::before{content:counter(paso);position:absolute;left:11px;top:10px;width:20px;height:20px;border-radius:50%;
+  background:var(--acc);color:#fff;font:700 12px/20px Arial,sans-serif;text-align:center}
+.esbozo li:hover,.esbozo li:focus-visible{box-shadow:0 4px 10px rgba(15,23,42,.14);transform:translateY(-1px);outline:none}
+.esbozo li.activo{border-color:var(--acc)}
+.prueba-sec .tabla{overflow-x:auto}
+.prueba-sec table{border-collapse:collapse;font-size:.9rem;width:100%}
+.prueba-sec th,.prueba-sec td{border-bottom:1px solid var(--line);padding:.4em .6em;text-align:left;vertical-align:top}
+.prueba-sec td.cert{white-space:nowrap}
+@media (max-width:900px){.prueba{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
