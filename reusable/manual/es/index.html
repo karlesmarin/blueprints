@@ -1,12 +1,16 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>La capa Reusable — guía práctica</title>
-<meta name="description" content="Teoremas comprobados por máquina que puedes usar en tus propias pruebas de Lean 4: desde instalarlos hasta usar cada uno de ellos."><meta name="reusable-version" content="v0.18.0"><meta name="reusable-entries" content="102"><meta name="reusable-commit" content="ee5ee48"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Teoremas comprobados por máquina que puedes usar en tus propias pruebas de Lean 4: desde instalarlos hasta usar cada uno de ellos."><meta name="reusable-version" content="v0.18.0"><meta name="reusable-entries" content="102"><meta name="reusable-commit" content="ee5ee48">
+<link rel="stylesheet" href="../../estilo/tokens.css?v=2ef16f3895">
+<link rel="stylesheet" href="../../estilo/base.css?v=ad56fa5e16">
 <style>
-:root{--pri:#0F6E8C;--pri2:#6B4C9A;--ok:#2E8B57;--warn:#C8641E;--ink:#1d2530;--muted:#5b6673;--line:#e4e7ec;
- --bg:#f7f8fa;--card:#ffffff;--soft:#eef4f7;--code:#0d1117;--f-imp:#2f6fd6;--f-ins:#8a94a3;--f-exp:#c8641e;--f-con:#2e8b57}
+/* 3-dic: alias sobre los tokens comunes (excovery/estilo/tokens.css, enlazado o incrustado antes de esta hoja) */
+:root{--pri:var(--acento);--pri2:var(--acento);--warn:var(--aviso);--ink:var(--tinta);--muted:var(--tinta-2);
+ --line:var(--linea);--bg:var(--fondo);--card:var(--fondo);--soft:var(--superficie);--code:#0d1117;
+ --f-imp:var(--acento);--f-ins:var(--tinta-3);--f-exp:var(--aviso);--f-con:var(--ok)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--letra);-webkit-font-smoothing:antialiased}
 a{color:var(--pri);text-decoration:none}a:hover{text-decoration:underline}
 p{margin:.7em 0}
 .recursos{position:relative;display:flex;flex-wrap:wrap;gap:.3em 1.2em;font-weight:600}
@@ -14,12 +18,12 @@ p{margin:.7em 0}
 main,.cap{overflow-wrap:break-word}p code,li code,td code,p a,li a{overflow-wrap:anywhere}
 .cap>p,.ruta>p,.receta>p{text-align:justify;hyphens:auto;hyphenate-limit-chars:7 3 3}
 .cap>p code,.ruta>p code,.receta>p code{hyphens:none}
-code{font-family:"JetBrains Mono","Cascadia Code",Consolas,monospace;font-size:.86em;background:var(--soft);padding:.1em .35em;border-radius:5px;color:inherit}
+code{font-family:var(--letra-mono);font-size:.86em;background:var(--soft);padding:.1em .35em;border-radius:5px;color:inherit}
 h3{font-size:1.15em;margin:1.8em 0 .5em;letter-spacing:-.01em}
 ul,ol{padding-left:1.3em}li{margin:.25em 0}
 .cap{margin:0 0 3.5em}
 .cap-cab{display:flex;align-items:center;gap:1em;margin:0 0 1.2em;padding-bottom:.9em;border-bottom:1px solid var(--line)}
-.cap-num{font:800 2.6em/1 Inter,"Segoe UI",sans-serif;color:transparent;background:linear-gradient(135deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;min-width:1.6em}
+.cap-num{font:800 2.6em/1 var(--letra);color:var(--pri);min-width:1.6em}
 .cap-k{text-transform:uppercase;letter-spacing:.12em;font-size:.72em;font-weight:700;color:var(--muted)}
 .cap-cab h2{margin:.05em 0 0;font-size:1.65em;line-height:1.2;letter-spacing:-.02em}
 .cap-e{margin-right:.35em}
@@ -27,19 +31,19 @@ ul,ol{padding-left:1.3em}li{margin:.25em 0}
 .code-cab{display:flex;align-items:center;gap:.7em;padding:.45em .8em;background:#161b22;border-bottom:1px solid #222a35}
 .code-dots i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:#ff5f56}
 .code-dots i:nth-child(2){background:#ffbd2e}.code-dots i:nth-child(3){background:#27c93f}
-.code-lang{font:600 .74em/1 Inter,sans-serif;color:#9aa6b2;letter-spacing:.06em;text-transform:uppercase}
-.copiar{margin-left:auto;font:600 .72em Inter,sans-serif;color:#c9d1d9;background:#21262d;border:1px solid #30363d;border-radius:6px;padding:.3em .7em;cursor:pointer}
+.code-lang{font:600 .74em/1 var(--letra);color:#9aa6b2;letter-spacing:.06em;text-transform:uppercase}
+.copiar{margin-left:auto;font:600 .72em var(--letra);color:#c9d1d9;background:#21262d;border:1px solid #30363d;border-radius:6px;padding:.3em .7em;cursor:pointer}
 .copiar:hover{background:#30363d}
-pre.hl{margin:0;padding:1em 1.1em;overflow-x:auto;color:#e6edf3;font:13.5px/1.6 "JetBrains Mono","Cascadia Code",Consolas,monospace}
+pre.hl{margin:0;padding:1em 1.1em;overflow-x:auto;color:#e6edf3;font:13.5px/1.6 var(--letra-mono)}
 pre.hl code{background:none;padding:0;font-size:inherit}
 .call{display:flex;gap:.8em;border-radius:12px;padding:.9em 1.1em;margin:1.2em 0;border:1px solid var(--line);background:var(--card)}
 .call-i{font-size:1.3em;line-height:1.3}
 .call-c{flex:1;min-width:0}.call-c>p:first-of-type{margin-top:0}.call-c>p:last-child{margin-bottom:0}
 .call-t{font-weight:700;font-size:.78em;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.2em}
-.idea{background:#f0f9f3;border-color:#bfe3cc}.idea .call-t{color:var(--ok)}
-.nota{background:#eff5fd;border-color:#c8d9f2}.nota .call-t{color:#2f6fd6}
-.aviso{background:#fff6ec;border-color:#f3d2ae}.aviso .call-t{color:var(--warn)}
-.al-dia{background:linear-gradient(135deg,#eaf4f8,#f1ecf8);border-color:#cfdbe8}
+.idea{background:var(--ok-fondo);border-color:var(--linea)}.idea .call-t{color:var(--ok)}
+.nota{background:var(--acento-fondo);border-color:var(--linea)}.nota .call-t{color:var(--acento)}
+.aviso{background:var(--aviso-fondo);border-color:var(--linea)}.aviso .call-t{color:var(--warn)}
+.al-dia{background:var(--superficie);border-color:var(--linea)}
 .tabla-problemas ul{list-style:none;padding:0;margin:0;display:grid;gap:.6em}
 .tabla-problemas li{background:var(--soft);border-radius:8px;padding:.55em .8em;margin:0}
 .pasos{position:relative;margin:1.2em 0}
@@ -49,29 +53,29 @@ pre.hl code{background:none;padding:0;font-size:inherit}
 .paso-c{min-width:0}.paso-t{margin-top:.45em}
 .receta{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:2em 0;overflow:hidden;box-shadow:0 4px 18px rgba(16,24,40,.06)}
 .receta>*:not(.receta-cab){margin-left:1.3em;margin-right:1.3em}
-.receta-cab{display:flex;align-items:center;flex-wrap:wrap;gap:.4em .9em;padding:.9em 1.3em;background:linear-gradient(120deg,#0f6e8c,#6b4c9a);color:#fff}
+.receta-cab{display:flex;align-items:center;flex-wrap:wrap;gap:.4em .9em;padding:.9em 1.3em;background:linear-gradient(180deg,var(--cabecera-1),var(--cabecera-2));color:#fff}
 .receta-cab h3{margin:0;font-size:1.15em;color:#fff;flex:1 1 14em}
-.receta-n{font:800 .7em Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.18);border-radius:999px;padding:.35em .8em}
+.receta-n{font:800 .7em var(--letra);letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.18);border-radius:999px;padding:.35em .8em}
 .receta-ficha{color:#fff;font-size:.8em;font-weight:600;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:.25em .8em}
 .receta-ficha:hover{background:rgba(255,255,255,.15);text-decoration:none}
 .et-l{display:inline-flex;align-items:center;gap:.35em;font-weight:700;margin-right:.35em}
-.et-problema .et-l{color:#b03a5b}.et-teorema .et-l{color:var(--pri2)}.et-codigo .et-l{color:var(--pri)}
+.et-problema .et-l{color:var(--mal)}.et-teorema .et-l{color:var(--tinta)}.et-codigo .et-l{color:var(--pri)}
 .resultado{display:grid;grid-template-columns:1fr 1fr;gap:.8em;margin:1em 1.3em 1.3em!important}
 .resultado .et{margin:0;border-radius:10px;padding:.8em .9em;font-size:.94em}
-.et-check{background:#eef8f1;border:1px solid #c6e6d1}.et-check .et-l{color:var(--ok);display:flex}
-.et-prueba{background:#fff5ea;border:1px solid #f2d3b1}.et-prueba .et-l{color:var(--warn);display:flex}
+.et-check{background:var(--ok-fondo);border:1px solid var(--linea)}.et-check .et-l{color:var(--ok);display:flex}
+.et-prueba{background:var(--aviso-fondo);border:1px solid var(--linea)}.et-prueba .et-l{color:var(--warn);display:flex}
 .receta>.et-prueba{border-radius:10px;padding:.8em .9em;margin-bottom:1.3em}
-.fig{margin:1.4em 0;text-align:center;background:#fff;border-radius:12px;padding:.8em;border:1px solid var(--line)}
+.fig{margin:1.4em 0;text-align:center;background:var(--fondo);border-radius:12px;padding:.8em;border:1px solid var(--line)}
 .fig img,.fig svg{max-width:100%;height:auto;display:block;margin:0 auto}
-.fig.dib{background:linear-gradient(135deg,#f6f9fb,#f6f3fa)}
+.fig.dib{background:var(--superficie)}
 .firma{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:1.2em 0}
-.firma-cab{font:600 .72em Inter,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:.45em 1em;border-bottom:1px solid var(--line);background:var(--soft)}
+.firma-cab{font:600 .72em var(--letra);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:.45em 1em;border-bottom:1px solid var(--line);background:var(--soft)}
 .firma code{display:block;background:none;font-size:.86em;line-height:2;padding:.8em 1em}
 .f-kw{color:var(--pri2);font-weight:700}.f-imp{color:var(--f-imp)}.f-ins{color:var(--f-ins)}.f-exp{color:var(--f-exp);font-weight:600}.f-con{color:var(--f-con);font-weight:600}
 .f-ley{display:flex;flex-wrap:wrap;gap:.4em 1.2em;font-size:.82em;color:var(--muted);padding:.6em 1em;border-top:1px dashed var(--line)}
 .tabla{overflow-x:auto;margin:1.2em 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .tabla table{border-collapse:collapse;width:100%;font-size:.88em}
-.tabla th{text-align:left;font-size:.78em;text-transform:uppercase;letter-spacing:.08em;color:#fff;background:linear-gradient(120deg,#0f6e8c,#6b4c9a);padding:.6em .8em}
+.tabla th{text-align:left;font-size:.78em;text-transform:uppercase;letter-spacing:.08em;color:#fff;background:linear-gradient(180deg,var(--cabecera-1),var(--cabecera-2));padding:.6em .8em}
 .tabla td{padding:.55em .8em;border-top:1px solid var(--line);vertical-align:top}
 .tabla tr:nth-child(even) td{background:color-mix(in srgb,var(--soft) 60%,transparent)}
 .tabla td code{word-break:break-all}
@@ -81,46 +85,47 @@ pre.hl code{background:none;padding:0;font-size:inherit}
 .ficha{display:flex;flex-direction:column;gap:.25em;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:10px;padding:.6em .8em .7em;color:var(--ink);font-size:.82em;line-height:1.45}
 .ficha:hover{text-decoration:none;box-shadow:0 6px 16px rgba(16,24,40,.1);transform:translateY(-1px)}
 .ficha-cab{display:flex;justify-content:space-between;align-items:center}
-.ficha-id{font:700 .85em "JetBrains Mono",Consolas,monospace;color:var(--c)}
-.ficha-n{font:600 .9em "JetBrains Mono",Consolas,monospace;word-break:break-all;color:var(--pri)}
+.ficha-id{font:700 .85em var(--letra-mono);color:var(--c)}
+.ficha-n{font:600 .9em var(--letra-mono);word-break:break-all;color:var(--pri)}
 .ficha-t{color:var(--muted)}
 .chuleta{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.9em}
 .chu{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8em 1em;font-size:.88em}
 .chu-t{display:flex;gap:.5em;align-items:center;font-weight:800;margin-bottom:.4em;color:var(--pri)}
 .chu-n{font-size:.9em;color:var(--muted);margin:.5em 0 0}
-.area{flex-wrap:wrap}.area-n{font:700 .72em Inter,sans-serif;color:var(--muted);background:var(--soft);border-radius:999px;padding:.15em .6em}
+.area{flex-wrap:wrap}.area-n{font:700 .72em var(--letra);color:var(--muted);background:var(--soft);border-radius:999px;padding:.15em .6em}
 .area-imp{font-weight:500;font-size:.72em;color:var(--muted);margin-left:auto}
-.edicion{display:inline-block;font:700 .8em "JetBrains Mono",monospace}
+.edicion{display:inline-block;font:700 .8em var(--letra-mono)}
 .chu ul{margin:.2em 0;padding-left:1.1em}.chu table{border-collapse:collapse;width:100%}
 .chu td{padding:.25em .3em;border-bottom:1px solid var(--line);vertical-align:top}.chu td:first-child{white-space:nowrap}
-pre.mini{background:var(--code);color:#e6edf3;border-radius:8px;padding:.7em .8em;font:12px/1.5 "JetBrains Mono",Consolas,monospace;margin:0;white-space:pre-wrap;word-break:break-all}
+pre.mini{background:var(--code);color:#e6edf3;border-radius:8px;padding:.7em .8em;font:12px/1.5 var(--letra-mono);margin:0;white-space:pre-wrap;word-break:break-all}
 
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.8em;padding:.6em 1.2em;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .marca{font-weight:800;letter-spacing:-.01em;color:var(--ink)}
-.top .marca b{background:linear-gradient(135deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.6em;min-height:var(--cabecera-alto);padding:var(--e-1) var(--margen-lateral);background:linear-gradient(180deg,var(--cabecera-1),var(--cabecera-2));color:#fff;box-shadow:var(--sombra-1)}
+.top .marca{font-weight:700;color:#fff}
+.top .marca b{color:#fff;font-weight:700}
 .top .esp{flex:1}
-.btn{display:inline-flex;align-items:center;gap:.35em;font-size:.85em;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:.35em .85em;cursor:pointer}
-.btn:hover{text-decoration:none;border-color:var(--pri)}
-.btn.pri{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:none}
+.btn{display:inline-flex;align-items:center;gap:.35em;font-size:var(--t-xs);font-weight:600;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:var(--radio-pildora);padding:.3em .85em;cursor:pointer}
+.btn:hover{text-decoration:none;background:rgba(255,255,255,.22)}
+.btn.pri{background:#fff;color:var(--cabecera-2);border-color:#fff}
 .menu{display:none}
 .layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1240px;margin:0 auto}
-nav.lado{position:sticky;top:3.4em;height:calc(100vh - 3.4em);overflow:auto;padding:1.6em 1em 2em 1.4em;border-right:1px solid var(--line)}
+nav.lado{position:sticky;top:var(--cabecera-alto);height:calc(100vh - var(--cabecera-alto));overflow:auto;padding:1.6em 1em 2em 1.4em;border-right:1px solid var(--line)}
 nav.lado .k{font-size:.72em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 .6em .6em}
 nav.lado a{display:flex;gap:.55em;align-items:baseline;padding:.38em .6em;border-radius:8px;color:var(--muted);font-size:.9em;line-height:1.35}
 nav.lado a .n{font:700 .8em "JetBrains Mono",monospace;opacity:.6;min-width:1.6em}
 nav.lado a:hover{background:var(--soft);text-decoration:none;color:var(--ink)}
 nav.lado a.activo{background:color-mix(in srgb,var(--pri) 12%,transparent);color:var(--pri);font-weight:700}
-main{padding:2em 2.6em 5em;max-width:900px}
-.hero{position:relative;overflow:hidden;border-radius:22px;padding:3em 2.6em 2.4em;margin:0 0 2.6em;color:#fff;background:radial-gradient(1200px 400px at 110% -10%,rgba(255,255,255,.18),transparent 60%),linear-gradient(135deg,#0b4f66 0%,#0f6e8c 40%,#6b4c9a 100%)}
+main{padding:2em 2.6em 5em;max-width:900px;margin:0;min-width:0}
+.hero h1,.hero .sub{color:#fff}
+.hero{position:relative;overflow:hidden;border-radius:var(--radio-l);padding:3em 2.6em 2.4em;margin:0 0 2.6em;color:#fff;background:linear-gradient(160deg,var(--cabecera-1),var(--cabecera-2))}
 .hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:linear-gradient(120deg,transparent 30%,#000 100%);mask-image:linear-gradient(120deg,transparent 30%,#000 100%);pointer-events:none}
 .hero .eti{display:inline-block;font-size:.75em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.16);border-radius:999px;padding:.35em .9em}
 .hero h1{font-size:2.6em;line-height:1.08;letter-spacing:-.03em;margin:.45em 0 .3em}
 .hero .sub{font-size:1.15em;opacity:.92;max-width:36em;margin:0}
 .hero .recursos{margin:.8em 0 1.4em}
 .hero .chips{display:flex;flex-wrap:wrap;gap:.5em}
-.hero .chip{font:600 .8em "JetBrains Mono",monospace;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:.35em .7em;color:#fff}
+.hero .chip{font:600 .8em var(--letra-mono);background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:.35em .7em;color:#fff}
 .hero .acc{display:flex;flex-wrap:wrap;gap:.6em;margin-top:1.5em;position:relative;z-index:1}
-.hero .acc a{background:#fff;color:#0f3f52;font-weight:700;border-radius:999px;padding:.55em 1.1em;font-size:.9em}
+.hero .acc a{background:#fff;color:var(--cabecera-2);font-weight:700;border-radius:999px;padding:.55em 1.1em;font-size:.9em}
 .hero .acc a.sec{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
 .cap{scroll-margin-top:4em}.cap h2,.cap h3{scroll-margin-top:4.5em}
 @media (max-width:900px){
@@ -136,14 +141,10 @@ main{padding:2em 2.6em 5em;max-width:900px}
  .top .txt{display:none}
 }
 @media (max-width:600px){.cap>p,.ruta>p,.receta>p{text-align:start;hyphens:manual}}
-:root[data-theme="dark"]{--ink:#e6e9ee;--muted:#9aa4b2;--line:#2a313c;--bg:#0f141a;--card:#151b23;--soft:#1c2430;--f-imp:#79a8ff;--f-ins:#8b95a5;--f-exp:#f0a35e;--f-con:#5fd08f}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e6e9ee;--muted:#9aa4b2;--line:#2a313c;--bg:#0f141a;--card:#151b23;--soft:#1c2430;--f-imp:#79a8ff;--f-ins:#8b95a5;--f-exp:#f0a35e;--f-con:#5fd08f}}
-:root[data-theme="dark"] :is(.idea,.nota,.aviso,.al-dia,.et-check,.et-prueba){background:var(--soft);border-color:var(--line)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.idea,.nota,.aviso,.al-dia,.et-check,.et-prueba){background:var(--soft);border-color:var(--line)}}
 </style></head><body>
 <div class="top"><button class="btn menu" id="menu" type="button">☰</button><span class="marca">🧩 <b>Reusable · Guía</b></span><span class="esp"></span>
 <a class="btn ocultar-movil" href="../../index.html">← Vitrina</a><a class="btn" href="../index.html">🌐 <span class="txt">English</span></a>
-<button class="btn" id="tema" type="button" title="Tema">◐</button><a class="btn pri" href="guia-reusable-es.pdf">⬇ PDF</a></div>
+<a class="btn pri" href="guia-reusable-es.pdf">⬇ PDF</a></div>
 <div class="layout"><nav class="lado"><div class="k">Índice</div><a href="#s1-que-podras-hacer"><span class="n">01</span><span>🎯 Qué podrás hacer</span></a><a href="#s2-que-es-la-capa-reusable"><span class="n">02</span><span>🧱 Qué es la capa Reusable</span></a><a href="#s3-antes-de-empezar"><span class="n">03</span><span>🧰 Antes de empezar</span></a><a href="#s4-instalar-la-capa"><span class="n">04</span><span>🚀 Instalar la capa</span></a><a href="#s5-tu-primer-teorema-palabra-por-palabra"><span class="n">05</span><span>✍️ Tu primer teorema, palabra por palabra</span></a><a href="#s6-encontrar-el-teorema-que-necesitas"><span class="n">06</span><span>🔎 Encontrar el teorema que necesitas</span></a><a href="#s7-todas-las-formas-de-usar-un-teorema"><span class="n">07</span><span>🛠️ Todas las formas de usar un teorema</span></a><a href="#s8-seis-recetas"><span class="n">08</span><span>🧪 Seis recetas</span></a><a href="#s9-ejemplos-practicos-de-principio-a-fin"><span class="n">09</span><span>🧭 Ejemplos prácticos, de principio a fin</span></a><a href="#s10-todos-los-teoremas-de-la-capa-por-area"><span class="n">10</span><span>📚 Todos los teoremas de la capa, por área</span></a><a href="#s11-cuando-algo-falla"><span class="n">11</span><span>🩺 Cuando algo falla</span></a><a href="#s12-versiones-actualizaciones-como-citar-y-contacto"><span class="n">12</span><span>📦 Versiones, actualizaciones, cómo citar y contacto</span></a><a href="#s13-referencia-rapida"><span class="n">13</span><span>🗂️ Referencia rápida</span></a></nav>
 <main><div class="hero"><span class="eti">Guía práctica · Lean 4</span><h1>La capa Reusable: guía práctica</h1><p class="sub">Teoremas comprobados por máquina que puedes usar en tus propias pruebas de Lean 4: desde instalarlos hasta usar cada uno de ellos.</p>
 <p class="recursos"><a href="https://karlesmarin.github.io/blueprints/reusable/video/#es">Ver el vídeo</a><a href="https://karlesmarin.github.io/blueprints/reusable/video/simulaciones.html" hreflang="es">Simulaciones</a></p>
@@ -885,11 +886,6 @@ rev  = "v0.18.0"
 lake update
 lake lean Example.lean</pre><p class="chu-n">Valores de la versión <a href="https://github.com/karlesmarin/formalizations/releases/tag/v0.18.0">v0.18.0</a>; para una posterior, su etiqueta en <a href="https://github.com/karlesmarin/formalizations/releases">releases</a> y su <code>lean-toolchain</code>.</p></div><div class="chu"><div class="chu-t"><span>🔎</span>Buscar</div><ul><li>Vitrina: <a href="https://karlesmarin.github.io/blueprints/reusable/">https://karlesmarin.github.io/blueprints/reusable/</a></li><li><code>#check nombre</code> — el enunciado</li><li><code>#print axioms nombre</code> — los axiomas</li><li><code>import Formalizations.Reusable</code> — todas las áreas</li></ul></div><div class="chu"><div class="chu-t"><span>✍️</span>Usar</div><div class="tabla"><table><tr><td><code>exact t …</code></td><td>el objetivo es la conclusión</td></tr><tr><td><code>have h := t …</code></td><td>un dato para tácticas posteriores</td></tr><tr><td><code>refine t … ?_</code></td><td>las hipótesis pasan a objetivos</td></tr><tr><td><code>rw [t]</code>, <code>simpa using t</code></td><td>ecuaciones, diferencias pequeñas</td></tr><tr><td><code>(t …).1</code>, <code>obtain</code></td><td>partes de «y» / «existe»</td></tr></table></div></div><div class="chu"><div class="chu-t"><span>🧾</span>Leer una firma</div><ul><li><b class="f-imp">{ }</b> implícito — Lean lo deduce</li><li><b class="f-ins">[ ]</b> instancia — Lean la encuentra</li><li><b class="f-exp">( )</b> lo das tú</li><li><b class="f-con">tras los últimos :</b> lo que obtienes</li></ul></div><div class="chu"><div class="chu-t"><span>🩺</span>Errores</div><ul><li><code>unknown identifier</code> → import / <code>open</code></li><li><code>type mismatch</code> → compara con la ficha; <code>simpa</code>, <code>push_cast</code></li><li><code>failed to synthesize</code> → un tipo estándar como <code>Fin k</code></li><li>compilar tarda horas → <code>lake lean &lt;fichero&gt;</code></li></ul></div><div class="chu"><div class="chu-t"><span>📦</span>Versiones</div><ul><li>Fija <code>rev</code>: nada cambia hasta que lo cambies</li><li>Actualizar: etiqueta nueva en <code>rev</code> y <code>lake update</code></li><li>Cita el repositorio, la etiqueta y la fuente de la ficha</li><li>Incidencias: <a href="https://github.com/karlesmarin/formalizations/issues">https://github.com/karlesmarin/formalizations/issues</a></li></ul></div></div></section></main></div><script>
 (function(){
- var raiz=document.documentElement;
- try{var g=localStorage.getItem('manual-tema');if(g)raiz.dataset.theme=g;}catch(e){}
- document.getElementById('tema').onclick=function(){
-  var osc=raiz.dataset.theme?raiz.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
-  raiz.dataset.theme=osc?'light':'dark';try{localStorage.setItem('manual-tema',raiz.dataset.theme);}catch(e){}};
  var nav=document.querySelector('nav.lado');
  document.getElementById('menu').onclick=function(){nav.classList.toggle('abierto');};
  nav.addEventListener('click',function(e){if(e.target.closest('a'))nav.classList.remove('abierto');});
