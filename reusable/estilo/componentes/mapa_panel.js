@@ -30,10 +30,12 @@
   Mapa.dibujar(svg, D.nodos, D.aristas, { alElegir: panel });
   // tamaño natural (texto a 13 px): ni encoger un mapa ancho hasta lo ilegible ni agrandar uno de una caja;
   // si no cabe, la caja se desplaza en horizontal
+  // si no cabe, se encoge hasta el 70 % (texto de 13 px → 9 px, aún legible) y solo entonces se desplaza
   var vb = svg.getAttribute('viewBox').split(' ').map(Number);
-  svg.style.width = vb[2] + 'px';
-  var caja = svg.parentElement;  // el teorema es la última capa: que se vea al abrir
-  caja.scrollLeft = caja.scrollWidth;
+  var caja = svg.parentElement, cs = getComputedStyle(caja);
+  var util = caja.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  svg.style.width = (vb[2] <= util ? vb[2] : Math.max(util, vb[2] * 0.7)) + 'px';
+  caja.scrollLeft = caja.scrollWidth;  // el teorema es la última capa: que se vea al abrir
   document.querySelectorAll('[data-nodos]').forEach(function (p) {
     var ids = p.dataset.nodos.split(' ');
     p.addEventListener('click', function () { elegir(ids[0]); });
