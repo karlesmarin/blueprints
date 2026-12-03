@@ -59,10 +59,10 @@
     el('path', { d: 'M0,1 L9,5 L0,9 z', class: 'mapa-punta' }, m);
     const porId = new Map(nodos.map(n => [n.id, n]));
     const gA = el('g', {}, svg);
-    for (const [a, b] of aristas) {
+    for (const [a, b, tipo] of aristas) {  // tipo opcional: 'indirecta' (a través de lemas no mostrados)
       const A = porId.get(a), B = porId.get(b);
       const x1 = A.x + A.w, y1 = A.y + A.h / 2, x2 = B.x - 3, y2 = B.y + B.h / 2, cx = (x1 + x2) / 2;
-      el('path', { d: `M${x1},${y1} C${cx},${y1} ${cx},${y2} ${x2},${y2}`, class: 'mapa-arista', 'data-de': a, 'data-a': b, 'marker-end': 'url(#punta)' }, gA);
+      el('path', { d: `M${x1},${y1} C${cx},${y1} ${cx},${y2} ${x2},${y2}`, class: 'mapa-arista' + (tipo ? ' ' + tipo : ''), 'data-de': a, 'data-a': b, 'marker-end': 'url(#punta)' }, gA);
     }
     for (const n of nodos) {
       const g = el('g', { class: `mapa-nodo ${n.clase}`, 'data-id': n.id, tabindex: 0, role: 'button', 'aria-label': n.etiqueta + (n.sub ? ` (${n.sub})` : '') }, svg);
