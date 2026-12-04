@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>The Reusable layer — practical guide</title>
-<meta name="description" content="Machine-checked theorems you can use in your own Lean 4 proofs — from installing them to using every one of them."><meta name="reusable-version" content="v0.19.0"><meta name="reusable-entries" content="118"><meta name="reusable-commit" content="5008dde">
+<meta name="description" content="Machine-checked theorems you can use in your own Lean 4 proofs — from installing them to using every one of them."><meta name="reusable-version" content="v0.19.1"><meta name="reusable-entries" content="118"><meta name="reusable-commit" content="b0b405f">
 <link rel="stylesheet" href="../estilo/tokens.css?v=056113e66a">
 <link rel="stylesheet" href="../estilo/base.css?v=ad56fa5e16">
 <style>
@@ -148,7 +148,7 @@ main{padding:2em 2.6em 5em;max-width:900px;margin:0;min-width:0}
 <div class="layout"><nav class="lado"><div class="k">Contents</div><a href="#s1-what-you-will-be-able-to-do"><span class="n">01</span><span>🎯 What you will be able to do</span></a><a href="#s2-what-the-reusable-layer-is"><span class="n">02</span><span>🧱 What the Reusable layer is</span></a><a href="#s3-before-you-start"><span class="n">03</span><span>🧰 Before you start</span></a><a href="#s4-installing-the-layer"><span class="n">04</span><span>🚀 Installing the layer</span></a><a href="#s5-your-first-theorem-word-by-word"><span class="n">05</span><span>✍️ Your first theorem, word by word</span></a><a href="#s6-finding-the-theorem-you-need"><span class="n">06</span><span>🔎 Finding the theorem you need</span></a><a href="#s7-all-the-ways-of-using-a-theorem"><span class="n">07</span><span>🛠️ All the ways of using a theorem</span></a><a href="#s8-six-recipes"><span class="n">08</span><span>🧪 Six recipes</span></a><a href="#s9-practical-examples-start-to-finish"><span class="n">09</span><span>🧭 Practical examples, start to finish</span></a><a href="#s10-every-theorem-of-the-layer-by-area"><span class="n">10</span><span>📚 Every theorem of the layer, by area</span></a><a href="#s11-when-something-goes-wrong"><span class="n">11</span><span>🩺 When something goes wrong</span></a><a href="#s12-versions-updates-citing-and-contact"><span class="n">12</span><span>📦 Versions, updates, citing and contact</span></a><a href="#s13-quick-reference"><span class="n">13</span><span>🗂️ Quick reference</span></a></nav>
 <main><div class="hero"><span class="eti">Practical guide · Lean 4</span><h1>The Reusable layer: a practical guide</h1><p class="sub">Machine-checked theorems you can use in your own Lean 4 proofs — from installing them to using every one of them.</p>
 <p class="recursos"><a href="https://karlesmarin.github.io/blueprints/reusable/video/#en">Watch the video</a><a href="https://karlesmarin.github.io/blueprints/reusable/video/simulaciones.html" hreflang="es">Simulations (Spanish)</a></p>
-<div class="chips"><span class="chip">v0.19.0 · 118 theorems</span><span class="chip">Lean 4</span><span class="chip">Mathlib</span><span class="chip">machine-checked</span><span class="chip">open source</span></div>
+<div class="chips"><span class="chip">v0.19.1 · 118 theorems</span><span class="chip">Lean 4</span><span class="chip">Mathlib</span><span class="chip">machine-checked</span><span class="chip">open source</span></div>
 <div class="acc"><a href="#s4-installing-the-layer">🚀 Installing the layer</a><a class="sec" href="https://karlesmarin.github.io/blueprints/reusable/">🏛️ Showcase</a><a class="sec" href="reusable-guide-en.pdf">⬇ PDF</a></div></div>
 <section class="cap" id="sec-s1-what-you-will-be-able-to-do"><header class="cap-cab"><span class="cap-num">01</span><div><div class="cap-k">Chapter 1</div><h2 id="s1-what-you-will-be-able-to-do"><span class="cap-e">🎯</span><span class="cap-t">What you will be able to do</span></h2></div></header>
 <p>By the end of this guide you will have a Lean project that uses the Reusable layer, and you will know how to find,
@@ -193,7 +193,7 @@ search to the proof.</p>
 <p>The repository <code>karlesmarin/formalizations</code> holds thousands of machine-checked results, most of them written for my
 research papers. The <strong>Reusable layer</strong> is a small, curated part of it: theorems that are useful outside the paper they
 came from, under stable names of the form <code>Formalizations.Reusable.&lt;name&gt;</code>. Release
-<a href="https://github.com/karlesmarin/formalizations/releases/tag/v0.19.0"><code>v0.19.0</code></a>, the one this edition describes, has 118 of them in 10 areas.</p>
+<a href="https://github.com/karlesmarin/formalizations/releases/tag/v0.19.1"><code>v0.19.1</code></a>, the one this edition describes, has 118 of them in 10 areas.</p>
 <p>Every entry of the layer:</p>
 <ul>
 <li>is a <strong>theorem proved in the archive</strong>: the layer re-exports it, no proof is copied or rewritten;</li>
@@ -244,14 +244,14 @@ comes into your project through this layer.</p>
 <div class="code"><div class="code-cab"><span class="code-dots"><i></i><i></i><i></i></span><span class="code-lang">lakefile.toml</span><button class="copiar" data-ok="Copied ✓" type="button">Copy</button></div><pre class="hl"><code><span class="k">[[require]]</span>
 <span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;formalizations&quot;</span>
 <span class="n">git</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;https://github.com/karlesmarin/formalizations&quot;</span>
-<span class="n">rev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;v0.19.0&quot;</span>
+<span class="n">rev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;v0.19.1&quot;</span>
 </code></pre></div>
 <p><code>rev</code> pins the release: your project keeps working the same way until you change it.</p>
 <div class="call nota">
 <div class="call-i">📌</div>
 <div class="call-c">
 <div class="call-t">Note</div>
-<p><strong>Where the values come from.</strong> This edition of the guide is generated from release <code>v0.19.0</code>: its tag goes in
+<p><strong>Where the values come from.</strong> This edition of the guide is generated from release <code>v0.19.1</code>: its tag goes in
 <code>rev</code>, and its Lean version (<code>leanprover/lean4:v4.35.0</code>, the file <code>lean-toolchain</code> at the tag) in the <code>lake new</code> line. For a later
 release, take its tag from <a href="https://github.com/karlesmarin/formalizations/releases">https://github.com/karlesmarin/formalizations/releases</a> and the <code>lean-toolchain</code> at that tag; the showcase always names both.</p>
 </div>
@@ -284,7 +284,7 @@ your files belong to a library of your project, <code>lake build &lt;library&gt;
 </div>
 </div></div></div><h3 id="s42-in-a-project-you-already-have">4.2 In a project you already have</h3>
 <p>If your project uses <strong>the same Lean and Mathlib</strong> (the ones named in <code>lean-toolchain</code> and <code>lake-manifest.json</code> of the repository at the tag you pin; for
-<code>v0.19.0</code>, Lean <code>v4.35.0</code> and Mathlib commit <code>f0b4c81</code>), add the <code>[[require]]</code> block of step 1 to
+<code>v0.19.1</code>, Lean <code>v4.35.0</code> and Mathlib commit <code>f0b4c81</code>), add the <code>[[require]]</code> block of step 1 to
 its <code>lakefile.toml</code> (or the equivalent <code>require</code> line in a <code>lakefile.lean</code>) and run <code>lake update</code>. If it uses another
 Mathlib, Lake will report a conflict: either move your project to these versions or wait for a release of the layer
 on yours.</p>
@@ -406,7 +406,7 @@ lemmas and any tactic.</p>
 </section><section class="cap" id="sec-s8-six-recipes"><header class="cap-cab"><span class="cap-num">08</span><div><div class="cap-k">Chapter 8</div><h2 id="s8-six-recipes"><span class="cap-e">🧪</span><span class="cap-t">Six recipes</span></h2></div></header>
 <p>Each recipe has the same parts: 🧩 the problem, 📜 the theorem, 💻 the code, ✅ what Lean checked, and 🎯 a
 variation to try. All the code is in the file <a href="https://karlesmarin.github.io/blueprints/reusable/manual/lean/ReusableManualDemo.lean"><code>ReusableManualDemo.lean</code></a>,
-compiled against release <code>v0.19.0</code>; paste it after <code>open Formalizations.Reusable Matrix Polynomial</code> in a file that
+compiled against release <code>v0.19.1</code>; paste it after <code>open Formalizations.Reusable Matrix Polynomial</code> in a file that
 imports <code>Formalizations.Reusable</code>.</p>
 <div class="tabla"><table>
 <thead>
@@ -559,7 +559,7 @@ invertible, for every corner B.</p><p class="et et-prueba"><span class="et-l"><s
 </section><section class="cap" id="sec-s9-practical-examples-start-to-finish"><header class="cap-cab"><span class="cap-num">09</span><div><div class="cap-k">Chapter 9</div><h2 id="s9-practical-examples-start-to-finish"><span class="cap-e">🧭</span><span class="cap-t">Practical examples, start to finish</span></h2></div></header>
 <p>Six problems as you would meet them, solved from the question to the checked proof. Each one shows a different way of
 working with the layer. All the code is in the file
-<a href="https://karlesmarin.github.io/blueprints/reusable/manual/lean/ReusableManualPractice.lean"><code>ReusableManualPractice.lean</code></a>, compiled against release <code>v0.19.0</code>; it
+<a href="https://karlesmarin.github.io/blueprints/reusable/manual/lean/ReusableManualPractice.lean"><code>ReusableManualPractice.lean</code></a>, compiled against release <code>v0.19.1</code>; it
 starts with <code>open Formalizations.Reusable Matrix Polynomial</code> and <code>open scoped Kronecker</code>.</p>
 <div class="tabla"><table>
 <thead>
@@ -708,7 +708,7 @@ With both facts, prove that uᵀAu is a sum of two squares of linear forms (<a h
 Drop A + B + C = π from Recipe 1 and take A = B = C = 0 and x = y = z = 1. The claimed inequality becomes 6 ≤ 3.
 A search that finds no counterexample only tells you about the cases it tried.</p>
 </section><section class="cap" id="sec-s10-every-theorem-of-the-layer-by-area"><header class="cap-cab"><span class="cap-num">10</span><div><div class="cap-k">Chapter 10</div><h2 id="s10-every-theorem-of-the-layer-by-area"><span class="cap-e">📚</span><span class="cap-t">Every theorem of the layer, by area</span></h2></div></header>
-<p>The 118 theorems of release <code>v0.19.0</code>, in 10 areas, read from its manifest. 🔌 marks an <code>API</code> lemma,
+<p>The 118 theorems of release <code>v0.19.1</code>, in 10 areas, read from its manifest. 🔌 marks an <code>API</code> lemma,
 🏛️ a <code>showcase</code> theorem; each name links to its card, and each area gives the line that imports it.</p>
 <div class="call al-dia"><div class="call-i">🔄</div><div class="call-c"><b>This list grows with every release.</b> The theorems available today — with their cards, search and examples — are always at <a href="https://karlesmarin.github.io/blueprints/reusable/">https://karlesmarin.github.io/blueprints/reusable/</a>. Follow the link from this PDF to see the current list.</div></div>
 <div class="area" style="--c:#2E8B57"><span class="area-e">🧩</span>Combinatorics<span class="area-n">30</span><code class="area-imp">import Formalizations.Reusable.Combinatorics</code></div><div class="fichas">
@@ -869,8 +869,8 @@ A search that finds no counterexample only tells you about the cases it tried.</
 </div>
 </section><section class="cap" id="sec-s12-versions-updates-citing-and-contact"><header class="cap-cab"><span class="cap-num">12</span><div><div class="cap-k">Chapter 12</div><h2 id="s12-versions-updates-citing-and-contact"><span class="cap-e">📦</span><span class="cap-t">Versions, updates, citing and contact</span></h2></div></header>
 <ul>
-<li><strong>Pin a release</strong> (<code>rev = "v0.19.0"</code>). The notes of each release list its new theorems
-  (<a href="https://github.com/karlesmarin/formalizations/releases/tag/v0.19.0">notes of v0.19.0</a>); names stay stable within a major series.</li>
+<li><strong>Pin a release</strong> (<code>rev = "v0.19.1"</code>). The notes of each release list its new theorems
+  (<a href="https://github.com/karlesmarin/formalizations/releases/tag/v0.19.1">notes of v0.19.1</a>); names stay stable within a major series.</li>
 <li><strong>Updating</strong>: change <code>rev</code> to the new tag and run <code>lake update</code>. Read the release notes first: a deprecated alias
   tells you the new name.</li>
 <li><strong>Prebuilt archives</strong>: each release attaches compiled archives for Linux and Windows, which Lake downloads instead of
@@ -881,17 +881,17 @@ A search that finds no counterexample only tells you about the cases it tried.</
 <li><strong>Questions, errors, or a theorem you would like</strong>: open an issue at <a href="https://github.com/karlesmarin/formalizations/issues">https://github.com/karlesmarin/formalizations/issues</a>.</li>
 </ul>
 <p><em>I worked with an AI assistant on this guide and its examples; every Lean example in it is compiled against release
-<code>v0.19.0</code>.</em></p>
+<code>v0.19.1</code>.</em></p>
 </section><section class="cap" id="sec-s13-quick-reference"><header class="cap-cab"><span class="cap-num">13</span><div><div class="cap-k">Chapter 13</div><h2 id="s13-quick-reference"><span class="cap-e">🗂️</span><span class="cap-t">Quick reference</span></h2></div></header>
 <div class="chuleta"><div class="chu"><div class="chu-t"><span>🚀</span>Install</div><pre class="mini">lake +leanprover/lean4:v4.35.0 new myproject std.toml
 # lakefile.toml
 [[require]]
 name = "formalizations"
 git  = "https://github.com/karlesmarin/formalizations"
-rev  = "v0.19.0"
+rev  = "v0.19.1"
 
 lake update
-lake lean Example.lean</pre><p class="chu-n">Values of release <a href="https://github.com/karlesmarin/formalizations/releases/tag/v0.19.0">v0.19.0</a>; for a later one, its tag at <a href="https://github.com/karlesmarin/formalizations/releases">releases</a> and its <code>lean-toolchain</code>.</p></div><div class="chu"><div class="chu-t"><span>🔎</span>Find</div><ul><li>Showcase: <a href="https://karlesmarin.github.io/blueprints/reusable/">https://karlesmarin.github.io/blueprints/reusable/</a></li><li><code>#check name</code> — the statement</li><li><code>#print axioms name</code> — the axioms</li><li><code>import Formalizations.Reusable</code> — every area</li></ul></div><div class="chu"><div class="chu-t"><span>✍️</span>Use</div><div class="tabla"><table><tr><td><code>exact t …</code></td><td>the goal is the conclusion</td></tr><tr><td><code>have h := t …</code></td><td>a fact for later tactics</td></tr><tr><td><code>refine t … ?_</code></td><td>hypotheses become goals</td></tr><tr><td><code>rw [t]</code>, <code>simpa using t</code></td><td>equations, small differences</td></tr><tr><td><code>(t …).1</code>, <code>obtain</code></td><td>parts of “and” / “exists”</td></tr></table></div></div><div class="chu"><div class="chu-t"><span>🧾</span>Read a signature</div><ul><li><b class="f-imp">{ }</b> implicit — Lean deduces it</li><li><b class="f-ins">[ ]</b> instance — Lean finds it</li><li><b class="f-exp">( )</b> you supply it</li><li><b class="f-con">after the last :</b> what you get</li></ul></div><div class="chu"><div class="chu-t"><span>🩺</span>Errors</div><ul><li><code>unknown identifier</code> → import / <code>open</code></li><li><code>type mismatch</code> → compare with the card; <code>simpa</code>, <code>push_cast</code></li><li><code>failed to synthesize</code> → a standard type such as <code>Fin k</code></li><li>build takes hours → <code>lake lean &lt;file&gt;</code></li></ul></div><div class="chu"><div class="chu-t"><span>📦</span>Releases</div><ul><li>Pin <code>rev</code>: nothing changes until you change it</li><li>Update: new tag in <code>rev</code>, then <code>lake update</code></li><li>Cite the repository, the tag and the source on the card</li><li>Issues: <a href="https://github.com/karlesmarin/formalizations/issues">https://github.com/karlesmarin/formalizations/issues</a></li></ul></div></div></section></main></div><script>
+lake lean Example.lean</pre><p class="chu-n">Values of release <a href="https://github.com/karlesmarin/formalizations/releases/tag/v0.19.1">v0.19.1</a>; for a later one, its tag at <a href="https://github.com/karlesmarin/formalizations/releases">releases</a> and its <code>lean-toolchain</code>.</p></div><div class="chu"><div class="chu-t"><span>🔎</span>Find</div><ul><li>Showcase: <a href="https://karlesmarin.github.io/blueprints/reusable/">https://karlesmarin.github.io/blueprints/reusable/</a></li><li><code>#check name</code> — the statement</li><li><code>#print axioms name</code> — the axioms</li><li><code>import Formalizations.Reusable</code> — every area</li></ul></div><div class="chu"><div class="chu-t"><span>✍️</span>Use</div><div class="tabla"><table><tr><td><code>exact t …</code></td><td>the goal is the conclusion</td></tr><tr><td><code>have h := t …</code></td><td>a fact for later tactics</td></tr><tr><td><code>refine t … ?_</code></td><td>hypotheses become goals</td></tr><tr><td><code>rw [t]</code>, <code>simpa using t</code></td><td>equations, small differences</td></tr><tr><td><code>(t …).1</code>, <code>obtain</code></td><td>parts of “and” / “exists”</td></tr></table></div></div><div class="chu"><div class="chu-t"><span>🧾</span>Read a signature</div><ul><li><b class="f-imp">{ }</b> implicit — Lean deduces it</li><li><b class="f-ins">[ ]</b> instance — Lean finds it</li><li><b class="f-exp">( )</b> you supply it</li><li><b class="f-con">after the last :</b> what you get</li></ul></div><div class="chu"><div class="chu-t"><span>🩺</span>Errors</div><ul><li><code>unknown identifier</code> → import / <code>open</code></li><li><code>type mismatch</code> → compare with the card; <code>simpa</code>, <code>push_cast</code></li><li><code>failed to synthesize</code> → a standard type such as <code>Fin k</code></li><li>build takes hours → <code>lake lean &lt;file&gt;</code></li></ul></div><div class="chu"><div class="chu-t"><span>📦</span>Releases</div><ul><li>Pin <code>rev</code>: nothing changes until you change it</li><li>Update: new tag in <code>rev</code>, then <code>lake update</code></li><li>Cite the repository, the tag and the source on the card</li><li>Issues: <a href="https://github.com/karlesmarin/formalizations/issues">https://github.com/karlesmarin/formalizations/issues</a></li></ul></div></div></section></main></div><script>
 (function(){
  var nav=document.querySelector('nav.lado');
  document.getElementById('menu').onclick=function(){nav.classList.toggle('abierto');};
