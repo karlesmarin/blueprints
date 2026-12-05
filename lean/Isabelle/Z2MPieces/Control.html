@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Isabelle.Z2MPieces.Control</title><style>
+body{margin:0;font:13px/1.45 Consolas,Menlo,monospace;background:#fbfcfe;color:#1d2733}
+.cab{position:sticky;top:0;z-index:10;background:#e8eef5;border-bottom:1px solid #c9d3de;padding:.5rem 1rem;
+  font:14px Arial,sans-serif;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;box-shadow:0 2px 4px rgba(0,0,0,.08)}
+/* 21-oct, Carles: the header must be OPAQUE: the code lines (position:relative) scrolled over it without a z-index */
+.cab b{font-family:Consolas,Menlo,monospace}.cab a{color:#1a4f8b}
+pre{margin:0;padding:.6rem 0;counter-reset:l}
+pre span.l{display:block;padding:0 1rem 0 4.2rem;position:relative;white-space:pre-wrap;scroll-margin-top:5rem}
+pre span.l::before{content:attr(data-n);position:absolute;left:0;width:3.4rem;text-align:right;color:#9aa8b5}
+pre span.l:target{background:#fff3c4;outline:1px solid #e0b000}
+b{color:#1a4f8b;font-weight:600}.c{color:#6a7785;font-style:italic}.c b{color:inherit;font-weight:normal}
+#volver{background:#1a4f8b;color:#fff!important;border-radius:999px;padding:.1rem .7rem;text-decoration:none}
+.lm-pluma{font-size:20px;line-height:1;background:transparent;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
+</style></head><body><div class="cab"><a id="volver" href="#" hidden onclick="history.back();return false" title="Back to where you were, at the same place">← Back</a><a id="atlas" href="../../../index.html" target="_top" title="Back to the Atlas: all the papers and their blueprints">🏛️ Atlas</a><span class="lm-pluma" title="Our Isabelle/HOL proof, machine-checked">✒️</span><b>Isabelle.Z2MPieces.Control</b><span id="gh"> <a href="https://github.com/karlesmarin/formalizations/blob/main/Isabelle/Z2MPieces/Control.thy" target="_blank" rel="noopener">view on GitHub ↗</a></span><span>1 theorems</span></div><pre><span class="l" id="L1" data-n="1">(*  Title:      Control.thy</span><span class="l" id="L2" data-n="2">    Author:     Carles Marin</span><span class="l" id="L3" data-n="3">    Copyright:  Carles Marin</span><span class="l" id="L4" data-n="4">    License:    BSD-3-Clause</span><span class="l" id="L5" data-n="5"> </span><span class="l" id="L6" data-n="6">    Negative control: this theory MUST FAIL.  The hypothesis B &lt;&gt; 0 of pencil_rank_drop cannot be dropped:</span><span class="l" id="L7" data-n="7">    <b>with</b> A = 1 (1 x 1) and B = 0 no A + s B is singular.</span><span class="l" id="L8" data-n="8">*)</span><span class="l" id="L9" data-n="9"> </span><span class="l" id="L10" data-n="10">theory Control</span><span class="l" id="L11" data-n="11">  imports Pencil_Rank_Drop</span><span class="l" id="L12" data-n="12">begin</span><span class="l" id="L13" data-n="13"> </span><span class="l" id="L14" data-n="14"><b>lemma</b> control_must_fail:</span><span class="l" id="L15" data-n="15">  &quot;\&lt;exists&gt;s. psd ((1::real^1^1) + s *\&lt;^sub&gt;R 0) \&lt;and&gt; (\&lt;exists&gt;v. v \&lt;noteq&gt; 0 \&lt;and&gt; ((1::real^1^1) + s *\&lt;^sub&gt;R 0) *v v = 0)&quot;</span><span class="l" id="L16" data-n="16">  <b>by</b> simp</span><span class="l" id="L17" data-n="17"> </span><span class="l" id="L18" data-n="18"><b>end</b></span><span class="l" id="L19" data-n="19"> </span></pre>
+<script>var t=location.hash&&document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView({block:'center'});
+/* 21-oct: opened from a blueprint (same tab), «← Back» returns to the exact spot; the browser keeps the scroll */
+/* 21-oct, Carles: inside a blueprint's central window, no Atlas link (kept on the full page) */
+if(window.top!==window.self||/[?&]panel=1/.test(location.search)){var at=document.getElementById('atlas');if(at)at.hidden=true;}
+var v=document.getElementById('volver');if(window.top===window.self&&document.referrer&&history.length>1){v.hidden=false;
+if(/\/blueprints\/(?!lean\/)|\/web\//.test(document.referrer))v.textContent='← Back to the blueprint';}</script>
+</body></html>
