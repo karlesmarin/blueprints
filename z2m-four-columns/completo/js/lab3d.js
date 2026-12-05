@@ -7,7 +7,7 @@
    colors (one hex per point), and the spec a colorbar {label, stops: [[text, hex], ...]} that says what they mean. The slider shows one list of items per value
    (▶ runs it); with cumulative: true it shows the lists up to the value, a cloud that grows ({current: true}: only at
    its own value).
-   Drag to turn the figure. Registered as window.LemmarioFigures['3d'] (lab.js mounts it). */
+   Drag to turn the figure; spec.zoom sets the initial zoom (default 1). Registered as window.LemmarioFigures['3d'] (lab.js mounts it). */
 (function () {
   var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // 24-nov: en Chrome sin ventana (la revisión de lemmario) nada gira solo: la página tiene que quedar ociosa
@@ -147,7 +147,8 @@
       '<div class="l3-legend"></div></div>';
     var cv = host.querySelector('canvas'), ctx = cv.getContext('2d'), b = bounds(spec);
     var range = host.querySelector('input[type=range]'), val = host.querySelector('.l3-val'), lg = host.querySelector('.l3-legend');
-    var V0 = {yaw: -0.55, pitch: 0.32, zoom: 1}, view = Object.assign({}, V0);
+    // spec.zoom (5-dic, z2m-four-columns: a tetrahedron in its cube overflowed the panel at zoom 1): initial zoom
+    var V0 = {yaw: -0.55, pitch: 0.32, zoom: Number(spec.zoom) || 1}, view = Object.assign({}, V0);
     var auto = !REDUCED && !HEADLESS, playing = false, dirty = true, last = 0, width = 0;
 
     // a cumulative slider adds up its steps (a cloud that grows), except the items marked {current: true}, which
