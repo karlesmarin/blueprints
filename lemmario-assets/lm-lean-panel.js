@@ -14,9 +14,12 @@
     var p=document.createElement('div');p.className='lm-panel';p.setAttribute('role','dialog');
     /* 21-oct, Carles: the window header has the name and Close only; the ✒️ stays in the Lean page's own header
        inside the window, as GitHub does (Carles: «está en dos sitios», «quita el emoji de esa leyenda») */
-    p.innerHTML='<header><b></b>'+
+    /* 5-dic, Carles: «desde la ventana o el nodo tiene que poderse ir al Atlas Lean (la entrada de esa declaración)»:
+       the page inside the window hides its Atlas link (?panel=1), so the header carries it, to the same page and line */
+    p.innerHTML='<header><a class="lm-atlas" target="_blank" rel="noopener" '+
+      'title="Open this declaration in the Atlas (new tab)">Atlas ↗</a><b></b>'+
       '<button type="button" title="Close (Esc)">✕ Close</button></header><iframe title="Lean source"></iframe>';
-    p.querySelector('b').textContent=nombre||'';
+    p.querySelector('b').textContent=nombre||'';p.querySelector('a.lm-atlas').href=href;
     /* ?panel=1: the Lean page knows it is inside the window (no Atlas link) and the URL skips an old cached copy */
     var i=href.indexOf('#'),src=(i<0?href:href.slice(0,i))+'?panel=1'+(i<0?'':href.slice(i));
     p.querySelector('button').onclick=cerrar;p.querySelector('iframe').src=src;
