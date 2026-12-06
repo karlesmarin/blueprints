@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width" name="viewport"/>
+<title>Map: Weighted displays in the 5×4 second-order Zarankiewicz problem</title><style>
+body{font-family:serif;margin:16px 16px 1em;color:#222}
+.cont{margin:0 auto;max-width:1200px;padding:0 1em}
+h1{font-family:'Lucida Grande',Arial,Helvetica,sans-serif;font-weight:normal;font-size:1.8em;margin:.5em 0 .3em}
+#vistas{font-family:serif;position:sticky;top:0;z-index:50;background:#e3edf7;border-bottom:1px solid #b9cde2;
+        padding:.6em .2em;font-size:.9em;display:flex;flex-wrap:wrap;gap:.4em;align-items:center}
+#vistas a{font:13.333px Arial,sans-serif;border:1px solid #9fb7cf;background:#fff;border-radius:4px;padding:.2em .8em;
+          color:#222;text-decoration:none}
+#vistas a.on{background:#1cac78;color:#fff;border-color:#1cac78;font-weight:600}
+.aporta{border-left:4px solid #2b6cb0;background:#f5f8fc;padding:.2em 1em;margin:.6em 0 1em}
+.aporta h2{font-family:'Lucida Grande',Arial,Helvetica,sans-serif;font-weight:normal;font-size:1.15em;margin:.6em 0 .2em}
+.cifras{display:flex;flex-wrap:wrap;gap:.6em;margin:.6em 0;align-items:center}
+.cifra{border-radius:8px;padding:.4em .9em;font-size:.95em;background:#f2f4f7}
+.c-lean{background:#c8f0dc;border:1px solid #1cac78}
+.c-part{background:#e9f8f0;border:1px dashed #1cac78}
+.c-prog{background:#d6e9fb;border:1px solid #2b6cb0}
+.c-paper{background:#fff;border:1px solid #888}
+.nota{font-size:.85em;color:#555}
+.mapa{overflow-x:auto;border:1px solid #e3e8ee;border-radius:8px;padding:.5em;margin-top:.8em}
+.mapa svg{max-width:100%;height:auto}
+a{color:#1a4f8b}
+.campos{border-left:4px solid #8a99a8;background:#f7f8fa;padding:.2em 1em;margin:.6em 0 1em}
+.campos h2{font-family:'Lucida Grande',Arial,Helvetica,sans-serif;font-weight:normal;font-size:1.15em;margin:.6em 0 .2em}
+.campos ul{margin-top:.2em}
+
+.campo-index{justify-content:center}
+.campo{display:flex;flex-wrap:wrap;gap:.35em;align-items:center;margin:.3em 0 .8em;font:13px Arial,sans-serif}
+.campo .campo-main{background:#2b6cb0;color:#fff;border-radius:12px;padding:.15em .8em;font-weight:600}
+.campo a.msc{border:1px solid #9fb7cf;border-radius:12px;padding:.1em .6em;color:#1a4f8b;text-decoration:none;
+             background:#fff}
+.campo a.msc-p{border-color:#2b6cb0;font-weight:600}
+
+</style><link data-lm="pdf-css" href="../lemmario-assets/pdf-css.css" rel="stylesheet"/><link data-lm="pc-map-css" href="../lemmario-assets/pc-map-css.css" rel="stylesheet"/><script data-lm="pc-embed" src="../lemmario-assets/pc-embed.js"></script>
+<link data-lm="pc-embed-css" href="../lemmario-assets/pc-embed-css.css" rel="stylesheet"/>
+<link data-lm="pc-head-css" href="../lemmario-assets/pc-head-css.css" rel="stylesheet"/><link data-lm="lm-maphere-css" href="../lemmario-assets/lm-maphere-css.css" rel="stylesheet"/>
+<style id="lm-print-css" media="print">
+html,body{height:auto !important;overflow:visible !important;background:#fff !important}
+body{display:block !important}
+.pc-wrap,.pc-panel,.wrapper,.content,.cont{display:block !important;height:auto !important;overflow:visible !important;
+  position:static !important;max-height:none !important}
+section.pc-pane,section.pc-pane[hidden]{display:block !important}
+nav.pc-toc,nav.toc,nav.prev_up_next,header.pc-head nav,header nav.pc-opts,.thm_header_hidden_extras,.modal-container,
+button,.lm-figslot,.lm-figform,.lm-figtoggle,details.b-lab,#lm-tour,.lm-tourbtn,.lm-help,.lm-dl,#explore-banner,.toc-toggle{
+  display:none !important}
+a.lm-map,a.lm-cite,a.lm-report,a.icon,.lm-citebox,#lm-cite-box,span.expand-proof,.mz-bar{display:none !important}
+.lm-was-summary{font-weight:600;margin:.2em 0 .4em}
+div.proof_content{display:block !important}  /* a proof folded on screen is printed all the same */
+.b-fig{break-inside:avoid}  /* a figure and its caption move together: no empty box left behind */
+.b-fig img{width:auto !important;max-width:100% !important;max-height:150mm;margin:0 auto}
+header.pc-head,header{position:static !important}
+details>summary{list-style:none}
+details>summary::-webkit-details-marker{display:none}
+img{display:inline !important;max-width:100%;break-inside:avoid}
+[class$="_thmwrapper"]{break-inside:avoid-page}
+a{text-decoration:none}
+@page{size:A4;margin:12mm 12mm 14mm;@bottom-right{content:counter(page) " / " counter(pages);font:9px Arial,sans-serif;color:#777}}
+@page graph{size:1341pt 1006pt;margin:24pt}
+header.pc-head,.pc-paneltitle,#pane-deps{page:graph}
+#pane-deps{break-after:page}
+section.pc-pane .mapa{max-width:none !important;overflow:visible !important;height:auto !important;border:0 !important}
+section.pc-pane .mapa svg{width:1293pt !important;height:638pt !important;max-width:none !important;
+  max-height:none !important;min-width:0 !important}
+</style>
+</head><body class="pc-frame"><header class="pc-head"><a class="pc-title" href="index.html" title="Weighted displays in the 5×4 second-order Zarankiewicz problem: blueprint"><span class="pc-emoji"><svg aria-label="blueprint" class="pc-bp" height="1.15em" role="img" viewbox="0 0 32 32" width="1.15em"><defs><lineargradient id="pc-bp-sheet" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3a7fd0"></stop><stop offset="1" stop-color="#123f7a"></stop></lineargradient></defs><rect fill="url(#pc-bp-sheet)" height="30" rx="4" stroke="#0d2f5c" stroke-width="1" width="30" x="1" y="1"></rect><path d="M4.5 2.2H27.5" stroke="#ffffff" stroke-linecap="round" stroke-opacity=".45" stroke-width="1"></path><path d="M5 9H27M5 16H27M5 23H27M9 5V27M16 5V27M23 5V27" stroke="#ffffff" stroke-opacity=".16" stroke-width=".7"></path><g fill="none" stroke="#08264d" stroke-linejoin="round" stroke-opacity=".75" stroke-width="1.5" transform="translate(2.5 1.1)"><path d="M16.00 15.91L16.78 17.30L15.86 18.11L14.57 17.18L13.41 17.73L13.30 19.32L12.10 19.51L11.51 18.03L10.24 17.86L9.29 19.15L8.17 18.65L8.48 17.09L7.50 16.26L6.01 16.83L5.34 15.81L6.44 14.66L6.07 13.43L4.50 13.10L4.49 11.88L6.04 11.51L6.39 10.27L5.25 9.15L5.90 8.12L7.40 8.65L8.36 7.79L8.02 6.24L9.12 5.72L10.10 6.97L11.37 6.77L11.92 5.28L13.13 5.44L13.27 7.02L14.45 7.54L15.72 6.58L16.65 7.37L15.91 8.78L16.62 9.85L18.21 9.73L18.57 10.90L17.18 11.69L17.20 12.97L18.61 13.73L18.28 14.90L16.68 14.82Z"></path><path d="M17.31 16.96L16.07 15.97L16.77 14.85L18.21 15.53L19.21 15.00L19.45 13.43L20.77 13.47L20.90 15.06L21.86 15.66L23.34 15.08L23.96 16.25L22.65 17.15L22.61 18.29L23.86 19.28L23.15 20.40L21.72 19.72L20.71 20.25L20.48 21.82L19.15 21.78L19.03 20.19L18.07 19.59L16.58 20.17L15.96 19.00L17.27 18.10Z"></path><circle cx="11.60" cy="12.40" r="1.90"></circle><circle cx="19.96" cy="17.63" r="1.10"></circle></g><g fill="#ffffff" fill-opacity=".14" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" transform="translate(1.7 0)"><path d="M16.00 15.91L16.78 17.30L15.86 18.11L14.57 17.18L13.41 17.73L13.30 19.32L12.10 19.51L11.51 18.03L10.24 17.86L9.29 19.15L8.17 18.65L8.48 17.09L7.50 16.26L6.01 16.83L5.34 15.81L6.44 14.66L6.07 13.43L4.50 13.10L4.49 11.88L6.04 11.51L6.39 10.27L5.25 9.15L5.90 8.12L7.40 8.65L8.36 7.79L8.02 6.24L9.12 5.72L10.10 6.97L11.37 6.77L11.92 5.28L13.13 5.44L13.27 7.02L14.45 7.54L15.72 6.58L16.65 7.37L15.91 8.78L16.62 9.85L18.21 9.73L18.57 10.90L17.18 11.69L17.20 12.97L18.61 13.73L18.28 14.90L16.68 14.82Z"></path><path d="M17.31 16.96L16.07 15.97L16.77 14.85L18.21 15.53L19.21 15.00L19.45 13.43L20.77 13.47L20.90 15.06L21.86 15.66L23.34 15.08L23.96 16.25L22.65 17.15L22.61 18.29L23.86 19.28L23.15 20.40L21.72 19.72L20.71 20.25L20.48 21.82L19.15 21.78L19.03 20.19L18.07 19.59L16.58 20.17L15.96 19.00L17.27 18.10Z"></path><circle cx="11.60" cy="12.40" r="1.90"></circle><circle cx="19.96" cy="17.63" r="1.10"></circle></g><path d="M8.6 27.2H23.4M8.6 25.9V28.5M23.4 25.9V28.5" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="1"></path></svg></span> Blueprint</a><nav><a href="index.html">📘 Blueprint</a><a href="tour.html">📱 In 5 screens</a><a class="on" href="mapa.html">🗺️ Map</a><a href="pdf.html">📕 PDF</a><a href="dep_graph_document.html">🕸️ Graph</a><a href="referee.html">🔎 Referee</a><a href="https://karlesmarin.github.io/blueprints/">Atlas</a><span class="lm-version" style="font:12px Arial,sans-serif;color:#d6e2ee;margin-left:.5em;align-self:center">Follows the paper v1 (<a href="https://doi.org/10.5281/zenodo.24889243" rel="noopener" style="color:inherit;text-decoration:underline;border:0;padding:0;background:none;border-radius:0;white-space:nowrap" target="_blank" title="The published paper (Zenodo)">doi:10.5281/zenodo.24889243</a>) · no errata</span><a class="lm-dl" download="z2m-weighted-5x4-map.pdf" href="mapa.pdf" title="The map as a PDF: the graph alone on its first page, at full size (zoom in to read every box)">⬇ Map PDF</a><a class="lm-help" href="guide.html" title="How to use this site">❓ How to use</a></nav></header>
+<div class="pc-wrap"><nav class="pc-toc"><ul><li><a href="#deps">🕸️ Dependency map</a></li><li><a href="#results">Main results</a></li></ul></nav><div class="pc-panel"><div class="cont"><div class="pc-paneltitle"><h1>🗺️ Map of <i>Weighted displays in the 5×4 second-order Zarankiewicz problem</i></h1><div class="campo" title="Fields of the paper">🏷️ <a class="msc msc-p" href="https://zbmath.org/classification/?q=cc:05C35" rel="noopener" target="_blank" title="MSC 2020 05C35">05C35</a> <a class="msc" href="https://zbmath.org/classification/?q=cc:11E25" rel="noopener" target="_blank" title="MSC 2020 11E25">11E25</a> <a class="msc" href="https://zbmath.org/classification/?q=cc:14P10" rel="noopener" target="_blank" title="MSC 2020 14P10">14P10</a> <a class="msc" href="https://zbmath.org/classification/?q=cc:90C22" rel="noopener" target="_blank" title="MSC 2020 90C22">90C22</a></div></div><section class="pc-pane" id="pane-deps"><div class="cifras">
+<span class="cifra"><b>18</b> results</span>
+<span class="cifra c-lean" title="statements whose whole statement is proved in Lean">✅ <b>0</b> entirely in Lean</span>
+<span class="cifra c-part" title="statements with a part proved in Lean: the box says which part">◐ <b>4</b> partly in Lean</span>
+<span class="cifra c-prog">💻 <b>8</b> checked by a program</span>
+<span class="cifra c-paper">written proof only</span>
+<span class="nota">(a result can carry several tags)</span>
+</div><p class="nota">Dependencies in the written proof: an arrow A → B means that this proof of B uses A. Every result rests
+on its written proof; the tags record what was checked besides, and each statement's “Evidence &amp; scope” block says
+how far. The colour of a box is its strongest tag, in the order above; the tags in the box give the rest. Boxes with a
+thick border are the main results; click a box to read the statement.</p><div class="mapa"><svg height="638pt" style="min-width:760px" viewbox="0.00 0.00 1293.00 638.00" width="1293pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" id="graph0" transform="scale(1 1) rotate(0) translate(4 633.98)">
+<g class="cluster" id="clust1">
+<title>cluster_0</title>
+<path d="M12,-107.33C12,-107.33 152,-107.33 152,-107.33 158,-107.33 164,-113.33 164,-119.33 164,-119.33 164,-406.19 164,-406.19 164,-412.19 158,-418.19 152,-418.19 152,-418.19 12,-418.19 12,-418.19 6,-418.19 0,-412.19 0,-406.19 0,-406.19 0,-119.33 0,-119.33 0,-113.33 6,-107.33 12,-107.33" fill="none" stroke="#c9d6e3" stroke-dasharray="5,2"></path>
+<text fill="#445566" font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="82" xml:space="preserve" y="-402.8">Statement</text>
+</g>
+<g class="cluster" id="clust2">
+<title>cluster_1</title>
+<path d="M462,-318.86C462,-318.86 727,-318.86 727,-318.86 733,-318.86 739,-324.86 739,-330.86 739,-330.86 739,-406.19 739,-406.19 739,-412.19 733,-418.19 727,-418.19 727,-418.19 462,-418.19 462,-418.19 456,-418.19 450,-412.19 450,-406.19 450,-406.19 450,-330.86 450,-330.86 450,-324.86 456,-318.86 462,-318.86" fill="none" stroke="#c9d6e3" stroke-dasharray="5,2"></path>
+<text fill="#445566" font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="594.5" xml:space="preserve" y="-402.8">From 69,410 classes to 29</text>
+</g>
+<g class="cluster" id="clust3">
+<title>cluster_2</title>
+<path d="M301,-429.57C301,-429.57 1273,-429.57 1273,-429.57 1279,-429.57 1285,-435.57 1285,-441.57 1285,-441.57 1285,-617.98 1285,-617.98 1285,-623.98 1279,-629.98 1273,-629.98 1273,-629.98 301,-629.98 301,-629.98 295,-629.98 289,-623.98 289,-617.98 289,-617.98 289,-441.57 289,-441.57 289,-435.57 295,-429.57 301,-429.57" fill="none" stroke="#c9d6e3" stroke-dasharray="5,2"></path>
+<text fill="#445566" font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="787" xml:space="preserve" y="-614.58">The Gram fibre and five lemmas</text>
+</g>
+<g class="cluster" id="clust4">
+<title>cluster_3</title>
+<path d="M184,-315.49C184,-315.49 428,-315.49 428,-315.49 434,-315.49 440,-321.49 440,-327.49 440,-327.49 440,-409.57 440,-409.57 440,-415.57 434,-421.57 428,-421.57 428,-421.57 184,-421.57 184,-421.57 178,-421.57 172,-415.57 172,-409.57 172,-409.57 172,-327.49 172,-327.49 172,-321.49 178,-315.49 184,-315.49" fill="none" stroke="#c9d6e3" stroke-dasharray="5,2"></path>
+<text fill="#445566" font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="306" xml:space="preserve" y="-406.17">The 25 classes</text>
+</g>
+<g class="cluster" id="clust5">
+<title>cluster_4</title>
+<path d="M759,-318.86C759,-318.86 1203,-318.86 1203,-318.86 1209,-318.86 1215,-324.86 1215,-330.86 1215,-330.86 1215,-406.19 1215,-406.19 1215,-412.19 1209,-418.19 1203,-418.19 1203,-418.19 759,-418.19 759,-418.19 753,-418.19 747,-412.19 747,-406.19 747,-406.19 747,-330.86 747,-330.86 747,-324.86 753,-318.86 759,-318.86" fill="none" stroke="#c9d6e3" stroke-dasharray="5,2"></path>
+<text fill="#445566" font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="981" xml:space="preserve" y="-402.8">The four remaining classes</text>
+</g>
+<g class="cluster" id="clust6">
+<title>cluster_5</title>
+<path d="M923,-94.58C923,-94.58 1047,-94.58 1047,-94.58 1053,-94.58 1059,-100.58 1059,-106.58 1059,-106.58 1059,-194.66 1059,-194.66 1059,-200.66 1053,-206.66 1047,-206.66 1047,-206.66 923,-206.66 923,-206.66 917,-206.66 911,-200.66 911,-194.66 911,-194.66 911,-106.58 911,-106.58 911,-100.58 917,-94.58 923,-94.58" fill="none" stroke="#c9d6e3" stroke-dasharray="5,2"></path>
+<text fill="#445566" font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="985" xml:space="preserve" y="-191.25">Closedness and regularity</text>
+</g>
+<g class="cluster" id="clust7">
+<title>cluster_6</title>
+<path d="M778,0C778,0 1039,0 1039,0 1045,0 1051,-6 1051,-12 1051,-12 1051,-74.58 1051,-74.58 1051,-80.58 1045,-86.58 1039,-86.58 1039,-86.58 778,-86.58 778,-86.58 772,-86.58 766,-80.58 766,-74.58 766,-74.58 766,-12 766,-12 766,-6 772,0 778,0" fill="none" stroke="#c9d6e3" stroke-dasharray="5,2"></path>
+<text fill="#445566" font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="908.5" xml:space="preserve" y="-71.18">Open questions</text>
+</g>
+<!-- def:w -->
+<g class="node" id="node1">
+<title>def:w</title>
+<g id="a_node1"><a target="_top" xlink:href="index.html#def:w" xlink:title="Definition 1: Positive square weights and arbitrary nonzero binomial ratios">
+<path d="M130.3,-387.94C130.3,-387.94 33.7,-387.94 33.7,-387.94 27.7,-387.94 21.7,-381.94 21.7,-375.94 21.7,-375.94 21.7,-338.86 21.7,-338.86 21.7,-332.86 27.7,-326.86 33.7,-326.86 33.7,-326.86 130.3,-326.86 130.3,-326.86 136.3,-326.86 142.3,-332.86 142.3,-338.86 142.3,-338.86 142.3,-375.94 142.3,-375.94 142.3,-381.94 136.3,-387.94 130.3,-387.94" fill="#ffffff" stroke="#888888" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="82" xml:space="preserve" y="-372.92">Definition 1</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="82" xml:space="preserve" y="-360.17">Positive square weights</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="82" xml:space="preserve" y="-347.42">and arbitrary nonzero</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="82" xml:space="preserve" y="-334.67">binomial ratios</text>
+</a>
+</g>
+</g>
+<!-- thm:main -->
+<g class="node" id="node2">
+<title>thm:main</title>
+<g id="a_node2"><a target="_top" xlink:href="index.html#thm:main" xlink:title="Theorem 2: The complete 5×4 support census: proved, conditional and open cases">
+<path d="M144.18,-283.49C144.18,-283.49 19.82,-283.49 19.82,-283.49 13.82,-283.49 7.83,-277.49 7.83,-271.49 7.83,-271.49 7.83,-228.41 7.83,-228.41 7.83,-222.41 13.83,-216.41 19.83,-216.41 19.83,-216.41 144.18,-216.41 144.18,-216.41 150.18,-216.41 156.18,-222.41 156.18,-228.41 156.18,-228.41 156.18,-271.49 156.18,-271.49 156.18,-277.49 150.18,-283.49 144.18,-283.49" fill="#ffffff" stroke="#888888" stroke-width="2.6"></path>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="82" xml:space="preserve" y="-267.05">Theorem 2</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="82" xml:space="preserve" y="-252.8">The complete 5×4 support</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="82" xml:space="preserve" y="-238.55">census: proved,</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="82" xml:space="preserve" y="-224.3">conditional and open cases</text>
+</a>
+</g>
+</g>
+<!-- def:w&#45;&gt;thm:main -->
+<g class="edge" id="edge1">
+<title>def:w-&gt;thm:main</title>
+<path d="M82,-326.47C82,-316.08 82,-304.24 82,-293.06" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="84.45,-293.18 82,-286.18 79.55,-293.18 84.45,-293.18" stroke="#9aa8b5"></polygon>
+</g>
+<!-- cor:z -->
+<g class="node" id="node3">
+<title>cor:z</title>
+<g id="a_node3"><a target="_top" xlink:href="index.html#cor:z" xlink:title="Corollary 3: What would decide the weighted invariant">
+<path d="M136.55,-163.66C136.55,-163.66 41.45,-163.66 41.45,-163.66 35.45,-163.66 29.45,-157.66 29.45,-151.66 29.45,-151.66 29.45,-127.34 29.45,-127.34 29.45,-121.34 35.45,-115.34 41.45,-115.34 41.45,-115.34 136.55,-115.34 136.55,-115.34 142.55,-115.34 148.55,-121.34 148.55,-127.34 148.55,-127.34 148.55,-151.66 148.55,-151.66 148.55,-157.66 142.55,-163.66 136.55,-163.66" fill="#ffffff" stroke="#888888" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="89" xml:space="preserve" y="-148.65">Corollary 3</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="89" xml:space="preserve" y="-135.9">What would decide the</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="89" xml:space="preserve" y="-123.15">weighted invariant</text>
+</a>
+</g>
+</g>
+<!-- thm:main&#45;&gt;cor:z -->
+<g class="edge" id="edge8">
+<title>thm:main-&gt;cor:z</title>
+<path d="M84.18,-215.23C85.05,-201.66 86.06,-186.08 86.92,-172.67" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="89.36,-172.87 87.37,-165.73 84.48,-172.56 89.36,-172.87" stroke="#9aa8b5"></polygon>
+</g>
+<!-- q:2 -->
+<g class="node" id="node18">
+<title>q:2</title>
+<g id="a_node18"><a target="_top" xlink:href="index.html#q:2" xlink:title="Question 2: A weight with length 14?">
+<path d="M890.43,-50.16C890.43,-50.16 785.57,-50.16 785.57,-50.16 779.57,-50.16 773.57,-44.16 773.57,-38.16 773.57,-38.16 773.57,-26.16 773.57,-26.16 773.57,-20.16 779.57,-14.16 785.57,-14.16 785.57,-14.16 890.43,-14.16 890.43,-14.16 896.43,-14.16 902.43,-20.16 902.43,-26.16 902.43,-26.16 902.43,-38.17 902.43,-38.17 902.43,-44.16 896.43,-50.16 890.43,-50.16" fill="#ffffff" stroke="#888888" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="838" xml:space="preserve" y="-34.94">Question 2</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="838" xml:space="preserve" y="-22.19">A weight with length 14?</text>
+</a>
+</g>
+</g>
+<!-- cor:z&#45;&gt;q:2 -->
+<g class="edge" id="edge28">
+<title>cor:z-&gt;q:2</title>
+<path d="M149.03,-130.05C285.22,-110.9 617.24,-64.21 765,-43.43" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="765.09,-45.89 771.68,-42.49 764.41,-41.04 765.09,-45.89" stroke="#9aa8b5"></polygon>
+</g>
+<!-- prop:69247 -->
+<g class="node" id="node4">
+<title>prop:69247</title>
+<g id="a_node4"><a target="_top" xlink:href="index.html#prop:69247" xlink:title="Proposition 4: 69,247 weight-uniform exact witnesses">
+<path d="M566.3,-387.94C566.3,-387.94 469.7,-387.94 469.7,-387.94 463.7,-387.94 457.7,-381.94 457.7,-375.94 457.7,-375.94 457.7,-338.86 457.7,-338.86 457.7,-332.86 463.7,-326.86 469.7,-326.86 469.7,-326.86 566.3,-326.86 566.3,-326.86 572.3,-326.86 578.3,-332.86 578.3,-338.86 578.3,-338.86 578.3,-375.94 578.3,-375.94 578.3,-381.94 572.3,-387.94 566.3,-387.94" fill="#d6e9fb" stroke="#2b6cb0" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="518" xml:space="preserve" y="-372.92">Proposition 4</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="518" xml:space="preserve" y="-360.17">69,247 weight-uniform</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="518" xml:space="preserve" y="-347.42">exact witnesses</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="518" xml:space="preserve" y="-334.67">💻 program</text>
+</a>
+</g>
+</g>
+<!-- prop:69247&#45;&gt;thm:main -->
+<g class="edge" id="edge3">
+<title>prop:69247-&gt;thm:main</title>
+<path d="M470.28,-326.33C462.38,-322.22 454.11,-318.42 446,-315.49 353.09,-281.98 240.34,-265.44 165.19,-257.57" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="165.84,-255.17 158.63,-256.89 165.34,-260.05 165.84,-255.17" stroke="#9aa8b5"></polygon>
+</g>
+<!-- lem:dD -->
+<g class="node" id="node5">
+<title>lem:dD</title>
+<g id="a_node5"><a target="_top" xlink:href="index.html#lem:dD" xlink:title="Lemma 5: Count the displayed span inside a subgrid">
+<path d="M718.67,-381.56C718.67,-381.56 615.33,-381.56 615.33,-381.56 609.33,-381.56 603.33,-375.56 603.33,-369.56 603.33,-369.56 603.33,-345.23 603.33,-345.23 603.33,-339.23 609.33,-333.23 615.33,-333.23 615.33,-333.23 718.67,-333.23 718.67,-333.23 724.67,-333.23 730.67,-339.23 730.67,-345.23 730.67,-345.23 730.67,-369.56 730.67,-369.56 730.67,-375.56 724.67,-381.56 718.67,-381.56" fill="#ffffff" stroke="#888888" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="667" xml:space="preserve" y="-366.55">Lemma 5</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="667" xml:space="preserve" y="-353.8">Count the displayed span</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="667" xml:space="preserve" y="-341.05">inside a subgrid</text>
+</a>
+</g>
+</g>
+<!-- lem:dD&#45;&gt;thm:main -->
+<g class="edge" id="edge2">
+<title>lem:dD-&gt;thm:main</title>
+<path d="M629.56,-332.72C617.64,-326.16 604.13,-319.7 591,-315.49 446.19,-269.11 268.19,-255.88 165.64,-252.22" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="165.76,-249.77 158.68,-251.99 165.6,-254.67 165.76,-249.77" stroke="#9aa8b5"></polygon>
+</g>
+<!-- lem:fixed -->
+<g class="node" id="node6">
+<title>lem:fixed</title>
+<g id="a_node6"><a target="_top" xlink:href="index.html#lem:fixed" xlink:title="Lemma 6: A fixed pair forces proportional Gram columns. In Lean: added to the Lean repository after publication (06-dec-2026): First statement derived from the displayed polynomial (Gram entries fixed by the support); matrix part of the converse (deleting v and the proportional prolongation preserve PSD and rank). That the prolongation is again a Gram matrix of P is a written proof.">
+<path d="M456.8,-599.73C456.8,-599.73 309.2,-599.73 309.2,-599.73 303.2,-599.73 297.2,-593.73 297.2,-587.73 297.2,-587.73 297.2,-550.65 297.2,-550.65 297.2,-544.65 303.2,-538.65 309.2,-538.65 309.2,-538.65 456.8,-538.65 456.8,-538.65 462.8,-538.65 468.8,-544.65 468.8,-550.65 468.8,-550.65 468.8,-587.73 468.8,-587.73 468.8,-593.73 462.8,-599.73 456.8,-599.73" fill="#e9f8f0" stroke="#1cac78" stroke-dasharray="5,2" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="383" xml:space="preserve" y="-584.72">Lemma 6</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="383" xml:space="preserve" y="-571.97">A fixed pair forces</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="383" xml:space="preserve" y="-559.22">proportional Gram columns</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="383" xml:space="preserve" y="-546.47">◐ part in Lean · after publication</text>
+</a>
+</g>
+</g>
+<!-- thm:25 -->
+<g class="node" id="node12">
+<title>thm:25</title>
+<g id="a_node12"><a target="_top" xlink:href="index.html#thm:25" xlink:title="Theorem 12: Eight primitives reduce 25 classes for every weight. In Lean: added to the Lean repository after publication (06-dec-2026): Two general steps used by every path: length at most r iff a PSD Gram matrix of rank at most r; heredity (irreducibility descends to sub-lists). The paths through each primitive are written proofs.">
+<path d="M420.3,-391.31C420.3,-391.31 191.7,-391.31 191.7,-391.31 185.7,-391.31 179.7,-385.31 179.7,-379.31 179.7,-379.31 179.7,-335.48 179.7,-335.48 179.7,-329.48 185.7,-323.48 191.7,-323.48 191.7,-323.48 420.3,-323.48 420.3,-323.48 426.3,-323.48 432.3,-329.48 432.3,-335.48 432.3,-335.48 432.3,-379.31 432.3,-379.31 432.3,-385.31 426.3,-391.31 420.3,-391.31" fill="#e9f8f0" stroke="#1cac78" stroke-dasharray="5,2" stroke-width="2.6"></path>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="306" xml:space="preserve" y="-374.88">Theorem 12</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="306" xml:space="preserve" y="-360.62">Eight primitives reduce 25</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="306" xml:space="preserve" y="-346.38">classes for every weight</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="306" xml:space="preserve" y="-332.12">◐ part in Lean · after publication · 💻 program</text>
+</a>
+</g>
+</g>
+<!-- lem:fixed&#45;&gt;thm:25 -->
+<g class="edge" id="edge12">
+<title>lem:fixed-&gt;thm:25</title>
+<path d="M371.97,-538.13C358.71,-502.02 336.39,-441.21 321.43,-400.46" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="323.77,-399.74 319.07,-394 319.17,-401.42 323.77,-399.74" stroke="#9aa8b5"></polygon>
+</g>
+<!-- prop:R -->
+<g class="node" id="node15">
+<title>prop:R</title>
+<g id="a_node15"><a target="_top" xlink:href="index.html#prop:R" xlink:title="Proposition 15: 9770: reducibility on an explicit closed region">
+<path d="M866.8,-387.94C866.8,-387.94 767.2,-387.94 767.2,-387.94 761.2,-387.94 755.2,-381.94 755.2,-375.94 755.2,-375.94 755.2,-338.86 755.2,-338.86 755.2,-332.86 761.2,-326.86 767.2,-326.86 767.2,-326.86 866.8,-326.86 866.8,-326.86 872.8,-326.86 878.8,-332.86 878.8,-338.86 878.8,-338.86 878.8,-375.94 878.8,-375.94 878.8,-381.94 872.8,-387.94 866.8,-387.94" fill="#d6e9fb" stroke="#2b6cb0" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="817" xml:space="preserve" y="-372.92">Proposition 15</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="817" xml:space="preserve" y="-360.17">9770: reducibility on an</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="817" xml:space="preserve" y="-347.42">explicit closed region</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="817" xml:space="preserve" y="-334.67">💻 program</text>
+</a>
+</g>
+</g>
+<!-- lem:fixed&#45;&gt;prop:R -->
+<g class="edge" id="edge20">
+<title>lem:fixed-&gt;prop:R</title>
+<path d="M469.17,-541.67C473.16,-540.61 477.12,-539.6 481,-538.65 573.71,-515.96 608.94,-545.67 692,-498.65 695.01,-496.94 749.09,-435.72 785.12,-394.74" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="786.96,-396.36 789.74,-389.49 783.28,-393.12 786.96,-396.36" stroke="#9aa8b5"></polygon>
+</g>
+<!-- lem:fusion -->
+<g class="node" id="node7">
+<title>lem:fusion</title>
+<g id="a_node7"><a target="_top" xlink:href="index.html#lem:fusion" xlink:title="Lemma 7: Merge two star squares with a rank-one deficit. In Lean: added to the Lean repository after publication (06-dec-2026): The star matrix is PSD of rank two and its deficit along the path; the application-specific rank counts are written proofs.">
+<path d="M716.3,-599.73C716.3,-599.73 505.7,-599.73 505.7,-599.73 499.7,-599.73 493.7,-593.73 493.7,-587.73 493.7,-587.73 493.7,-550.65 493.7,-550.65 493.7,-544.65 499.7,-538.65 505.7,-538.65 505.7,-538.65 716.3,-538.65 716.3,-538.65 722.3,-538.65 728.3,-544.65 728.3,-550.65 728.3,-550.65 728.3,-587.73 728.3,-587.73 728.3,-593.73 722.3,-599.73 716.3,-599.73" fill="#e9f8f0" stroke="#1cac78" stroke-dasharray="5,2" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="611" xml:space="preserve" y="-584.72">Lemma 7</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="611" xml:space="preserve" y="-571.97">Merge two star squares</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="611" xml:space="preserve" y="-559.22">with a rank-one deficit</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="611" xml:space="preserve" y="-546.47">◐ part in Lean · after publication · 💻 program</text>
+</a>
+</g>
+</g>
+<!-- lem:first -->
+<g class="node" id="node8">
+<title>lem:first</title>
+<g id="a_node8"><a target="_top" xlink:href="index.html#lem:first" xlink:title="Lemma 8: Stop at fusion or the first exterior PSD boundary">
+<path d="M667.3,-498.65C667.3,-498.65 582.7,-498.65 582.7,-498.65 576.7,-498.65 570.7,-492.65 570.7,-486.65 570.7,-486.65 570.7,-449.57 570.7,-449.57 570.7,-443.57 576.7,-437.57 582.7,-437.57 582.7,-437.57 667.3,-437.57 667.3,-437.57 673.3,-437.57 679.3,-443.57 679.3,-449.57 679.3,-449.57 679.3,-486.65 679.3,-486.65 679.3,-492.65 673.3,-498.65 667.3,-498.65" fill="#ffffff" stroke="#888888" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="625" xml:space="preserve" y="-483.64">Lemma 8</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="625" xml:space="preserve" y="-470.89">Stop at fusion or the</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="625" xml:space="preserve" y="-458.14">first exterior PSD</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="625" xml:space="preserve" y="-445.39">boundary</text>
+</a>
+</g>
+</g>
+<!-- lem:fusion&#45;&gt;lem:first -->
+<g class="edge" id="edge9">
+<title>lem:fusion-&gt;lem:first</title>
+<path d="M615.24,-538.19C616.61,-528.49 618.15,-517.6 619.59,-507.39" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="622.01,-507.77 620.57,-500.5 617.16,-507.09 622.01,-507.77" stroke="#9aa8b5"></polygon>
+</g>
+<!-- rem:where -->
+<g class="node" id="node9">
+<title>rem:where</title>
+<g id="a_node9"><a target="_top" xlink:href="index.html#rem:where" xlink:title="Remark 9: The rank drops at the stopping point">
+<path d="M853.17,-593.36C853.17,-593.36 764.83,-593.36 764.83,-593.36 758.83,-593.36 752.83,-587.36 752.83,-581.36 752.83,-581.36 752.83,-557.03 752.83,-557.03 752.83,-551.03 758.83,-545.03 764.83,-545.03 764.83,-545.03 853.17,-545.03 853.17,-545.03 859.17,-545.03 865.17,-551.03 865.17,-557.03 865.17,-557.03 865.17,-581.36 865.17,-581.36 865.17,-587.36 859.17,-593.36 853.17,-593.36" fill="#ffffff" stroke="#888888" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="809" xml:space="preserve" y="-578.34">Remark 9</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="809" xml:space="preserve" y="-565.59">The rank drops at the</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="809" xml:space="preserve" y="-552.84">stopping point</text>
+</a>
+</g>
+</g>
+<!-- lem:fusion&#45;&gt;rem:where -->
+<g class="edge lm-aux" id="edge10">
+<title>lem:fusion-&gt;rem:where</title>
+<path d="M728.56,-569.19C733.79,-569.19 739.01,-569.19 744.23,-569.19" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="743.93,-571.64 750.93,-569.19 743.93,-566.74 743.93,-571.64" stroke="#9aa8b5"></polygon>
+</g>
+<!-- lem:fusion&#45;&gt;thm:25 -->
+<g class="edge" id="edge13">
+<title>lem:fusion-&gt;thm:25</title>
+<path d="M565.08,-538.16C546.65,-526 525.24,-511.76 506,-498.65 456.48,-464.9 400.68,-425.67 360.63,-397.3" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="362.2,-395.41 355.08,-393.36 359.37,-399.41 362.2,-395.41" stroke="#9aa8b5"></polygon>
+</g>
+<!-- prop:A -->
+<g class="node" id="node13">
+<title>prop:A</title>
+<g id="a_node13"><a target="_top" xlink:href="index.html#prop:A" xlink:title="Proposition 13: 60270: a common-neighbour path on region A">
+<path d="M1036.3,-387.94C1036.3,-387.94 915.7,-387.94 915.7,-387.94 909.7,-387.94 903.7,-381.94 903.7,-375.94 903.7,-375.94 903.7,-338.86 903.7,-338.86 903.7,-332.86 909.7,-326.86 915.7,-326.86 915.7,-326.86 1036.3,-326.86 1036.3,-326.86 1042.3,-326.86 1048.3,-332.86 1048.3,-338.86 1048.3,-338.86 1048.3,-375.94 1048.3,-375.94 1048.3,-381.94 1042.3,-387.94 1036.3,-387.94" fill="#d6e9fb" stroke="#2b6cb0" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="976" xml:space="preserve" y="-372.92">Proposition 13</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="976" xml:space="preserve" y="-360.17">60270: a common-neighbour</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="976" xml:space="preserve" y="-347.42">path on region A</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="976" xml:space="preserve" y="-334.67">💻 program</text>
+</a>
+</g>
+</g>
+<!-- lem:fusion&#45;&gt;prop:A -->
+<g class="edge" id="edge16">
+<title>lem:fusion-&gt;prop:A</title>
+<path d="M707.59,-538.14C736.82,-527.4 768.46,-514.08 796,-498.65 848.87,-469.03 902.83,-424.73 937.7,-393.87" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="939.26,-395.76 942.85,-389.28 936,-392.11 939.26,-395.76" stroke="#9aa8b5"></polygon>
+</g>
+<!-- lem:fusion&#45;&gt;prop:R -->
+<g class="edge" id="edge21">
+<title>lem:fusion-&gt;prop:R</title>
+<path d="M700.32,-538.12C720.85,-528.03 741.25,-515.05 757,-498.65 784.37,-470.16 800.21,-427.25 808.67,-396.41" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="810.97,-397.3 810.38,-389.9 806.23,-396.05 810.97,-397.3" stroke="#9aa8b5"></polygon>
+</g>
+<!-- lem:first&#45;&gt;thm:25 -->
+<g class="edge" id="edge11">
+<title>lem:first-&gt;thm:25</title>
+<path d="M570.19,-438.58C561.61,-435.03 552.69,-431.85 544,-429.57 500.88,-418.24 487.15,-432.8 444,-421.57 420.96,-415.58 397,-405.95 375.63,-395.99" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="376.92,-393.89 369.55,-393.11 374.82,-398.32 376.92,-393.89" stroke="#9aa8b5"></polygon>
+</g>
+<!-- lem:first&#45;&gt;prop:A -->
+<g class="edge" id="edge15">
+<title>lem:first-&gt;prop:A</title>
+<path d="M679.74,-457.28C723.17,-449.55 785.42,-438.61 840,-429.57 862.64,-425.82 869.84,-430.45 891,-421.57 907.32,-414.72 923.38,-404.09 937.07,-393.5" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="938.46,-395.53 942.42,-389.25 935.41,-391.69 938.46,-395.53" stroke="#9aa8b5"></polygon>
+</g>
+<!-- lem:first&#45;&gt;prop:R -->
+<g class="edge" id="edge19">
+<title>lem:first-&gt;prop:R</title>
+<path d="M679.89,-444.32C692.65,-439.26 706.24,-434.07 719,-429.57 730.4,-425.55 734.44,-427.46 745,-421.57 758.35,-414.11 771.4,-403.86 782.65,-393.79" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="784.09,-395.79 787.59,-389.25 780.77,-392.19 784.09,-395.79" stroke="#9aa8b5"></polygon>
+</g>
+<!-- lem:relay -->
+<g class="node" id="node10">
+<title>lem:relay</title>
+<g id="a_node10"><a target="_top" xlink:href="index.html#lem:relay" xlink:title="Lemma 10: The exact signed relay capacity is 2c|λ|. In Lean: added to the Lean repository after publication (06-dec-2026): The relay inequality (capacity 2c|lambda|) and its certificate; the paid block is proved for every p.">
+<path d="M1112.3,-599.73C1112.3,-599.73 901.7,-599.73 901.7,-599.73 895.7,-599.73 889.7,-593.73 889.7,-587.73 889.7,-587.73 889.7,-550.65 889.7,-550.65 889.7,-544.65 895.7,-538.65 901.7,-538.65 901.7,-538.65 1112.3,-538.65 1112.3,-538.65 1118.3,-538.65 1124.3,-544.65 1124.3,-550.65 1124.3,-550.65 1124.3,-587.73 1124.3,-587.73 1124.3,-593.73 1118.3,-599.73 1112.3,-599.73" fill="#e9f8f0" stroke="#1cac78" stroke-dasharray="5,2" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="1007" xml:space="preserve" y="-584.72">Lemma 10</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="1007" xml:space="preserve" y="-571.97">The exact signed relay</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="1007" xml:space="preserve" y="-559.22">capacity is 2c|λ|</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="1007" xml:space="preserve" y="-546.47">◐ part in Lean · after publication · 💻 program</text>
+</a>
+</g>
+</g>
+<!-- lem:relay&#45;&gt;thm:25 -->
+<g class="edge" id="edge14">
+<title>lem:relay-&gt;thm:25</title>
+<path d="M889.34,-540.73C885.52,-540.01 881.73,-539.31 878,-538.65 736.85,-513.73 689.32,-556.07 558,-498.65 514.34,-479.56 518.43,-451.26 476,-429.57 462.95,-422.9 457.83,-426.42 444,-421.57 423.38,-414.34 401.65,-405.17 381.68,-396.08" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="382.88,-393.93 375.49,-393.23 380.83,-398.39 382.88,-393.93" stroke="#9aa8b5"></polygon>
+</g>
+<!-- lem:relay&#45;&gt;prop:A -->
+<g class="edge" id="edge17">
+<title>lem:relay-&gt;prop:A</title>
+<path d="M1002.6,-538.13C997.1,-500.9 987.68,-437.42 981.66,-396.73" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="984.1,-396.47 980.65,-389.91 979.25,-397.19 984.1,-396.47" stroke="#9aa8b5"></polygon>
+</g>
+<!-- prop:C -->
+<g class="node" id="node14">
+<title>prop:C</title>
+<g id="a_node14"><a target="_top" xlink:href="index.html#prop:C" xlink:title="Proposition 14: 60270: an exact two-relay recipe on regions C and C′">
+<path d="M1195.05,-387.94C1195.05,-387.94 1084.95,-387.94 1084.95,-387.94 1078.95,-387.94 1072.95,-381.94 1072.95,-375.94 1072.95,-375.94 1072.95,-338.86 1072.95,-338.86 1072.95,-332.86 1078.95,-326.86 1084.95,-326.86 1084.95,-326.86 1195.05,-326.86 1195.05,-326.86 1201.05,-326.86 1207.05,-332.86 1207.05,-338.86 1207.05,-338.86 1207.05,-375.94 1207.05,-375.94 1207.05,-381.94 1201.05,-387.94 1195.05,-387.94" fill="#d6e9fb" stroke="#2b6cb0" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="1140" xml:space="preserve" y="-372.92">Proposition 14</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="1140" xml:space="preserve" y="-360.17">60270: an exact two-relay</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="1140" xml:space="preserve" y="-347.42">recipe on regions C and C′</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="1140" xml:space="preserve" y="-334.67">💻 program</text>
+</a>
+</g>
+</g>
+<!-- lem:relay&#45;&gt;prop:C -->
+<g class="edge" id="edge18">
+<title>lem:relay-&gt;prop:C</title>
+<path d="M1026.1,-538.13C1049.9,-500.51 1090.7,-436.09 1116.5,-395.46" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="1118.48,-396.9 1120.19,-389.69 1114.35,-394.27 1118.48,-396.9" stroke="#9aa8b5"></polygon>
+</g>
+<!-- lem:relay&#45;&gt;prop:R -->
+<g class="edge" id="edge22">
+<title>lem:relay-&gt;prop:R</title>
+<path d="M979.78,-538.13C945.49,-500.28 886.63,-435.29 849.87,-394.7" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="851.7,-393.07 845.19,-389.53 848.07,-396.36 851.7,-393.07" stroke="#9aa8b5"></polygon>
+</g>
+<!-- lem:col -->
+<g class="node" id="node11">
+<title>lem:col</title>
+<g id="a_node11"><a target="_top" xlink:href="index.html#lem:col" xlink:title="Lemma 11: Positive Schur payments align when their sum has rank one">
+<path d="M1264.67,-599.73C1264.67,-599.73 1161.33,-599.73 1161.33,-599.73 1155.33,-599.73 1149.33,-593.73 1149.33,-587.73 1149.33,-587.73 1149.33,-550.65 1149.33,-550.65 1149.33,-544.65 1155.33,-538.65 1161.33,-538.65 1161.33,-538.65 1264.67,-538.65 1264.67,-538.65 1270.67,-538.65 1276.67,-544.65 1276.67,-550.65 1276.67,-550.65 1276.67,-587.73 1276.67,-587.73 1276.67,-593.73 1270.67,-599.73 1264.67,-599.73" fill="#ffffff" stroke="#888888" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="1213" xml:space="preserve" y="-584.72">Lemma 11</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="1213" xml:space="preserve" y="-571.97">Positive Schur payments</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="1213" xml:space="preserve" y="-559.22">align when their sum has</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="1213" xml:space="preserve" y="-546.47">rank one</text>
+</a>
+</g>
+</g>
+<!-- thm:25&#45;&gt;thm:main -->
+<g class="edge" id="edge7">
+<title>thm:25-&gt;thm:main</title>
+<path d="M233.58,-322.31C210.52,-311.45 184.88,-299.38 161.34,-288.3" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="162.53,-286.15 155.15,-285.38 160.44,-290.58 162.53,-286.15" stroke="#9aa8b5"></polygon>
+</g>
+<!-- prop:A&#45;&gt;thm:main -->
+<g class="edge" id="edge4">
+<title>prop:A-&gt;thm:main</title>
+<path d="M920.89,-326.3C911.17,-322.03 900.96,-318.18 891,-315.49 756.03,-278.99 344.07,-260.29 165.74,-253.73" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="166.03,-251.29 158.94,-253.48 165.85,-256.19 166.03,-251.29" stroke="#9aa8b5"></polygon>
+</g>
+<!-- q:1 -->
+<g class="node" id="node17">
+<title>q:1</title>
+<g id="a_node17"><a target="_top" xlink:href="index.html#q:1" xlink:title="Question 1: Chambers for the four remaining classes">
+<path d="M1031.05,-56.33C1031.05,-56.33 938.95,-56.33 938.95,-56.33 932.95,-56.33 926.95,-50.33 926.95,-44.33 926.95,-44.33 926.95,-20 926.95,-20 926.95,-14 932.95,-8 938.95,-8 938.95,-8 1031.05,-8 1031.05,-8 1037.05,-8 1043.05,-14 1043.05,-20 1043.05,-20 1043.05,-44.33 1043.05,-44.33 1043.05,-50.33 1037.05,-56.33 1031.05,-56.33" fill="#ffffff" stroke="#888888" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="985" xml:space="preserve" y="-41.31">Question 1</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="985" xml:space="preserve" y="-28.56">Chambers for the four</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="985" xml:space="preserve" y="-15.81">remaining classes</text>
+</a>
+</g>
+</g>
+<!-- prop:A&#45;&gt;q:1 -->
+<g class="edge" id="edge24">
+<title>prop:A-&gt;q:1</title>
+<path d="M954.55,-326.41C921.59,-276.32 866.16,-173.36 905,-94.58 905.32,-93.93 926.79,-77.46 947.4,-61.75" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="948.75,-63.8 952.83,-57.61 945.77,-59.91 948.75,-63.8" stroke="#9aa8b5"></polygon>
+</g>
+<!-- prop:C&#45;&gt;thm:main -->
+<g class="edge" id="edge5">
+<title>prop:C-&gt;thm:main</title>
+<path d="M1089.4,-326.36C1080.2,-322.03 1070.5,-318.14 1061,-315.49 893.5,-268.8 370.46,-255.53 165.54,-252.07" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="165.76,-249.62 158.72,-251.96 165.68,-254.52 165.76,-249.62" stroke="#9aa8b5"></polygon>
+</g>
+<!-- prop:D100 -->
+<g class="node" id="node16">
+<title>prop:D100</title>
+<g id="a_node16"><a target="_top" xlink:href="index.html#prop:D100" xlink:title="Proposition 16: An exact regular witness makes reducibility locally stable">
+<path d="M1038.55,-176.41C1038.55,-176.41 931.45,-176.41 931.45,-176.41 925.45,-176.41 919.45,-170.41 919.45,-164.41 919.45,-164.41 919.45,-114.59 919.45,-114.59 919.45,-108.59 925.45,-102.59 931.45,-102.59 931.45,-102.59 1038.55,-102.59 1038.55,-102.59 1044.55,-102.59 1050.55,-108.59 1050.55,-114.59 1050.55,-114.59 1050.55,-164.41 1050.55,-164.41 1050.55,-170.41 1044.55,-176.41 1038.55,-176.41" fill="#d6e9fb" stroke="#2b6cb0" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="985" xml:space="preserve" y="-161.4">Proposition 16</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="985" xml:space="preserve" y="-148.65">An exact regular witness</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="985" xml:space="preserve" y="-135.9">makes reducibility locally</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="985" xml:space="preserve" y="-123.15">stable</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="985" xml:space="preserve" y="-110.4">💻 program</text>
+</a>
+</g>
+</g>
+<!-- prop:C&#45;&gt;prop:D100 -->
+<g class="edge" id="edge23">
+<title>prop:C-&gt;prop:D100</title>
+<path d="M1118.4,-326.38C1091.8,-289.28 1046.3,-225.89 1015.9,-183.6" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="1017.94,-182.24 1011.88,-177.97 1013.95,-185.09 1017.94,-182.24" stroke="#9aa8b5"></polygon>
+</g>
+<!-- prop:C&#45;&gt;q:1 -->
+<g class="edge" id="edge25">
+<title>prop:C-&gt;q:1</title>
+<path d="M1144.8,-326.52C1151.6,-274.3 1157.9,-165.29 1108,-94.58 1094.3,-75.13 1072.6,-61.51 1051.2,-52.13" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="1052.1,-49.86 1044.7,-49.45 1050.23,-54.39 1052.1,-49.86" stroke="#9aa8b5"></polygon>
+</g>
+<!-- prop:R&#45;&gt;thm:main -->
+<g class="edge" id="edge6">
+<title>prop:R-&gt;thm:main</title>
+<path d="M770.66,-326.37C762.38,-322.09 753.63,-318.23 745,-315.49 639.06,-281.92 318.52,-262.38 165.3,-254.72" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="165.86,-252.3 158.75,-254.4 165.62,-257.19 165.86,-252.3" stroke="#9aa8b5"></polygon>
+</g>
+<!-- prop:R&#45;&gt;q:1 -->
+<g class="edge" id="edge27">
+<title>prop:R-&gt;q:1</title>
+<path d="M869.61,-326.4C940.76,-285.57 1059.5,-216.45 1065,-206.66 1089.5,-163.28 1087,-139.26 1065,-94.58 1058.7,-81.71 1048.2,-70.79 1036.9,-61.89" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="1038.41,-59.96 1031.32,-57.78 1035.5,-63.9 1038.41,-59.96" stroke="#9aa8b5"></polygon>
+</g>
+<!-- prop:D100&#45;&gt;q:1 -->
+<g class="edge" id="edge26">
+<title>prop:D100-&gt;q:1</title>
+<path d="M985,-102.25C985,-90.18 985,-76.83 985,-65.12" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="987.45,-65.43 985,-58.43 982.55,-65.43 987.45,-65.43" stroke="#9aa8b5"></polygon>
+</g>
+</g>
+</svg>
+</div></section><section class="pc-pane" id="pane-results"><p>🚀 <b>Start here:</b> <a href="index.html#thm:main"><b>Theorem 2</b></a>: The complete 5×4 support census: proved, conditional and open cases.</p><p><b>Main results:</b></p><ul><li><a href="index.html#thm:main"><b>Theorem 2</b></a>: The complete 5×4 support census: proved, conditional and open cases</li><li><a href="index.html#thm:25"><b>Theorem 12</b></a>: Eight primitives reduce 25 classes for every weight</li></ul></section></div></div></div>
+<script>
+(function(){
+  var panes = [].slice.call(document.querySelectorAll('section.pc-pane')), box = document.querySelector('.pc-panel');
+  if (!panes.length || !box) return;
+  function mark(p){
+    document.querySelectorAll('nav.pc-toc li').forEach(function(li){
+      li.classList.toggle('on', li.querySelector('a').getAttribute('href') === '#' + p.id.slice(5));
+    });
+  }
+  function go(h){
+    var p = document.getElementById('pane-' + h);
+    if (!p) { box.scrollTop = 0; mark(panes[0]); return; }
+    p.scrollIntoView({block: 'start'});
+    mark(p);
+  }
+  box.addEventListener('scroll', function(){
+    var top = box.getBoundingClientRect().top + 90, cur = panes[0];
+    panes.forEach(function(p){ if (p.getBoundingClientRect().top <= top) cur = p; });
+    mark(cur);
+  }, {passive: true});
+  window.addEventListener('hashchange', function(){ go(location.hash.slice(1)); });
+  document.addEventListener('click', function(ev){  // same hash again: no hashchange
+    var a = ev.target.closest && ev.target.closest('nav.pc-toc a');
+    if (a && a.getAttribute('href') === location.hash) { ev.preventDefault(); go(location.hash.slice(1)); }
+  });
+  if (!new URLSearchParams(location.search).get('n')) go(location.hash.slice(1));  // ?n= : maphere places the view
+  else mark(panes[0]);
+})();
+</script>
+<script defer="" src="../lemmario-assets/mapzoom.js"></script>
+<script data-lm="lm-maphere" src="../lemmario-assets/lm-maphere.js"></script>
+<script id="lm-tooltips">
+(function(){
+  var RULES = [["a[href$=\"index.html\"]:not([href*=\"#\"])", "The blueprint: every statement of the paper, with its proof"], ["a[href$=\"mapa.html\"]", "The whole paper on one page: main results, tools and what they serve"], ["a[href$=\"pdf.html\"]", "The paper itself, as a PDF (English or Español)"], ["a[href$=\"dep_graph_document.html\"]", "The graph of all the statements and their dependencies"], ["a[download]", "Download the PDF of the paper"], ["a.libbtn", "All the papers: the library of blueprints"], ["button[data-v=\"paper\"]", "Statements and proofs, as in the paper"], ["button[data-v=\"explore\"]", "Adds explanations, figures, other mathematical languages and labs"], ["a[href$=\"completo/index.html\"], a.lm-completo", "The whole paper: every section, its prose and every statement"], ["a[href$=\"../index.html\"]", "Back to the blueprint (the statements and how they depend on each other)"], ["a[href$=\"tour.html\"]", "The paper in five short screens: the result, in words, how it is proved, what is checked, where to try it"], ["a[href$=\"referee.html\"]", "What a referee has to check by hand: every statement with what supports it"], ["#showmore-minus", "Fold every block of the page (proofs, evidence, figures)"], ["#showmore-plus", "Unfold every block of the page"], ["nav.prev_up_next a", "Back to the start of the blueprint"], ["a.icon:has(svg.icon-cogs)", "Go to the proof"], ["button.modal:has(svg.icon-mindmap)", "Its dependencies: what this statement uses and where it is used"], [".closebtn, .dep-closebtn", "Close"], ["a.icon", "Link to this statement"], ["nav.toc a, nav.pc-toc a", "Read this part of the paper"], ["button.modal.lean", "The parts of this statement checked in Lean, with the code"], [".lean_decl, a.lean_decl", "Open the Lean code of this declaration"], ["a.bib-search", "Search for this reference online"], ["summary", null], ["button.lm-run", "Run the computation with these values"], [".lm-ex button", "Fill in this example and run it"], ["button.lm-goto", "Go to the figure, drawn with these values"], ["button.lm-figlink", "Open the lab of this figure: your own values and the exact results"], ["button.lm-figtoggle", "Show or hide the static figure of the paper"], [".lv-tabs button", "Show this panel of the figure"], [".lv-bar input, .l3-bar input", "Move the slider: the figure follows"], ["a.lm-tourbtn", "A guided tour of this page"], ["a[href*=\"doi.org\"], a[href^=\"doi:\"]", "Open the reference (DOI)"], ["a[href*=\"arxiv.org\"]", "Open the reference on arXiv"], ["a.show", "Show this on the page"]], SUMMARY = [["🛡️", "What was checked besides the written proof, and how far"], ["🖼️", "Show the figure"], ["🧪", "Open the lab: run the computation in your browser"], ["📐", "The definitions this statement uses, copied from the paper"], ["🗺️", "The map of the results"], ["🔎", "Show more"]], NAMES = {"def:w": "Definition 1", "thm:main": "Theorem 2", "cor:z": "Corollary 3", "prop:69247": "Proposition 4", "lem:dD": "Lemma 5", "lem:fixed": "Lemma 6 — Fixed pair", "lem:fusion": "Lemma 7 — Star fusion", "lem:first": "Lemma 8 — First exhaustion", "rem:where": "Remark 9", "lem:relay": "Lemma 10 — Relay inequality", "lem:col": "Lemma 11 — Collinearity", "thm:25": "Theorem 12", "prop:A": "Proposition 13", "prop:C": "Proposition 14", "prop:R": "Proposition 15", "prop:D100": "Proposition 16", "q:1": "Question 1", "q:2": "Question 2"};
+  function label(a){
+    var h = a.getAttribute('href') || '';
+    var k = h.indexOf('#'); if (k < 0) return null;
+    var id = decodeURIComponent(h.slice(k + 1).split('&')[0]);
+    if (NAMES[id]) return NAMES[id];
+    if (h.charAt(0) !== '#') return null;
+    var t = document.getElementById(id);  // a citation: its entry in the bibliography
+    if (t && /bib|ref/i.test((t.className || '') + ' ' + (t.parentElement && t.parentElement.className || ''))) {
+      var s = (t.closest('li, dd, p') || t).textContent.replace(/\s+/g, ' ').trim();
+      return s.length > 180 ? s.slice(0, 177) + '…' : s;
+    }
+    return null;
+  }
+  function apply(){
+    RULES.forEach(function (r) {
+      if (!r[1]) return;
+      document.querySelectorAll(r[0]).forEach(function (e) { if (!e.getAttribute('title')) e.setAttribute('title', r[1]); });
+    });
+    document.querySelectorAll('summary').forEach(function (e) {
+      if (e.getAttribute('title')) return;
+      var t = e.textContent.trim();
+      for (var i = 0; i < SUMMARY.length; i++) if (t.indexOf(SUMMARY[i][0]) === 0) { e.setAttribute('title', SUMMARY[i][1]); return; }
+    });
+    document.querySelectorAll('a[href*="#"]').forEach(function (a) {
+      if (a.getAttribute('title') || a.closest('svg')) return;
+      var t = label(a); if (t) a.setAttribute('title', t);
+    });
+  }
+  function start(){
+    apply();
+    var due = null;
+    // 24-nov: los cambios DENTRO de una figura viva (3D, niveles, svg, canvas) no cuentan: una figura que se repinta en
+    // cada fotograma relanzaba apply() sobre toda la página cada 300 ms (dilogarithm-clock: Chrome sin ventana no
+    // terminaba nunca y el navegador gastaba CPU sin parar)
+    var FIG = '.l3, .lv, .lm-3d, svg, canvas';
+    new MutationObserver(function (records) {
+      var fuera = records.some(function (r) {
+        var t = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+        return !(t && t.closest && t.closest(FIG));
+      });
+      if (fuera && due === null) due = setTimeout(function () { due = null; apply(); }, 300);
+    }).observe(document.body, {childList: true, subtree: true});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<script data-lm="lm-notranslate" src="../lemmario-assets/lm-notranslate.js"></script>
+<script data-lm="lm-print-js" src="../lemmario-assets/lm-print-js.js"></script>
+</body></html>

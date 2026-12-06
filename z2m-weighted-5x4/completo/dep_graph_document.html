@@ -1,0 +1,865 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<title>Dependency graph</title>
+<meta content="plasTeX" name="generator"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="styles/theme-blue.css" rel="stylesheet"/>
+<link href="styles/dep_graph.css" rel="stylesheet"/>
+<script type="text/x-mathjax-config">
+  
+    MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+  
+  </script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" type="text/javascript"> </script>
+<link href="styles/extra_styles.css" rel="stylesheet"/>
+<link data-lm="pdf-css" href="../../lemmario-assets/pdf-css.css" rel="stylesheet"/><script data-lm="pc-embed" src="../../lemmario-assets/pc-embed.js"></script>
+<link data-lm="pc-embed-css" href="../../lemmario-assets/pc-embed-css.css" rel="stylesheet"/>
+<link data-lm="pc-head-css" href="../../lemmario-assets/pc-head-css.css" rel="stylesheet"/></head>
+<body><svg aria-hidden="true" id="lm-icons" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="icon-cross" viewbox="0 0 32 32">
+<title>cross</title>
+<path class="path1" d="M31.708 25.708c-0-0-0-0-0-0l-9.708-9.708 9.708-9.708c0-0 0-0 0-0 0.105-0.105 0.18-0.227 0.229-0.357 0.133-0.356 0.057-0.771-0.229-1.057l-4.586-4.586c-0.286-0.286-0.702-0.361-1.057-0.229-0.13 0.048-0.252 0.124-0.357 0.228 0 0-0 0-0 0l-9.708 9.708-9.708-9.708c-0-0-0-0-0-0-0.105-0.104-0.227-0.18-0.357-0.228-0.356-0.133-0.771-0.057-1.057 0.229l-4.586 4.586c-0.286 0.286-0.361 0.702-0.229 1.057 0.049 0.13 0.124 0.252 0.229 0.357 0 0 0 0 0 0l9.708 9.708-9.708 9.708c-0 0-0 0-0 0-0.104 0.105-0.18 0.227-0.229 0.357-0.133 0.355-0.057 0.771 0.229 1.057l4.586 4.586c0.286 0.286 0.702 0.361 1.057 0.229 0.13-0.049 0.252-0.124 0.357-0.229 0-0 0-0 0-0l9.708-9.708 9.708 9.708c0 0 0 0 0 0 0.105 0.105 0.227 0.18 0.357 0.229 0.356 0.133 0.771 0.057 1.057-0.229l4.586-4.586c0.286-0.286 0.362-0.702 0.229-1.057-0.049-0.13-0.124-0.252-0.229-0.357z"></path>
+</symbol></defs></svg>
+<header>
+<a class="toc" href="index.html">Home</a>
+<h1 id="doc_title">Dependencies</h1>
+<nav class="pc-links" style="display:flex;gap:.9em;font-size:.95em"><a href="index.html">📘 Blueprint</a><a href="tour.html">📱 In 5 screens</a><a href="mapa.html">🗺️ Map</a><a href="pdf.html">📕 PDF</a><a class="on" href="dep_graph_document.html">🕸️ Graph</a><a href="referee.html">🔎 Referee</a><a href="https://karlesmarin.github.io/blueprints/">Atlas</a><span class="lm-version" style="font:12px Arial,sans-serif;color:#d6e2ee;margin-left:.5em;align-self:center">Follows the paper v1 (<a href="https://doi.org/10.5281/zenodo.24889243" rel="noopener" style="color:inherit;text-decoration:underline;border:0;padding:0;background:none;border-radius:0;white-space:nowrap" target="_blank" title="The published paper (Zenodo)">doi:10.5281/zenodo.24889243</a>) · no errata</span><a class="lm-help" href="guide.html" title="How to use this site">❓ How to use</a></nav></header>
+<div class="wrapper">
+<div class="content">
+<div id="Legend">
+<span class="title" id="legend_title">Legend
+    <div class="btn">
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+</div></span>
+<dl class="legend">
+<dt>Boxes</dt><dd>definitions</dd>
+<dt>Ellipses</dt><dd>theorems and lemmas</dd>
+<dt>Blue border</dt><dd>the <em>statement</em> of this result is ready to be formalized; all prerequisites are done</dd>
+<dt>Orange border</dt><dd>the <em>statement</em> of this result is not ready to be formalized; the blueprint needs more work</dd>
+<dt>Blue background</dt><dd>the <em>proof</em> of this result is ready to be formalized; all prerequisites are done</dd>
+<dt>Green border</dt><dd>the <em>statement</em> of this result is formalized</dd>
+<dt>Green background</dt><dd>the <em>proof</em> of this result is formalized</dd>
+<dt>Dark green background</dt><dd>the <em>proof</em> of this result and all its ancestors are formalized</dd>
+<dt>Dark green border</dt><dd>this is in Mathlib</dd>
+</dl>
+</div>
+<div id="graph"></div>
+<div id="statements">
+<div class="dep-modal-container" id="a0000000022_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="a0000000022" style="display: none">
+<div class="thm_thmheading">
+<span class="lemma_thmcaption">
+      Lemma
+      </span>
+</div>
+<div class="thm_thmcontent"></div>
+<a class="latex_link" href="index.html#a0000000022">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="a0000000027_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="a0000000027" style="display: none">
+<div class="thm_thmheading">
+<span class="lemma_thmcaption">
+      Lemma
+      </span>
+</div>
+<div class="thm_thmcontent"></div>
+<a class="latex_link" href="index.html#a0000000027">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="a0000000071_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="a0000000071" style="display: none">
+<div class="thm_thmheading">
+<span class="question_thmcaption">
+      Question
+      </span>
+</div>
+<div class="thm_thmcontent"></div>
+<a class="latex_link" href="index.html#a0000000071">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="cor:z_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="cor:z" style="display: none">
+<div class="thm_thmheading">
+<span class="corollary_thmcaption">
+      Corollary
+      </span>
+<span class="corollary_thmlabel">3</span></div>
+<div class="thm_thmcontent"><p>  \(z_{2M}^{w}(5,4)\ge 13\). If the four classes \(60270\), \(9770\), \(9682\), \(10070\) are reducible for every weight and the bounds in <span class="upshape">(b)</span> hold, then \(z_{2M}^{w}(5,4)=13\). If some weight makes one of these four classes irreducible, then \(z_{2M}^{w}(5,4)\ge 14\), with equality by <span class="cite">
+	[
+	<a href="index.html#MQO">9</a>
+	]
+</span> (not refereed). </p>
+</div>
+<a class="latex_link" href="index.html#cor:z">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="def:w_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="def:w" style="display: none">
+<div class="thm_thmheading">
+<span class="definition_thmcaption">
+      Definition
+      </span>
+<span class="definition_thmlabel">1</span></div>
+<div class="thm_thmcontent"><p> <span class="upshape">(Weighted display.)</span> A weighted display is an (S\(_M\)) display \(G\) with weights \(d_p{\gt}0\) (\(p\in E_1\)), \(c_e{\gt}0\) and \(\lambda _e\in \mathbb R\setminus \{ 0\} \) (\(e\in E_2\)). Its form is </p>
+<div class="displaymath" id="a0000000008">
+  \[  P^w_G=\sum _{p\in E_1}d_p\, u_p^2+\sum _{e\in E_2}c_e\, (u_e+\lambda _e v_e)^2 .  \]
+</div>
+<p> The <em>length</em> \(\ell (P)\) of a biquadratic form is the least number of squares of real bilinear forms whose sum is \(P\). Let \(z_{2M}^{w}(m,n)\) be the largest \(|E_1|+|E_2|\) over (S\(_M\)) displays with \(|E_1|=z(m,n)\) and \(E_1\) \(C_4\)-free <em>for which there exist</em> weights with \(\ell (P^w_G)=|E_1|+|E_2|\). </p>
+</div>
+<a class="latex_link" href="index.html#def:w">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="lem:col_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="lem:col" style="display: none">
+<div class="thm_thmheading">
+<span class="lemma_thmcaption">
+      Lemma
+      </span>
+<span class="lemma_thmlabel">11</span><span class="lemma_thmtitle">Collinearity</span></div>
+<div class="thm_thmcontent"><p>  If \(\theta vv^T=\sum _jw_jw_j^T/d_j\) with \(d_j{\gt}0\), then every \(w_j\) is a multiple of \(v\). If \(\theta vv^T=BD^{-1}B^T\) with \(D\succ 0\), then \(\operatorname {rank}B\le 1\). </p>
+</div>
+<a class="latex_link" href="index.html#lem:col">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="lem:dD_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="lem:dD" style="display: none">
+<div class="thm_thmheading">
+<span class="lemma_thmcaption">
+      Lemma
+      </span>
+<span class="lemma_thmlabel">5</span></div>
+<div class="thm_thmcontent"><p> \(\dim (W\cap \operatorname {span}T)=|E_1\cap T|+\sum _{K}\max (|V_K\cap T|-1,0)\), the sum over the components \(K\) of the star forest \(E_2\), with \(V_K\) the cells of \(K\). It does not depend on the weights. If it exceeds \(\mathrm{BSR}(|R|,|C|)\), the display is reducible for every weight. </p>
+</div>
+<a class="latex_link" href="index.html#lem:dD">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="lem:first_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="lem:first" style="display: none">
+<div class="thm_thmheading">
+<span class="lemma_thmcaption">
+      Lemma
+      </span>
+<span class="lemma_thmlabel">8</span><span class="lemma_thmtitle">First exhaustion</span></div>
+<div class="thm_thmcontent"><p>   Let \(G(\theta )\), \(\theta \in [0,1]\), be a continuous family of Gram matrices of one form, and suppose there are continuous symmetric blocks \(S(\theta ),B_1(\theta ),\dots ,B_k(\theta )\) and an integer \(h\) with \(G(\theta )\succeq 0\iff S(\theta )\succeq 0\) and all \(B_i(\theta )\succeq 0\), and \(\operatorname {rank}G(\theta )=h+\operatorname {rank}S(\theta )+\sum _i\operatorname {rank}B_i(\theta )\) whenever \(G(\theta )\succeq 0\) (the rank formula is only used in the PSD region; for a scalar block \(D\) we write its rank as \([D{\gt}0]\), which presupposes \(D\ge 0\)). Assume \(S(\theta )\succeq 0\) for all \(\theta \), \(\operatorname {rank}S(\theta )\le s\), \(\operatorname {rank}S(1)\le s-1\), and \(B_i(0)\succ 0\). Let \(J\) be the connected component of \(0\) in \(\{ \theta :B_i(\theta )\succeq 0\  \forall i\} \) and \(\theta _{\rm fin}=\max J\). Then \(G(\theta _{\rm fin})\succeq 0\) and \(\operatorname {rank}G(\theta _{\rm fin})\le h+s+\sum _i\operatorname {size}B_i-1\). </p>
+</div>
+<a class="latex_link" href="index.html#lem:first">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="lem:fixed_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="lem:fixed" style="display: none">
+<div class="thm_thmheading">
+<span class="lemma_thmcaption">
+      Lemma
+      </span>
+<span class="lemma_thmlabel">6</span><span class="lemma_thmtitle">Fixed pair</span></div>
+<div class="thm_thmcontent"><p>   Let \(e\) be a <span class="mbox" style="width: ">2-edge</span> whose two cells \(u,v\) occur in no other form, and such that \(u,v\) are not opposite corners of a rectangle. Then every PSD Gram matrix \(G\) satisfies \(G_{j,v}=\lambda _eG_{j,u}\) for all \(j\). Conversely, a matrix \(G'\) on the other cells is a PSD Gram matrix after deleting \(v\) exactly when its proportional prolongation (\(G_{j,v}=\lambda _eG_{j,u}\)) is a PSD Gram matrix, and both have the same rank. </p>
+</div>
+<a class="latex_link" href="index.html#lem:fixed">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/5ff570c90cb33067a978a57817df4c4d5a4b7342/Formalizations/Combinatorics/Zarankiewicz/Weighted/WeightedIsolatedPair.lean#L98" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/Combinatorics/Zarankiewicz/Weighted/WeightedIsolatedPair.html#L98">WeightedIsolatedPair.isolated_pair</a></li>
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/5ff570c90cb33067a978a57817df4c4d5a4b7342/Formalizations/Combinatorics/Zarankiewicz/Weighted/WeightedFixedPair.lean#L92" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/Combinatorics/Zarankiewicz/Weighted/WeightedFixedPair.html#L92">WeightedFixedPair.deletion_preserves</a></li>
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/5ff570c90cb33067a978a57817df4c4d5a4b7342/Formalizations/Combinatorics/Zarankiewicz/Weighted/WeightedFixedPair.lean#L151" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/Combinatorics/Zarankiewicz/Weighted/WeightedFixedPair.html#L151">WeightedFixedPair.fixed_pair_arbitrary</a></li>
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/5ff570c90cb33067a978a57817df4c4d5a4b7342/Formalizations/Combinatorics/Zarankiewicz/Weighted/WeightedFixedPair.lean#L45" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/Combinatorics/Zarankiewicz/Weighted/WeightedFixedPair.html#L45">WeightedFixedPair.proportional_columns</a></li>
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/5ff570c90cb33067a978a57817df4c4d5a4b7342/Formalizations/Combinatorics/Zarankiewicz/Weighted/WeightedGramEntries.lean#L186" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/Combinatorics/Zarankiewicz/Weighted/WeightedGramEntries.html#L186">WeightedGramEntries.entry_fixed_by_missing_corner</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="lem:fusion_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="lem:fusion" style="display: none">
+<div class="thm_thmheading">
+<span class="lemma_thmcaption">
+      Lemma
+      </span>
+<span class="lemma_thmlabel">7</span><span class="lemma_thmtitle">Star fusion</span></div>
+<div class="thm_thmcontent">
+</div>
+<a class="latex_link" href="index.html#lem:fusion">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/5ff570c90cb33067a978a57817df4c4d5a4b7342/Formalizations/Combinatorics/Zarankiewicz/Weighted/WeightedRelayFusion.lean#L259" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/Combinatorics/Zarankiewicz/Weighted/WeightedRelayFusion.html#L259">WeightedRelayFusion.starMatrix_psd</a></li>
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/5ff570c90cb33067a978a57817df4c4d5a4b7342/Formalizations/Combinatorics/Zarankiewicz/Weighted/WeightedRelayFusion.lean#L290" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/Combinatorics/Zarankiewicz/Weighted/WeightedRelayFusion.html#L290">WeightedRelayFusion.starMatrix_rank_two</a></li>
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/5ff570c90cb33067a978a57817df4c4d5a4b7342/Formalizations/Combinatorics/Zarankiewicz/Weighted/WeightedRelayFusion.lean#L313" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/Combinatorics/Zarankiewicz/Weighted/WeightedRelayFusion.html#L313">WeightedRelayFusion.starMatrix_deficit</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="lem:relay_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="lem:relay" style="display: none">
+<div class="thm_thmheading">
+<span class="lemma_thmcaption">
+      Lemma
+      </span>
+<span class="lemma_thmlabel">10</span><span class="lemma_thmtitle">Relay inequality</span></div>
+<div class="thm_thmcontent">
+</div>
+<a class="latex_link" href="index.html#lem:relay">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/5ff570c90cb33067a978a57817df4c4d5a4b7342/Formalizations/Combinatorics/Zarankiewicz/Weighted/WeightedRelayFusion.lean#L93" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/Combinatorics/Zarankiewicz/Weighted/WeightedRelayFusion.html#L93">WeightedRelayFusion.relay_capacity</a></li>
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/5ff570c90cb33067a978a57817df4c4d5a4b7342/Formalizations/Combinatorics/Zarankiewicz/Weighted/WeightedRelayFusion.lean#L241" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/Combinatorics/Zarankiewicz/Weighted/WeightedRelayFusion.html#L241">WeightedRelayFusion.relay_certificate</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="prop:69247_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="prop:69247" style="display: none">
+<div class="thm_thmheading">
+<span class="proposition_thmcaption">
+      Proposition
+      </span>
+<span class="proposition_thmlabel">4</span></div>
+<div class="thm_thmcontent"><p> \(69\, 247\) of the \(69\, 410\) classes are reducible for every weight: \(68\, 549\) by a subgrid witness, \(697\) by a relation in every sign orbit, and one (48883) by the argument above. </p>
+</div>
+<a class="latex_link" href="index.html#prop:69247">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="prop:A_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="prop:A" style="display: none">
+<div class="thm_thmheading">
+<span class="proposition_thmcaption">
+      Proposition
+      </span>
+<span class="proposition_thmlabel">13</span></div>
+<div class="thm_thmcontent"><p>  Let \(\mathcal A=\{ X\le C\} \cup \{ \min _{[0,C]}f\le 0\} \). For \(w\in \mathcal A\) the class \(60270\) has \(\ell (P^w_G)\le 13\). </p>
+</div>
+<a class="latex_link" href="index.html#prop:A">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="prop:C_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="prop:C" style="display: none">
+<div class="thm_thmheading">
+<span class="proposition_thmcaption">
+      Proposition
+      </span>
+<span class="proposition_thmlabel">14</span></div>
+<div class="thm_thmcontent"><p>  Let \(\mathcal C=\{ u^2\ge 0,\  C_\ast {\gt}0,\  a\ge 0,\  b\ge 0,\  E\ge 0\} \). For \(w\in \mathcal C\) the class \(60270\) has a PSD Gram matrix of rank at most \(7+0+1+2+3=13\). The same holds on \(\mathcal C'\), the preimage of \(\mathcal C\) under the symmetry of path \(\mathcal B\). </p>
+</div>
+<a class="latex_link" href="index.html#prop:C">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="prop:D100_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="prop:D100" style="display: none">
+<div class="thm_thmheading">
+<span class="proposition_thmcaption">
+      Proposition
+      </span>
+<span class="proposition_thmlabel">16</span></div>
+<div class="thm_thmcontent"><p>  The witness at \(D100\) is regular. Hence an open neighbourhood of \(D100\) in \(W\) lies in \(\mathsf R\) for the class \(60270\). </p>
+</div>
+<a class="latex_link" href="index.html#prop:D100">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="prop:R_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="prop:R" style="display: none">
+<div class="thm_thmheading">
+<span class="proposition_thmcaption">
+      Proposition
+      </span>
+<span class="proposition_thmlabel">15</span></div>
+<div class="thm_thmcontent"><p>  Let \(\mathcal R=\{ d_2U/\lambda _2^2\le 4c_0^2\lambda _0^2\} \). For \(w\in \mathcal R\) the class \(9770\) has \(\ell (P^w_G)\le 13\). </p>
+</div>
+<a class="latex_link" href="index.html#prop:R">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="q:1_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="q:1" style="display: none">
+<div class="thm_thmheading">
+<span class="question_thmcaption">
+      Question
+      </span>
+<span class="question_thmlabel">1</span></div>
+<div class="thm_thmcontent">
+<ol class="enumerate">
+<li><p><em>Chambers for the four classes.</em> For each of \(60270\), \(9770\), \(9682\), \(10070\): find a hypersurface in the weights that contains the boundary of \(\mathsf R\), and one witness in each real chamber of its complement (Section 6). The example \(t^2=w-1\) shows that a witness in one chamber does not decide the other chambers. For \(60270\) the four regions of Section 5 and the regular witness at \(D100\) are a start; for \(9682\) and \(10070\) nothing is proved. </p>
+</li>
+<li><p><em>A weight with length \(14\)?</em> Is one of the four classes irreducible for some weight? A certificate would have to exclude every PSD Gram matrix of rank at most \(13\) in the fibre, not a family of paths: “every path of our kind fails” proves nothing about other Gram matrices. With <span class="cite">
+	[
+	<a href="index.html#MQO">9</a>
+	]
+</span> it would give \(z_{2M}^{w}(5,4)=14\) and \(\mathrm{BSR}(5,4)=14\). The nearest numerical hint is primitive \(101\) at \(\alpha =\beta =2\), \(\gamma =\delta =5\), which is not a display with \(14\) forms and is not proved. </p>
+</li>
+</ol>
+</div>
+<a class="latex_link" href="index.html#q:1">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="q:2_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="q:2" style="display: none">
+<div class="thm_thmheading">
+<span class="question_thmcaption">
+      Question
+      </span>
+<span class="question_thmlabel">2</span></div>
+<div class="thm_thmcontent"><p> <em>When do the channels suffice?</em> Is there a general criterion, in terms of stars, relays with capacity \(2c|\lambda |\) and the cells that pay, for a display to be reducible for every weight? The naive version (two routes through distinct relays with disjoint resources never fail together) is false: two disjoint copies of the subdisplay of path \(\mathcal A\), at the weights \(D100\), fail together. A criterion must use inequalities between shared weights. </p>
+</div>
+<a class="latex_link" href="index.html#q:2">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="rem:where_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="rem:where" style="display: none">
+<div class="thm_thmheading">
+<span class="remark_thmcaption">
+      Remark
+      </span>
+<span class="remark_thmlabel">9</span></div>
+<div class="thm_thmcontent"><p>  At \(\theta =0\) the Gram matrix is \(G_0\), of rank \(N\) (the number of forms). Rank is lower semicontinuous, so every Gram matrix near \(G_0\) has rank at least \(N\): the rank drops at the <em>stopping point</em> of the path, not near its start. In our paths some rectangle coordinates grow like \(\sqrt\theta \) (for instance \(p=\sqrt{d_{19}\Delta _2\theta }\) in Section 5): Schur elimination subtracts their squares, and these squares must match the deficit of Lemma <a href="index.html#lem:fusion">7</a>, which is linear in \(\theta \). This is only a choice of parametrisation. </p>
+</div>
+<a class="latex_link" href="index.html#rem:where">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="thm:25_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="thm:25" style="display: none">
+<div class="thm_thmheading">
+<span class="theorem_thmcaption">
+      Theorem
+      </span>
+<span class="theorem_thmlabel">12</span></div>
+<div class="thm_thmcontent"><p>   The primitives \(28,36,37,42,100,113,123,191\) are reducible for every weight. Hence the \(25\) classes of Table <a href="index.html#tab:25">1</a> are reducible for every weight: \(\ell (P^w_G)\le 13\). </p>
+</div>
+<a class="latex_link" href="index.html#thm:25">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/5ff570c90cb33067a978a57817df4c4d5a4b7342/Formalizations/Combinatorics/Zarankiewicz/Weighted/WeightedGramSOS.lean#L80" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/Combinatorics/Zarankiewicz/Weighted/WeightedGramSOS.html#L80">WeightedGramSOS.lengthAtMost_iff_gram</a></li>
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/5ff570c90cb33067a978a57817df4c4d5a4b7342/Formalizations/Combinatorics/Zarankiewicz/Weighted/WeightedDescent.lean#L64" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/Combinatorics/Zarankiewicz/Weighted/WeightedDescent.html#L64">WeightedDescent.irreducible_drop_many</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="thm:main_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="thm:main" style="display: none">
+<div class="thm_thmheading">
+<span class="theorem_thmcaption">
+      Theorem
+      </span>
+<span class="theorem_thmlabel">2</span></div>
+<div class="thm_thmcontent"><p>  Let \(G\) be an (S\(_M\)) display on \(5\times 4\) with \(E_1\) \(C_4\)-free, \(|E_1|=10\) and four <span class="mbox" style="width: ">2-edges</span>, and \(w\) any weight. </p>
+<ol class="enumerate">
+<li><p>If the class of \(G\) is none of the \(29\) residual classes of Section 2 and none of its \(38\) conditional classes, then \(\ell (P^w_G)\le 13\). </p>
+</li>
+<li><p>For the \(38\) conditional classes the same holds, assuming \(\mathrm{BSR}(a,3)\le 2a\) for \(a=3,4,5\) and \(\mathrm{BSR}(4,4)\le 11\) <span class="cite">
+	[
+	<a href="index.html#Mm3">7</a>
+	, 
+	<a href="index.html#M44">8</a>
+	]
+</span>. </p>
+</li>
+<li><p>For \(25\) of the \(29\) residual classes the same holds (Theorem <a href="index.html#thm:25">12</a>). </p>
+</li>
+<li><p>For the class \(60270\) it holds when \(w\in \mathcal A\cup \mathcal B\cup \mathcal C\cup \mathcal C'\), and for the class \(9770\) when \(w\in \mathcal R\) (Section 5). The weight \(w^\ast \) of Section 5 lies in none of \(\mathcal A,\mathcal B,\mathcal C,\mathcal C'\). </p>
+</li>
+</ol>
+</div>
+<a class="latex_link" href="index.html#thm:main">LaTeX</a>
+</div>
+</div>
+</div>
+</div>
+</div> <!-- content -->
+</div> <!-- wrapper -->
+<script src="js/jquery.min.js" type="text/javascript"></script>
+<script src="js/d3.min.js"></script>
+<script src="js/hpcc.min.js"></script>
+<script src="js/d3-graphviz.js"></script>
+<script type="text/javascript">
+const graphContainer = d3.select("#graph");
+const width = graphContainer.node().clientWidth;
+const height = graphContainer.node().clientHeight;
+
+
+graphContainer.graphviz({useWorker: true})
+    .width(width)
+    .height(height)
+    .fit(true)
+    .renderDot(`strict digraph "" {	graph [bgcolor=transparent];	node [label="\N",		penwidth=1.8	];	edge [arrowhead=vee];	"lem:first"	[label=first,		shape=ellipse];	"prop:A"	[label=A,		shape=ellipse];	"lem:first" -> "prop:A"	[style=dashed];	"thm:25"	[label=25,		shape=ellipse];	"lem:first" -> "thm:25"	[style=dashed];	"prop:R"	[label=R,		shape=ellipse];	"lem:first" -> "prop:R"	[style=dashed];	"thm:main"	[label=main,		shape=ellipse];	"prop:A" -> "thm:main"	[style=dashed];	"q:1"	[label=1,		shape=ellipse];	"prop:A" -> "q:1"	[style=dashed];	"thm:25" -> "thm:main"	[style=dashed];	"prop:R" -> "thm:main"	[style=dashed];	"prop:R" -> "q:1"	[style=dashed];	"cor:z"	[label=z,		shape=ellipse];	"thm:main" -> "cor:z"	[style=dashed];	"lem:col"	[color=blue,		fillcolor="#A3D6FF",		label=col,		shape=ellipse,		style=filled];	"prop:69247"	[color=blue,		label=69247,		shape=ellipse];	"prop:69247" -> "thm:main"	[style=dashed];	"q:2"	[label=2,		shape=ellipse];	"cor:z" -> "q:2"	[style=dashed];	"lem:fixed"	[color=blue,		fillcolor="#A3D6FF",		label=fixed,		shape=ellipse,		style=filled];	"lem:fixed" -> "thm:25"	[style=dashed];	"lem:fixed" -> "prop:R"	[style=dashed];	"def:w"	[color=blue,		fillcolor="#A3D6FF",		label=w,		shape=box,		style=filled];	"def:w" -> "thm:main"	[style=dashed];	"lem:fusion"	[color=blue,		label=fusion,		shape=ellipse];	"lem:fusion" -> "lem:first"	[style=dashed];	"rem:where"	[label=where,		shape=ellipse];	"lem:fusion" -> "rem:where"	[style=dashed];	a0000000022	[color=blue,		label=a0000000022,		shape=ellipse];	"prop:C"	[label=C,		shape=ellipse];	"prop:C" -> "thm:main"	[style=dashed];	"prop:D100"	[label=D100,		shape=ellipse];	"prop:C" -> "prop:D100"	[style=dashed];	"prop:D100" -> "q:1"	[style=dashed];	a0000000071	[color=blue,		label=a0000000071,		shape=ellipse];	"lem:dD"	[color=blue,		fillcolor="#A3D6FF",		label=dD,		shape=ellipse,		style=filled];	"lem:dD" -> "thm:main"	[style=dashed];	"lem:relay"	[color=blue,		label=relay,		shape=ellipse];	"lem:relay" -> "prop:A"	[style=dashed];	"lem:relay" -> "thm:25"	[style=dashed];	"lem:relay" -> "prop:R"	[style=dashed];	"lem:relay" -> "prop:C"	[style=dashed];	a0000000027	[color=blue,		label=a0000000027,		shape=ellipse];}`)
+    .on("end", interactive);
+
+latexLabelEscaper = function(label) {
+  return label.replace(/\./g, '\\.').replace(/:/g, '\\:')
+}
+
+clickNode = function() {
+  $("#statements div").hide()
+  var node_id = $('text', this).text();
+  $('.thm').hide();
+  $('#'+latexLabelEscaper(node_id)).show().children().show();
+}
+function interactive() {
+    $("span#legend_title").on("click", function () {
+           $(this).siblings('dl').toggle();
+        })
+
+    d3.selectAll('.node')
+        .attr('pointer-events', 'fill')
+        .on('click', function () {
+           var title = d3.select(this).selectAll('title').text().trim();
+           $('#statements > div').hide()
+           $('.thm').hide();
+           $('#'+latexLabelEscaper(title)+'_modal').show().children().show().children().show();
+           $('#statements').show()
+        });
+
+    d3.selectAll('.dep-closebtn').on('click', function() {
+        var modal =
+            d3.select(this).node().parentNode.parentNode.parentNode ;
+        d3.select(modal).style('display', 'none');
+    });
+}
+
+</script>
+<div id="lm-static-graph" style="display:none;padding:1em;overflow:auto"><p style="font:13px Arial,sans-serif;color:#555">Static copy of the dependency graph (this page is open as a local file, where the interactive graph cannot load).</p><svg height="404pt" viewbox="0.00 0.00 785.00 404.00" width="785pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" id="graph0" transform="scale(1 1) rotate(0) translate(4 400)">
+<!-- lem:first -->
+<g class="node" id="node1">
+<title>lem:first</title>
+<ellipse cx="173" cy="-306" fill="none" rx="27" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="173" xml:space="preserve" y="-300.95">first</text>
+</g>
+<!-- prop:A -->
+<g class="node" id="node2">
+<title>prop:A</title>
+<ellipse cx="99" cy="-234" fill="none" rx="27" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="99" xml:space="preserve" y="-228.95">A</text>
+</g>
+<!-- lem:first&#45;&gt;prop:A -->
+<g class="edge" id="edge1">
+<title>lem:first-&gt;prop:A</title>
+<path d="M157.67,-290.5C147.45,-280.83 133.82,-267.94 122.28,-257.02" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="115.2,-250.33 125.55,-253.92 117.94,-252.92 122.46,-257.19 122.46,-257.19 122.46,-257.19 117.94,-252.92 119.37,-260.47 115.2,-250.33" stroke="black"></polygon>
+</g>
+<!-- thm:25 -->
+<g class="node" id="node3">
+<title>thm:25</title>
+<ellipse cx="315" cy="-234" fill="none" rx="27" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="315" xml:space="preserve" y="-228.95">25</text>
+</g>
+<!-- lem:first&#45;&gt;thm:25 -->
+<g class="edge" id="edge2">
+<title>lem:first-&gt;thm:25</title>
+<path d="M194.57,-294.37C218.23,-282.7 256.45,-263.86 283.47,-250.54" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="292.14,-246.27 285.16,-254.73 288.75,-247.94 283.17,-250.69 283.17,-250.69 283.17,-250.69 288.75,-247.94 281.18,-246.65 292.14,-246.27" stroke="black"></polygon>
+</g>
+<!-- prop:R -->
+<g class="node" id="node4">
+<title>prop:R</title>
+<ellipse cx="171" cy="-234" fill="none" rx="27" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="171" xml:space="preserve" y="-228.95">R</text>
+</g>
+<!-- lem:first&#45;&gt;prop:R -->
+<g class="edge" id="edge3">
+<title>lem:first-&gt;prop:R</title>
+<path d="M172.5,-287.34C172.29,-280.07 172.04,-271.47 171.81,-263.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="171.53,-253.64 176.32,-263.51 171.64,-257.42 171.82,-263.63 171.82,-263.63 171.82,-263.63 171.64,-257.42 167.32,-263.76 171.53,-253.64" stroke="black"></polygon>
+</g>
+<!-- thm:main -->
+<g class="node" id="node5">
+<title>thm:main</title>
+<ellipse cx="243" cy="-162" fill="none" rx="29.86" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="243" xml:space="preserve" y="-156.95">main</text>
+</g>
+<!-- prop:A&#45;&gt;thm:main -->
+<g class="edge" id="edge4">
+<title>prop:A-&gt;thm:main</title>
+<path d="M120.87,-222.37C144.59,-210.84 182.72,-192.3 210.07,-179.01" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="218.87,-174.73 211.85,-183.15 215.47,-176.39 209.88,-179.1 209.88,-179.1 209.88,-179.1 215.47,-176.39 207.91,-175.06 218.87,-174.73" stroke="black"></polygon>
+</g>
+<!-- q:1 -->
+<g class="node" id="node6">
+<title>q:1</title>
+<ellipse cx="99" cy="-90" fill="none" rx="27" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="99" xml:space="preserve" y="-84.95">1</text>
+</g>
+<!-- prop:A&#45;&gt;q:1 -->
+<g class="edge" id="edge5">
+<title>prop:A-&gt;q:1</title>
+<path d="M99,-215.3C99,-191.26 99,-147.99 99,-119.38" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="99,-109.69 103.5,-119.69 99,-113.47 99,-119.69 99,-119.69 99,-119.69 99,-113.47 94.5,-119.69 99,-109.69" stroke="black"></polygon>
+</g>
+<!-- thm:25&#45;&gt;thm:main -->
+<g class="edge" id="edge6">
+<title>thm:25-&gt;thm:main</title>
+<path d="M300.08,-218.5C290.43,-209.11 277.66,-196.7 266.65,-185.99" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="259.52,-179.06 269.83,-182.81 262.23,-181.7 266.69,-186.03 266.69,-186.03 266.69,-186.03 262.23,-181.7 263.56,-189.26 259.52,-179.06" stroke="black"></polygon>
+</g>
+<!-- prop:R&#45;&gt;thm:main -->
+<g class="edge" id="edge7">
+<title>prop:R-&gt;thm:main</title>
+<path d="M185.92,-218.5C195.57,-209.11 208.34,-196.7 219.35,-185.99" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="226.48,-179.06 222.44,-189.26 223.77,-181.7 219.31,-186.03 219.31,-186.03 219.31,-186.03 223.77,-181.7 216.17,-182.81 226.48,-179.06" stroke="black"></polygon>
+</g>
+<!-- prop:R&#45;&gt;q:1 -->
+<g class="edge" id="edge8">
+<title>prop:R-&gt;q:1</title>
+<path d="M162.46,-216.15C150.12,-191.81 127.18,-146.57 112.52,-117.67" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="108.08,-108.91 116.61,-115.79 109.79,-112.28 112.6,-117.83 112.6,-117.83 112.6,-117.83 109.79,-112.28 108.59,-119.86 108.08,-108.91" stroke="black"></polygon>
+</g>
+<!-- cor:z -->
+<g class="node" id="node7">
+<title>cor:z</title>
+<ellipse cx="243" cy="-90" fill="none" rx="27" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="243" xml:space="preserve" y="-84.95">z</text>
+</g>
+<!-- thm:main&#45;&gt;cor:z -->
+<g class="edge" id="edge9">
+<title>thm:main-&gt;cor:z</title>
+<path d="M243,-143.34C243,-136.07 243,-127.47 243,-119.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="243,-109.64 247.5,-119.64 243,-113.42 243,-119.64 243,-119.64 243,-119.64 243,-113.42 238.5,-119.64 243,-109.64" stroke="black"></polygon>
+</g>
+<!-- q:2 -->
+<g class="node" id="node10">
+<title>q:2</title>
+<ellipse cx="243" cy="-18" fill="none" rx="27" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="243" xml:space="preserve" y="-12.95">2</text>
+</g>
+<!-- cor:z&#45;&gt;q:2 -->
+<g class="edge" id="edge11">
+<title>cor:z-&gt;q:2</title>
+<path d="M243,-71.34C243,-64.07 243,-55.47 243,-47.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="243,-37.63 247.5,-47.63 243,-41.42 243,-47.63 243,-47.63 243,-47.63 243,-41.42 238.5,-47.63 243,-37.63" stroke="black"></polygon>
+</g>
+<!-- lem:col -->
+<g class="node" id="node8">
+<title>lem:col</title>
+<ellipse cx="330" cy="-378" fill="#a3d6ff" rx="27" ry="18" stroke="blue" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="330" xml:space="preserve" y="-372.95">col</text>
+</g>
+<!-- prop:69247 -->
+<g class="node" id="node9">
+<title>prop:69247</title>
+<ellipse cx="466" cy="-234" fill="none" rx="33.95" ry="18" stroke="blue" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="466" xml:space="preserve" y="-228.95">69247</text>
+</g>
+<!-- prop:69247&#45;&gt;thm:main -->
+<g class="edge" id="edge10">
+<title>prop:69247-&gt;thm:main</title>
+<path d="M439.3,-222.01C433.94,-219.93 428.31,-217.83 423,-216 374.57,-199.33 317.73,-183.15 281.08,-173.14" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="271.56,-170.56 282.38,-168.83 275.21,-171.55 281.21,-173.17 281.21,-173.17 281.21,-173.17 275.21,-171.55 280.03,-177.52 271.56,-170.56" stroke="black"></polygon>
+</g>
+<!-- lem:fixed -->
+<g class="node" id="node11">
+<title>lem:fixed</title>
+<ellipse cx="248" cy="-306" fill="#a3d6ff" rx="29.86" ry="18" stroke="blue" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="248" xml:space="preserve" y="-300.95">fixed</text>
+</g>
+<!-- lem:fixed&#45;&gt;thm:25 -->
+<g class="edge" id="edge12">
+<title>lem:fixed-&gt;thm:25</title>
+<path d="M262.87,-289.46C271.75,-280.18 283.2,-268.23 293.1,-257.88" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="299.79,-250.89 296.13,-261.23 297.17,-253.62 292.87,-258.12 292.87,-258.12 292.87,-258.12 297.17,-253.62 289.62,-255 299.79,-250.89" stroke="black"></polygon>
+</g>
+<!-- lem:fixed&#45;&gt;prop:R -->
+<g class="edge" id="edge13">
+<title>lem:fixed-&gt;prop:R</title>
+<path d="M231.67,-290.15C221.01,-280.47 206.92,-267.65 195,-256.81" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="187.68,-250.17 198.11,-253.56 190.48,-252.71 195.09,-256.89 195.09,-256.89 195.09,-256.89 190.48,-252.71 192.06,-260.22 187.68,-250.17" stroke="black"></polygon>
+</g>
+<!-- def:w -->
+<g class="node" id="node12">
+<title>def:w</title>
+<polygon fill="#a3d6ff" points="270,-252 216,-252 216,-216 270,-216 270,-252" stroke="blue" stroke-width="1.8"></polygon>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="243" xml:space="preserve" y="-228.95">w</text>
+</g>
+<!-- def:w&#45;&gt;thm:main -->
+<g class="edge" id="edge14">
+<title>def:w-&gt;thm:main</title>
+<path d="M243,-215.34C243,-208.07 243,-199.47 243,-191.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="243,-181.64 247.5,-191.64 243,-185.42 243,-191.64 243,-191.64 243,-191.64 243,-185.42 238.5,-191.64 243,-181.64" stroke="black"></polygon>
+</g>
+<!-- lem:fusion -->
+<g class="node" id="node13">
+<title>lem:fusion</title>
+<ellipse cx="251" cy="-378" fill="none" rx="33.95" ry="18" stroke="blue" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="251" xml:space="preserve" y="-372.95">fusion</text>
+</g>
+<!-- lem:fusion&#45;&gt;lem:first -->
+<g class="edge" id="edge15">
+<title>lem:fusion-&gt;lem:first</title>
+<path d="M234.08,-361.81C223.26,-352.1 209.06,-339.37 197.08,-328.61" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="189.74,-322.02 200.19,-325.35 192.55,-324.55 197.18,-328.7 197.18,-328.7 197.18,-328.7 192.55,-324.55 194.18,-332.05 189.74,-322.02" stroke="black"></polygon>
+</g>
+<!-- rem:where -->
+<g class="node" id="node14">
+<title>rem:where</title>
+<ellipse cx="329" cy="-306" fill="none" rx="33.44" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="329" xml:space="preserve" y="-300.95">where</text>
+</g>
+<!-- lem:fusion&#45;&gt;rem:where -->
+<g class="edge" id="edge16">
+<title>lem:fusion-&gt;rem:where</title>
+<path d="M267.92,-361.81C278.45,-352.36 292.18,-340.04 303.95,-329.48" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="311.2,-322.97 306.76,-333 308.39,-325.5 303.76,-329.65 303.76,-329.65 303.76,-329.65 308.39,-325.5 300.75,-326.3 311.2,-322.97" stroke="black"></polygon>
+</g>
+<!-- a0000000022 -->
+<g class="node" id="node15">
+<title>a0000000022</title>
+<ellipse cx="436" cy="-378" fill="none" rx="61.08" ry="18" stroke="blue" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="436" xml:space="preserve" y="-372.95">a0000000022</text>
+</g>
+<!-- prop:C -->
+<g class="node" id="node16">
+<title>prop:C</title>
+<ellipse cx="27" cy="-234" fill="none" rx="27" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="27" xml:space="preserve" y="-228.95">C</text>
+</g>
+<!-- prop:C&#45;&gt;thm:main -->
+<g class="edge" id="edge17">
+<title>prop:C-&gt;thm:main</title>
+<path d="M48.47,-222.2C53.2,-220.01 58.22,-217.82 63,-216 110.73,-197.83 167.51,-182.04 204.35,-172.52" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="213.94,-170.08 205.36,-176.91 210.27,-171.01 204.25,-172.55 204.25,-172.55 204.25,-172.55 210.27,-171.01 203.14,-168.18 213.94,-170.08" stroke="black"></polygon>
+</g>
+<!-- prop:D100 -->
+<g class="node" id="node17">
+<title>prop:D100</title>
+<ellipse cx="34" cy="-162" fill="none" rx="31.39" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="34" xml:space="preserve" y="-156.95">D100</text>
+</g>
+<!-- prop:C&#45;&gt;prop:D100 -->
+<g class="edge" id="edge18">
+<title>prop:C-&gt;prop:D100</title>
+<path d="M28.77,-215.34C29.49,-208.07 30.35,-199.47 31.16,-191.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="32.14,-181.63 35.62,-192.03 31.76,-185.4 31.14,-191.58 31.14,-191.58 31.14,-191.58 31.76,-185.4 26.66,-191.13 32.14,-181.63" stroke="black"></polygon>
+</g>
+<!-- prop:D100&#45;&gt;q:1 -->
+<g class="edge" id="edge19">
+<title>prop:D100-&gt;q:1</title>
+<path d="M48.43,-145.46C56.96,-136.28 67.93,-124.46 77.47,-114.19" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="84.23,-106.9 80.73,-117.29 81.66,-109.67 77.43,-114.23 77.43,-114.23 77.43,-114.23 81.66,-109.67 74.13,-111.17 84.23,-106.9" stroke="black"></polygon>
+</g>
+<!-- a0000000071 -->
+<g class="node" id="node18">
+<title>a0000000071</title>
+<ellipse cx="576" cy="-378" fill="none" rx="61.08" ry="18" stroke="blue" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="576" xml:space="preserve" y="-372.95">a0000000071</text>
+</g>
+<!-- lem:dD -->
+<g class="node" id="node19">
+<title>lem:dD</title>
+<ellipse cx="387" cy="-234" fill="#a3d6ff" rx="27" ry="18" stroke="blue" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="387" xml:space="preserve" y="-228.95">dD</text>
+</g>
+<!-- lem:dD&#45;&gt;thm:main -->
+<g class="edge" id="edge20">
+<title>lem:dD-&gt;thm:main</title>
+<path d="M365.13,-222.37C341.41,-210.84 303.28,-192.3 275.93,-179.01" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="267.13,-174.73 278.09,-175.06 270.53,-176.39 276.12,-179.1 276.12,-179.1 276.12,-179.1 270.53,-176.39 274.15,-183.15 267.13,-174.73" stroke="black"></polygon>
+</g>
+<!-- lem:relay -->
+<g class="node" id="node20">
+<title>lem:relay</title>
+<ellipse cx="99" cy="-306" fill="none" rx="29.34" ry="18" stroke="blue" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="99" xml:space="preserve" y="-300.95">relay</text>
+</g>
+<!-- lem:relay&#45;&gt;prop:A -->
+<g class="edge" id="edge21">
+<title>lem:relay-&gt;prop:A</title>
+<path d="M99,-287.34C99,-280.07 99,-271.47 99,-263.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="99,-253.64 103.5,-263.64 99,-257.42 99,-263.64 99,-263.64 99,-263.64 99,-257.42 94.5,-263.64 99,-253.64" stroke="black"></polygon>
+</g>
+<!-- lem:relay&#45;&gt;thm:25 -->
+<g class="edge" id="edge22">
+<title>lem:relay-&gt;thm:25</title>
+<path d="M122.06,-293.93C126.93,-291.8 132.08,-289.71 137,-288 198.5,-266.63 217.72,-274 279,-252 280.5,-251.46 282.03,-250.88 283.56,-250.27" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="292.46,-246.42 285.07,-254.52 288.99,-247.92 283.28,-250.39 283.28,-250.39 283.28,-250.39 288.99,-247.92 281.5,-246.26 292.46,-246.42" stroke="black"></polygon>
+</g>
+<!-- lem:relay&#45;&gt;prop:R -->
+<g class="edge" id="edge23">
+<title>lem:relay-&gt;prop:R</title>
+<path d="M114.27,-290.15C124.01,-280.69 136.81,-268.24 147.79,-257.56" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="154.88,-250.67 150.84,-260.87 152.17,-253.31 147.71,-257.64 147.71,-257.64 147.71,-257.64 152.17,-253.31 144.57,-254.41 154.88,-250.67" stroke="black"></polygon>
+</g>
+<!-- lem:relay&#45;&gt;prop:C -->
+<g class="edge" id="edge24">
+<title>lem:relay-&gt;prop:C</title>
+<path d="M83.73,-290.15C73.99,-280.69 61.19,-268.24 50.21,-257.56" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="43.12,-250.67 53.43,-254.41 45.83,-253.31 50.29,-257.64 50.29,-257.64 50.29,-257.64 45.83,-253.31 47.15,-260.87 43.12,-250.67" stroke="black"></polygon>
+</g>
+<!-- a0000000027 -->
+<g class="node" id="node21">
+<title>a0000000027</title>
+<ellipse cx="716" cy="-378" fill="none" rx="61.08" ry="18" stroke="blue" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="716" xml:space="preserve" y="-372.95">a0000000027</text>
+</g>
+</g>
+</svg>
+</div>
+<script>
+(function () {
+  if (location.protocol !== 'file:') return;
+  function swap() {
+    var g = document.getElementById('graph'), s = document.getElementById('lm-static-graph');
+    if (g) g.style.display = 'none';
+    if (s) s.style.display = 'block';
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', swap); else swap();
+})();
+</script>
+<script id="lm-tooltips">
+(function(){
+  var RULES = [["a[href$=\"index.html\"]:not([href*=\"#\"])", "The blueprint: every statement of the paper, with its proof"], ["a[href$=\"mapa.html\"]", "The whole paper on one page: main results, tools and what they serve"], ["a[href$=\"pdf.html\"]", "The paper itself, as a PDF (English or Español)"], ["a[href$=\"dep_graph_document.html\"]", "The graph of all the statements and their dependencies"], ["a[download]", "Download the PDF of the paper"], ["a.libbtn", "All the papers: the library of blueprints"], ["button[data-v=\"paper\"]", "Statements and proofs, as in the paper"], ["button[data-v=\"explore\"]", "Adds explanations, figures, other mathematical languages and labs"], ["a[href$=\"completo/index.html\"], a.lm-completo", "The whole paper: every section, its prose and every statement"], ["a[href$=\"../index.html\"]", "Back to the blueprint (the statements and how they depend on each other)"], ["a[href$=\"tour.html\"]", "The paper in five short screens: the result, in words, how it is proved, what is checked, where to try it"], ["a[href$=\"referee.html\"]", "What a referee has to check by hand: every statement with what supports it"], ["#showmore-minus", "Fold every block of the page (proofs, evidence, figures)"], ["#showmore-plus", "Unfold every block of the page"], ["nav.prev_up_next a", "Back to the start of the blueprint"], ["a.icon:has(svg.icon-cogs)", "Go to the proof"], ["button.modal:has(svg.icon-mindmap)", "Its dependencies: what this statement uses and where it is used"], [".closebtn, .dep-closebtn", "Close"], ["a.icon", "Link to this statement"], ["nav.toc a, nav.pc-toc a", "Read this part of the paper"], ["button.modal.lean", "The parts of this statement checked in Lean, with the code"], [".lean_decl, a.lean_decl", "Open the Lean code of this declaration"], ["a.bib-search", "Search for this reference online"], ["summary", null], ["button.lm-run", "Run the computation with these values"], [".lm-ex button", "Fill in this example and run it"], ["button.lm-goto", "Go to the figure, drawn with these values"], ["button.lm-figlink", "Open the lab of this figure: your own values and the exact results"], ["button.lm-figtoggle", "Show or hide the static figure of the paper"], [".lv-tabs button", "Show this panel of the figure"], [".lv-bar input, .l3-bar input", "Move the slider: the figure follows"], ["a.lm-tourbtn", "A guided tour of this page"], ["a[href*=\"doi.org\"], a[href^=\"doi:\"]", "Open the reference (DOI)"], ["a[href*=\"arxiv.org\"]", "Open the reference on arXiv"], ["a.show", "Show this on the page"]], SUMMARY = [["🛡️", "What was checked besides the written proof, and how far"], ["🖼️", "Show the figure"], ["🧪", "Open the lab: run the computation in your browser"], ["📐", "The definitions this statement uses, copied from the paper"], ["🗺️", "The map of the results"], ["🔎", "Show more"]], NAMES = {"def:w": "Definition 1", "thm:main": "Theorem 2", "cor:z": "Corollary 3", "prop:69247": "Proposition 4", "lem:dD": "Lemma 5", "lem:fixed": "Lemma 6 — Fixed pair", "lem:fusion": "Lemma 7 — Star fusion", "lem:first": "Lemma 8 — First exhaustion", "rem:where": "Remark 9", "lem:relay": "Lemma 10 — Relay inequality", "lem:col": "Lemma 11 — Collinearity", "thm:25": "Theorem 12", "prop:A": "Proposition 13", "prop:C": "Proposition 14", "prop:R": "Proposition 15", "prop:D100": "Proposition 16", "q:1": "Question 1", "q:2": "Question 2"};
+  function label(a){
+    var h = a.getAttribute('href') || '';
+    var k = h.indexOf('#'); if (k < 0) return null;
+    var id = decodeURIComponent(h.slice(k + 1).split('&')[0]);
+    if (NAMES[id]) return NAMES[id];
+    if (h.charAt(0) !== '#') return null;
+    var t = document.getElementById(id);  // a citation: its entry in the bibliography
+    if (t && /bib|ref/i.test((t.className || '') + ' ' + (t.parentElement && t.parentElement.className || ''))) {
+      var s = (t.closest('li, dd, p') || t).textContent.replace(/\s+/g, ' ').trim();
+      return s.length > 180 ? s.slice(0, 177) + '…' : s;
+    }
+    return null;
+  }
+  function apply(){
+    RULES.forEach(function (r) {
+      if (!r[1]) return;
+      document.querySelectorAll(r[0]).forEach(function (e) { if (!e.getAttribute('title')) e.setAttribute('title', r[1]); });
+    });
+    document.querySelectorAll('summary').forEach(function (e) {
+      if (e.getAttribute('title')) return;
+      var t = e.textContent.trim();
+      for (var i = 0; i < SUMMARY.length; i++) if (t.indexOf(SUMMARY[i][0]) === 0) { e.setAttribute('title', SUMMARY[i][1]); return; }
+    });
+    document.querySelectorAll('a[href*="#"]').forEach(function (a) {
+      if (a.getAttribute('title') || a.closest('svg')) return;
+      var t = label(a); if (t) a.setAttribute('title', t);
+    });
+  }
+  function start(){
+    apply();
+    var due = null;
+    // 24-nov: los cambios DENTRO de una figura viva (3D, niveles, svg, canvas) no cuentan: una figura que se repinta en
+    // cada fotograma relanzaba apply() sobre toda la página cada 300 ms (dilogarithm-clock: Chrome sin ventana no
+    // terminaba nunca y el navegador gastaba CPU sin parar)
+    var FIG = '.l3, .lv, .lm-3d, svg, canvas';
+    new MutationObserver(function (records) {
+      var fuera = records.some(function (r) {
+        var t = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+        return !(t && t.closest && t.closest(FIG));
+      });
+      if (fuera && due === null) due = setTimeout(function () { due = null; apply(); }, 300);
+    }).observe(document.body, {childList: true, subtree: true});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<link data-lm="lm-lean-panel-css" href="../../lemmario-assets/lm-lean-panel-css.css" rel="stylesheet"/>
+<script data-lm="lm-lean-panel" src="../../lemmario-assets/lm-lean-panel.js"></script>
+<script data-lm="lm-notranslate" src="../../lemmario-assets/lm-notranslate.js"></script>
+</body>
+</html>
