@@ -593,6 +593,9 @@ def run_9770(params):
         inf = gram_9770(D, c, lam, x)[2] if x > 0 else {'s': 0.0, 'h': 0.0, 'z': 0.0}
         items.append(K.points3([[inf['s'], inf['h'], inf['z']]], 'stop: %s' % why, color='#000000', size=18,
                                star=True))
+    else:
+        items.append(K.points3([pts[-1]], 'end at θ = T: the relay is full, no block singular (no proof)',
+                               color=K.VERDICT['fails'], size=14))
     td = K.three_d(_pad3(items), 'Class 9770: the path in the rectangle coordinates s (relay (9,3)), h (neighbour 2), z (payer 4)',
                    axes=('s', 'h', 'z'))
     td['max_width'] = 900
