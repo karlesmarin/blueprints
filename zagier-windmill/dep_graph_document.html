@@ -1,0 +1,884 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<title>Dependency graph</title>
+<meta content="plasTeX" name="generator"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="styles/theme-blue.css" rel="stylesheet"/>
+<link href="styles/dep_graph.css" rel="stylesheet"/>
+<script type="text/x-mathjax-config">
+  
+    MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
+  
+  </script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" type="text/javascript"> </script>
+<link href="styles/extra_styles.css" rel="stylesheet"/>
+<link data-lm="pdf-css" href="../lemmario-assets/pdf-css.css" rel="stylesheet"/><script data-lm="pc-embed" src="../lemmario-assets/pc-embed.js"></script>
+<link data-lm="pc-embed-css" href="../lemmario-assets/pc-embed-css.css" rel="stylesheet"/>
+<link data-lm="pc-head-css" href="../lemmario-assets/pc-head-css.css" rel="stylesheet"/></head>
+<body><svg aria-hidden="true" id="lm-icons" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="icon-cross" viewbox="0 0 32 32">
+<title>cross</title>
+<path class="path1" d="M31.708 25.708c-0-0-0-0-0-0l-9.708-9.708 9.708-9.708c0-0 0-0 0-0 0.105-0.105 0.18-0.227 0.229-0.357 0.133-0.356 0.057-0.771-0.229-1.057l-4.586-4.586c-0.286-0.286-0.702-0.361-1.057-0.229-0.13 0.048-0.252 0.124-0.357 0.228 0 0-0 0-0 0l-9.708 9.708-9.708-9.708c-0-0-0-0-0-0-0.105-0.104-0.227-0.18-0.357-0.228-0.356-0.133-0.771-0.057-1.057 0.229l-4.586 4.586c-0.286 0.286-0.361 0.702-0.229 1.057 0.049 0.13 0.124 0.252 0.229 0.357 0 0 0 0 0 0l9.708 9.708-9.708 9.708c-0 0-0 0-0 0-0.104 0.105-0.18 0.227-0.229 0.357-0.133 0.355-0.057 0.771 0.229 1.057l4.586 4.586c0.286 0.286 0.702 0.361 1.057 0.229 0.13-0.049 0.252-0.124 0.357-0.229 0-0 0-0 0-0l9.708-9.708 9.708 9.708c0 0 0 0 0 0 0.105 0.105 0.227 0.18 0.357 0.229 0.356 0.133 0.771 0.057 1.057-0.229l4.586-4.586c0.286-0.286 0.362-0.702 0.229-1.057-0.049-0.13-0.124-0.252-0.229-0.357z"></path>
+</symbol></defs></svg>
+<header>
+<a class="toc" href="index.html">Home</a>
+<h1 id="doc_title">Dependencies</h1>
+<nav class="pc-links" style="display:flex;gap:.9em;font-size:.95em"><a href="index.html">📘 Blueprint</a><a href="tour.html">📱 In 5 screens</a><a href="mapa.html">🗺️ Map</a><a href="pdf.html">📕 PDF</a><a class="on" href="dep_graph_document.html">🕸️ Graph</a><a href="referee.html">🔎 Referee</a><a href="https://karlesmarin.github.io/blueprints/">Atlas</a><span class="lm-version" style="font:12px Arial,sans-serif;color:#d6e2ee;margin-left:.5em;align-self:center">Follows the paper v1 · no errata</span><a class="lm-help" href="guide.html" title="How to use this site">❓ How to use</a></nav></header>
+<div class="wrapper">
+<div class="content">
+<div id="Legend">
+<span class="title" id="legend_title">Legend
+    <div class="btn">
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+</div></span>
+<dl class="legend">
+<dt>Boxes</dt><dd>definitions</dd>
+<dt>Ellipses</dt><dd>theorems and lemmas</dd>
+<dt>Blue border</dt><dd>the <em>statement</em> of this result is ready to be formalized; all prerequisites are done</dd>
+<dt>Orange border</dt><dd>the <em>statement</em> of this result is not ready to be formalized; the blueprint needs more work</dd>
+<dt>Blue background</dt><dd>the <em>proof</em> of this result is ready to be formalized; all prerequisites are done</dd>
+<dt>Green border</dt><dd>the <em>statement</em> of this result is formalized</dd>
+<dt>Green background</dt><dd>the <em>proof</em> of this result is formalized</dd>
+<dt>Dark green background</dt><dd>the <em>proof</em> of this result and all its ancestors are formalized</dd>
+<dt>Dark green border</dt><dd>this is in Mathlib</dd>
+</dl>
+</div>
+<div id="graph"></div>
+<div id="statements">
+<div class="dep-modal-container" id="a0000000036_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="a0000000036" style="display: none">
+<div class="thm_thmheading">
+<span class="question_thmcaption">
+      Question
+      </span>
+</div>
+<div class="thm_thmcontent"></div>
+<a class="latex_link" href="index.html#a0000000036">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="cor:fixed_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="cor:fixed" style="display: none">
+<div class="thm_thmheading">
+<span class="corollary_thmcaption">
+      Corollary
+      </span>
+<span class="corollary_thmlabel">11</span><span class="corollary_thmtitle">fixed points</span></div>
+<div class="thm_thmcontent"><p>    Let \(n\equiv 1\pmod4\) be a positive non-square. Every special \(g\)-orbit contains exactly two fixed points of \(\tau \) or \(\omega \), counted with multiplicity: one of each if its length \(L\) is odd, two of one involution and none of the other if \(L\) is even. Hence the number of special orbits is \(\frac12(|\mathrm{Fix}\, \tau |+|\mathrm{Fix}\, \omega |)\), with \(|\mathrm{Fix}\, \omega |=d(n)/2\) and \(|\mathrm{Fix}\, \tau |=r_2(n)/8\), and </p>
+<div class="displaymath" id="a0000000026">
+  \[  \sum _{d^2\mid n}\bigl|\mathrm{Pic}(\mathcal{O}_{n/d^2})[2]\bigr|=\frac{d(n)}{4}+\frac{r_2(n)}{16},  \]
+</div>
+<p> where \(d(n)\) is the number of divisors of \(n\) and \(r_2(n)\) the number of ordered representations \(n=a^2+b^2\) with \(a,b\in \mathbb {Z}\). </p>
+</div>
+<a class="latex_link" href="index.html#cor:fixed">LaTeX</a>
+<a class="lean_link lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/79338104c63d9bc4b05e1073424173dd26a28134/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.lean#L676" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.html#L676">Lean</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="cor:lengths_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="cor:lengths" style="display: none">
+<div class="thm_thmheading">
+<span class="corollary_thmcaption">
+      Corollary
+      </span>
+<span class="corollary_thmlabel">12</span><span class="corollary_thmtitle">orbit lengths</span></div>
+<div class="thm_thmcontent"><p>   Let \(\mathcal{A}\) be a class of forms of discriminant \(n\), \(N(\mathcal{A})=|\mathcal{A}\cap \Sigma (n)|\), and \(O\) the \(g\)-orbit of \(\{ \mathcal{A},\Theta \mathcal{A}\} \); so \(|O|=N(\mathcal{A})/2\) if \(\Theta \mathcal{A}=\mathcal{A}\) and \(N(\mathcal{A})\) otherwise (Theorem <a href="index.html#thm:main">6</a>). Moreover: </p>
+<ol class="enumerate">
+<li><p>\(N(\mathcal{A})=\sum _\nu (n_\nu -1)\), where \((n_\nu )_{\nu \in \mathbb {Z}/r}\), \(n_\nu \ge 2\), is the period of the “minus” continued fraction \(w_\nu =n_\nu -1/w_{\nu +1}\) of the reduced irrationalities \(w_\nu \) of \(\mathcal{A}\). </p>
+</li>
+<li><p>Let \(Q\in \mathcal{A}\) be simple and let \((a_1,\dots ,a_r)\) be the minimal period of the (eventually periodic) ordinary continued fraction of \(\alpha _Q\). Then \(N(\mathcal{A})=\sum _j a_j\) if \(r\) is even and \(N(\mathcal{A})=2\sum _j a_j\) if \(r\) is odd. </p>
+</li>
+</ol>
+</div>
+<a class="latex_link" href="index.html#cor:lengths">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="cor:prime_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="cor:prime" style="display: none">
+<div class="thm_thmheading">
+<span class="corollary_thmcaption">
+      Corollary
+      </span>
+<span class="corollary_thmlabel">8</span><span class="corollary_thmtitle">the count stated in <span class="cite">
+	[
+	<a href="index.html#MSZ">16</a>
+	, 
+	footnote
+	
+	5
+	]
+</span></span></div>
+<div class="thm_thmcontent"><p>   For a prime \(p\equiv 1\pmod4\), \(g\) has exactly \(h(p)\) orbits on \(S(p)\), and the orbit of the class \(\mathcal{A}\) has \(N(\mathcal{A})/2\) points. </p>
+</div>
+<a class="latex_link" href="index.html#cor:prime">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="cor:principal_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="cor:principal" style="display: none">
+<div class="thm_thmheading">
+<span class="corollary_thmcaption">
+      Corollary
+      </span>
+<span class="corollary_thmlabel">9</span><span class="corollary_thmtitle">the principal orbit; the criterion Shiu asked for</span></div>
+<div class="thm_thmcontent"><p>    Let \(n\equiv 1\pmod4\) be a positive non-square. A point \((x,y,z)\in S(n)\) lies on the principal orbit, the orbit of \((1,1,\frac{n-1}{4})\), if and only if </p>
+<div class="displaymath" id="a0000000020">
+  \[  yu^2+xuv-zv^2=\pm 1\quad \text{for some } u,v\in \mathbb {Z}.  \]
+</div>
+<p> If the order \(\mathcal{O}_n\) has a unit of norm \(-1\), in particular if \(n\) is a prime, the sign \(+\) suffices. </p>
+</div>
+<a class="latex_link" href="index.html#cor:principal">LaTeX</a>
+<a class="lean_link lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/79338104c63d9bc4b05e1073424173dd26a28134/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.lean#L496" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.html#L496">Lean</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="cor:special_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="cor:special" style="display: none">
+<div class="thm_thmheading">
+<span class="corollary_thmcaption">
+      Corollary
+      </span>
+<span class="corollary_thmlabel">10</span><span class="corollary_thmtitle">special orbits are ambiguous classes</span></div>
+<div class="thm_thmcontent"><p>   Let \(n\equiv 1\pmod4\) be a positive non-square, let \(\mathcal{A}\) be a class of forms of discriminant \(n\) and content \(d\), and let \(O\) be the \(g\)-orbit of the pair \(\{ \mathcal{A},\Theta \mathcal{A}\} \). Then \(\tau \) maps \(O\) to the orbit of \(\{ \Theta \mathcal{A}^{-1},\mathcal{A}^{-1}\} \), and the following are equivalent: (i) \(O\) is special; (ii) \(\tau (O)=O\); (iii) \(\mathcal{A}^{-1}\in \{ \mathcal{A},\Theta \mathcal{A}\} \), that is, the image of \(\mathcal{A}\) in \(\mathrm{Pic}(\mathcal{O}_{n/d^2})\) has order \(1\) or \(2\) (a <em>wide ambiguous class</em>). In particular the number of special orbits is \(\sum _{d^2\mid n}\bigl|\mathrm{Pic}(\mathcal{O}_{n/d^2})[2]\bigr|\); for a prime \(p\) the principal orbit is the only special orbit, and the other \(h(p)-1\) orbits form \((h(p)-1)/2\) pairs exchanged by \(\tau \). </p>
+</div>
+<a class="latex_link" href="index.html#cor:special">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="cor:yokoi_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="cor:yokoi" style="display: none">
+<div class="thm_thmheading">
+<span class="corollary_thmcaption">
+      Corollary
+      </span>
+<span class="corollary_thmlabel">13</span></div>
+<div class="thm_thmcontent"><p>  Let \(k\) be a positive integer such that \(p=k^2+4\) is prime (so \(k\) is odd). Then \(g\) acts transitively on \(S(p)\) if and only if \(p\in \{ 5,13,29,53,173,293\} \). </p>
+</div>
+<a class="latex_link" href="index.html#cor:yokoi">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="lem:cz_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="lem:cz" style="display: none">
+<div class="thm_thmheading">
+<span class="lemma_thmcaption">
+      Lemma
+      </span>
+<span class="lemma_thmlabel">2</span><span class="lemma_thmtitle">Choie–Zagier</span></div>
+<div class="thm_thmcontent"><p>   \(\Phi \) is a permutation of \(\Sigma (n)\), and its orbits are exactly the sets \(\mathcal{A}\cap \Sigma (n)\), where \(\mathcal{A}\) runs over the classes of forms of discriminant \(n\). </p>
+</div>
+<a class="latex_link" href="index.html#lem:cz">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="lem:dict_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="lem:dict" style="display: none">
+<div class="thm_thmheading">
+<span class="lemma_thmcaption">
+      Lemma
+      </span>
+<span class="lemma_thmlabel">1</span><span class="lemma_thmtitle">dictionary; compare <span class="cite">
+	[
+	<a href="index.html#MOyoyo">15</a>
+	]
+</span></span></div>
+<div class="thm_thmcontent"><p>  The map \(t=(x,y,z)\mapsto Q_t=[y,x,-z]\) is a bijection from \(S(n)\) onto \(\Sigma ^+(n)=\{ [A,B,C]\in \Sigma (n):B{\gt}0\} \). The map \(\iota [A,B,C]=[-C,-B,-A]\) is an involution of \(\Sigma (n)\) without fixed points, and \(\Sigma (n)=\Sigma ^+(n)\sqcup \iota \, \Sigma ^+(n)\). Moreover \(A+B+C\neq 0\) for every \(Q\in \Sigma (n)\). </p>
+</div>
+<a class="latex_link" href="index.html#lem:dict">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="lem:mirror_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="lem:mirror" style="display: none">
+<div class="thm_thmheading">
+<span class="lemma_thmcaption">
+      Lemma
+      </span>
+<span class="lemma_thmlabel">3</span><span class="lemma_thmtitle">the mirror</span></div>
+<div class="thm_thmcontent"><p>    \(\iota \circ \Phi =\Phi \circ \iota \) on \(\Sigma (n)\), and \(\iota \) maps \(\mathcal{A}\cap \Sigma (n)\) onto \(\Theta \mathcal{A}\cap \Sigma (n)\). </p>
+</div>
+<a class="latex_link" href="index.html#lem:mirror">LaTeX</a>
+<a class="lean_link lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/79338104c63d9bc4b05e1073424173dd26a28134/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.lean#L532" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.html#L532">Lean</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="q:1_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="q:1" style="display: none">
+<div class="thm_thmheading">
+<span class="question_thmcaption">
+      Question
+      </span>
+<span class="question_thmlabel">1</span></div>
+<div class="thm_thmcontent">
+<ol class="enumerate">
+<li><p><b class="bfseries">Shiu’s nodes.</b> Corollary <a href="index.html#cor:lengths">12</a> gives the length of every orbit; for the principal orbit it agrees in value with Shiu’s formula <span class="cite">
+	[
+	<a href="index.html#Shiu">17</a>
+	, 
+	§
+	6
+	]
+</span>. Is there a direct dictionary between Shiu’s “nodes” and the Farey steps, or the reduced forms, of the class? </p>
+</li>
+<li><p><b class="bfseries">Special points and genus theory.</b> Corollaries <a href="index.html#cor:special">10</a> and <a href="index.html#cor:fixed">11</a> identify the special orbits with the wide ambiguous classes and count them by the fixed points of the two involutions. </p>
+</li>
+</ol>
+</div>
+<a class="latex_link" href="index.html#q:1">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="q:2_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="q:2" style="display: none">
+<div class="thm_thmheading">
+<span class="question_thmcaption">
+      Question
+      </span>
+<span class="question_thmlabel">2</span></div>
+<div class="thm_thmcontent"><p>  Which special orbits contain fixed points of \(\tau \) (representations \(n=x^2+4y^2\)) and which of \(\omega \) (factorisations \(n=a(a+4k)\))? </p>
+</div>
+<a class="latex_link" href="index.html#q:2">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="q:3_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="q:3" style="display: none">
+<div class="thm_thmheading">
+<span class="question_thmcaption">
+      Question
+      </span>
+<span class="question_thmlabel">3</span></div>
+<div class="thm_thmcontent"><p>  Can this be read off from the genus of \(\mathcal{A}\)? </p>
+</div>
+<a class="latex_link" href="index.html#q:3">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="q:4_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="q:4" style="display: none">
+<div class="thm_thmheading">
+<span class="question_thmcaption">
+      Question
+      </span>
+<span class="question_thmlabel">4</span></div>
+<div class="thm_thmcontent"><p> <b class="bfseries">Other windmills.</b> Are there windmill-type involutions for other ternary forms, such as \(x^2+2yz\) or \(x^2+yz\), whose composite with the transposition is again a folded reduction map, and whose orbits count classes of another discriminant? <b class="bfseries">Even \(n\).</b> For \(n\equiv 0\pmod4\) the coordinate \(x\) is even and forms with \(B=0\) appear. </p>
+</div>
+<a class="latex_link" href="index.html#q:4">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="q:5_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="q:5" style="display: none">
+<div class="thm_thmheading">
+<span class="question_thmcaption">
+      Question
+      </span>
+<span class="question_thmlabel">5</span></div>
+<div class="thm_thmcontent"><p>  Is there a version of Theorem <a href="index.html#thm:main">6</a>? The mirror still has no fixed points (\(B=0\) and \(A=-C\) would give \(n=4A^2\)), which suggests taking as domain \(B{\gt}0\) or (\(B=0\), \(A{\lt}-C\)); we claim nothing more. <b class="bfseries">The principal orbit is the longest.</b> <em>Conjecture:</em> for every prime \(p\equiv 1\pmod4\) and every class \(\mathcal{A}\neq \mathcal{P}\) of discriminant \(p\), \(N(\mathcal{A}){\lt}N(\mathcal{P})\), with \(\mathcal{P}\) the principal class; equivalently, the principal orbit is strictly longer than every other orbit. We checked it for the \(4783\) primes \(p{\lt}100000\) (Table <a href="index.html#tab:data">2</a>; <span class="ttfamily">molino_rev2.py</span>); it is numerical evidence only. For composite \(n\) the two statements differ, because of the factor \(1/2\) in Theorem <a href="index.html#thm:main">6</a> and of the non-primitive classes. </p>
+</div>
+<a class="latex_link" href="index.html#q:5">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="q:6_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="q:6" style="display: none">
+<div class="thm_thmheading">
+<span class="question_thmcaption">
+      Question
+      </span>
+<span class="question_thmlabel">6</span></div>
+<div class="thm_thmcontent"><p>  Since \(\iota \) maps \(\mathcal{A}\cap \Sigma (n)\) onto \(\Theta \mathcal{A}\cap \Sigma (n)\), always \(N(\Theta \mathcal{P})=N(\mathcal{P})\) (for \(n=21\) these are two different classes), so strict maximality can only be asked among pairs \(\{ \mathcal{A},\Theta \mathcal{A}\} \), that is, among orbits: is the principal orbit the longest \(g\)-orbit of \(S(n)\)? <b class="bfseries">Formalisation.</b> The main results on the correspondence between windmill orbits and proper classes of forms are formalised (Section 6), using the reduction theory of indefinite forms of TauCeti <span class="cite">
+	[
+	<a href="index.html#TauCeti">18</a>
+	]
+</span>. Not formalised: Corollary <a href="index.html#cor:lengths">12</a>(a), the identification in (b) of the minimal period of the complete quotients with that of the partial quotients, and the sign clause of Corollary <a href="index.html#cor:principal">9</a>. Also missing is the dictionary between proper classes of forms of discriminant \(D\) and \(\mathrm{Pic}^+(\mathcal{O}_D)\), with \(\Theta \) as multiplication by \(\theta _D\); with it, Theorem <a href="index.html#thm:main">6</a> and Corollaries <a href="index.html#cor:prime">8</a> and <a href="index.html#cor:special">10</a> would be formal as stated. </p>
+</div>
+<a class="latex_link" href="index.html#q:6">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="q:7_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="q:7" style="display: none">
+<div class="thm_thmheading">
+<span class="question_thmcaption">
+      Question
+      </span>
+<span class="question_thmlabel">7</span></div>
+<div class="thm_thmcontent"><p> Is that dictionary the right next piece? </p>
+</div>
+<a class="latex_link" href="index.html#q:7">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="rem:halfturn_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="rem:halfturn" style="display: none">
+<div class="thm_thmheading">
+<span class="remark_thmcaption">
+      Remark
+      </span>
+<span class="remark_thmlabel">7</span><span class="remark_thmtitle">the half-turn</span></div>
+<div class="thm_thmcontent"><p>   When \(\Theta \mathcal{A}=\mathcal{A}\), the mirror \(\iota \) is a fixed-point-free involution of the cycle \(\mathcal{A}\cap \Sigma (n)\) that commutes with the rotation \(\Phi \); so it is a rotation itself, and the only such rotation is the half-turn \(\Phi ^m\), where \(2m=N(\mathcal{A})\) (Figure 1). Then \(\rho \) identifies opposite points of the cycle, and \(g\) walks once around the resulting cycle of length \(m\). </p>
+</div>
+<a class="latex_link" href="index.html#rem:halfturn">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="rem:matrices_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="rem:matrices" style="display: none">
+<div class="thm_thmheading">
+<span class="remark_thmcaption">
+      Remark
+      </span>
+<span class="remark_thmlabel">5</span><span class="remark_thmtitle">matrices</span></div>
+<div class="thm_thmcontent"><p>   In each region the windmill is a change of variables in the form. In the middle region of \(\omega \) it is the congruence \(f\mapsto f\circ M\) with \(M=\left(\begin{smallmatrix} 1
+
+&amp; 1
+
+\\ 0
+
+&amp; -1
+
+\end{smallmatrix}\right)\); in the outer regions it is \(f\mapsto -f\circ N^{\pm 1}\) with \(N=\left(\begin{smallmatrix} 0
+
+&amp; -1
+
+\\ 1
+
+&amp; 1
+
+\end{smallmatrix}\right)\), an element of order \(6\) of \(\mathrm{SL}_2(\mathbb {Z})\). This description, with the same involution \(M\) and an element of order \(6\), is in an answer on MathOverflow <span class="cite">
+	[
+	<a href="index.html#MOyoyo">15</a>
+	]
+</span>; a matrix reading was also suggested to us by J. M. Caballero in a public discussion. Theorem <a href="index.html#thm:fold">4</a> says which reduction these matrices perform when they are composed with \(\tau \). </p>
+</div>
+<a class="latex_link" href="index.html#rem:matrices">LaTeX</a>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="thm:fold_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="thm:fold" style="display: none">
+<div class="thm_thmheading">
+<span class="theorem_thmcaption">
+      Theorem
+      </span>
+<span class="theorem_thmlabel">4</span></div>
+<div class="thm_thmcontent"><p>   For every \(t\in S(n)\),  \(Q_{g(t)}=\rho \bigl(\Phi (Q_t)\bigr)\). </p>
+</div>
+<a class="latex_link" href="index.html#thm:fold">LaTeX</a>
+<div class="tooltip">
+<span class="lean_link">Lean</span>
+<ul class="tooltip_list">
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/79338104c63d9bc4b05e1073424173dd26a28134/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.lean#L138" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.html#L138">WindmillFarey.T4_windmill_farey</a></li>
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/79338104c63d9bc4b05e1073424173dd26a28134/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.lean#L187" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.html#L187">WindmillFarey.T5_semiconj</a></li>
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/79338104c63d9bc4b05e1073424173dd26a28134/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.lean#L265" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.html#L265">WindmillFarey.B1_phi_act</a></li>
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/79338104c63d9bc4b05e1073424173dd26a28134/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.lean#L90" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.html#L90">WindmillFarey.T1_disc</a></li>
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/79338104c63d9bc4b05e1073424173dd26a28134/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.lean#L95" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.html#L95">WindmillFarey.T1_simple</a></li>
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/79338104c63d9bc4b05e1073424173dd26a28134/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.lean#L305" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.html#L305">WindmillFarey.B2_disc</a></li>
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/79338104c63d9bc4b05e1073424173dd26a28134/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.lean#L310" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.html#L310">WindmillFarey.B2_simple</a></li>
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/79338104c63d9bc4b05e1073424173dd26a28134/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.lean#L276" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.html#L276">WindmillFarey.B2_left</a></li>
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/79338104c63d9bc4b05e1073424173dd26a28134/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.lean#L294" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.html#L294">WindmillFarey.B2_right</a></li>
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/79338104c63d9bc4b05e1073424173dd26a28134/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.lean#L406" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.html#L406">WindmillFarey.B4_orbit</a></li>
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/79338104c63d9bc4b05e1073424173dd26a28134/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.lean#L729" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.html#L729">WindmillFarey.D1_229</a></li>
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/79338104c63d9bc4b05e1073424173dd26a28134/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.lean#L910" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.html#L910">WindmillFarey.D1_229_card</a></li>
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/79338104c63d9bc4b05e1073424173dd26a28134/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.lean#L932" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.html#L932">WindmillFarey.D3_257</a></li>
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/79338104c63d9bc4b05e1073424173dd26a28134/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.lean#L943" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.html#L943">WindmillFarey.D3_401</a></li>
+<li><a class="lean_decl" data-lean-github="https://github.com/karlesmarin/formalizations/blob/79338104c63d9bc4b05e1073424173dd26a28134/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.lean#L749" href="https://karlesmarin.github.io/blueprints/lean/Formalizations/NumberTheory/BinaryQuadraticForm/ZagierWindmillFarey.html#L749">WindmillFarey.D2_form_ne_one</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="dep-modal-container" id="thm:main_modal">
+<div class="dep-modal-content">
+<button class="dep-closebtn">
+<svg class="icon icon-cross"><use href="#icon-cross"></use></svg>
+</button>
+<div class="thm" id="thm:main" style="display: none">
+<div class="thm_thmheading">
+<span class="theorem_thmcaption">
+      Theorem
+      </span>
+<span class="theorem_thmlabel">6</span></div>
+<div class="thm_thmcontent"><p>  Let \(n\equiv 1\pmod4\) be a positive non-square. Two points \(t,t'\in S(n)\) lie in the same \(g\)-orbit if and only if \(Q_{t'}\in \mathcal{A}\cup \Theta \mathcal{A}\), where \(\mathcal{A}\) is the class of \(Q_t\). The orbit of \(t\) has \(N(\mathcal{A})/2\) points if \(\Theta \mathcal{A}=\mathcal{A}\) and \(N(\mathcal{A})\) points otherwise, where \(N(\mathcal{A})=|\mathcal{A}\cap \Sigma (n)|\). Hence there is a bijection </p>
+<div class="displaymath" id="a0000000014">
+  \[  S(n)/\langle g\rangle \; \longleftrightarrow \; \bigsqcup _{d^2\mid n}\mathrm{Pic}(\mathcal{O}_{n/d^2}), \qquad \text{and}\qquad \# \{ \text{$g$-orbits on }S(n)\} =\sum _{d^2\mid n} h(n/d^2).  \]
+</div>
+</div>
+<a class="latex_link" href="index.html#thm:main">LaTeX</a>
+</div>
+</div>
+</div>
+</div>
+</div> <!-- content -->
+</div> <!-- wrapper -->
+<script src="js/jquery.min.js" type="text/javascript"></script>
+<script src="js/d3.min.js"></script>
+<script src="js/hpcc.min.js"></script>
+<script src="js/d3-graphviz.js"></script>
+<script type="text/javascript">
+const graphContainer = d3.select("#graph");
+const width = graphContainer.node().clientWidth;
+const height = graphContainer.node().clientHeight;
+
+
+graphContainer.graphviz({useWorker: true})
+    .width(width)
+    .height(height)
+    .fit(true)
+    .renderDot(`strict digraph "" {	graph [bgcolor=transparent];	node [label="\N",		penwidth=1.8	];	edge [arrowhead=vee];	"q:1"	[label=1,		shape=ellipse];	a0000000036	[color=blue,		label=a0000000036,		shape=ellipse];	"lem:cz"	[label=cz,		shape=ellipse];	"thm:main"	[label=main,		shape=ellipse];	"lem:cz" -> "thm:main"	[style=dashed];	"cor:lengths"	[label=lengths,		shape=ellipse];	"thm:main" -> "cor:lengths"	[style=dashed];	"cor:prime"	[label=prime,		shape=ellipse];	"thm:main" -> "cor:prime"	[style=dashed];	"q:4"	[label=4,		shape=ellipse];	"thm:main" -> "q:4"	[style=dashed];	"cor:special"	[label=special,		shape=ellipse];	"thm:main" -> "cor:special"	[style=dashed];	"rem:halfturn"	[label=halfturn,		shape=ellipse];	"thm:main" -> "rem:halfturn"	[style=dashed];	"cor:lengths" -> "q:1"	[style=dashed];	"q:6"	[label=6,		shape=ellipse];	"cor:lengths" -> "q:6"	[style=dashed];	"cor:principal"	[label=principal,		shape=ellipse];	"cor:prime" -> "cor:principal"	[style=dashed];	"cor:yokoi"	[label=yokoi,		shape=ellipse];	"cor:prime" -> "cor:yokoi"	[style=dashed];	"q:5"	[label=5,		shape=ellipse];	"cor:prime" -> "q:5"	[style=dashed];	"cor:special" -> "q:6"	[style=dashed];	"cor:fixed"	[label=fixed,		shape=ellipse];	"cor:special" -> "cor:fixed"	[style=dashed];	"cor:principal" -> "q:6"	[style=dashed];	"rem:matrices"	[color=blue,		label=matrices,		shape=ellipse];	"lem:dict"	[color=blue,		fillcolor="#A3D6FF",		label=dict,		shape=ellipse,		style=filled];	"lem:dict" -> "lem:cz"	[style=dashed];	"lem:mirror"	[color=green,		fillcolor="#9CEC8B",		label=mirror,		shape=ellipse,		style=filled];	"lem:dict" -> "lem:mirror"	[style=dashed];	"thm:fold"	[color=green,		fillcolor="#9CEC8B",		label=fold,		shape=ellipse,		style=filled];	"lem:dict" -> "thm:fold"	[style=dashed];	"lem:mirror" -> "thm:main"	[style=dashed];	"thm:fold" -> "thm:main"	[style=dashed];	"thm:fold" -> "rem:matrices"	[style=dashed];	"q:3"	[color=blue,		label=3,		shape=ellipse];	"thm:fold" -> "q:3"	[style=dashed];	"cor:fixed" -> "q:1"	[style=dashed];	"q:2"	[label=2,		shape=ellipse];	"cor:fixed" -> "q:2"	[style=dashed];	"q:7"	[color=blue,		label=7,		shape=ellipse];}`)
+    .on("end", interactive);
+
+latexLabelEscaper = function(label) {
+  return label.replace(/\./g, '\\.').replace(/:/g, '\\:')
+}
+
+clickNode = function() {
+  $("#statements div").hide()
+  var node_id = $('text', this).text();
+  $('.thm').hide();
+  $('#'+latexLabelEscaper(node_id)).show().children().show();
+}
+function interactive() {
+    $("span#legend_title").on("click", function () {
+           $(this).siblings('dl').toggle();
+        })
+
+    d3.selectAll('.node')
+        .attr('pointer-events', 'fill')
+        .on('click', function () {
+           var title = d3.select(this).selectAll('title').text().trim();
+           $('#statements > div').hide()
+           $('.thm').hide();
+           $('#'+latexLabelEscaper(title)+'_modal').show().children().show().children().show();
+           $('#statements').show()
+        });
+
+    d3.selectAll('.dep-closebtn').on('click', function() {
+        var modal =
+            d3.select(this).node().parentNode.parentNode.parentNode ;
+        d3.select(modal).style('display', 'none');
+    });
+}
+
+</script>
+<div id="lm-static-graph" style="display:none;padding:1em;overflow:auto"><p style="font:13px Arial,sans-serif;color:#555">Static copy of the dependency graph (this page is open as a local file, where the interactive graph cannot load).</p><svg height="404pt" viewbox="0.00 0.00 517.00 404.00" width="517pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" id="graph0" transform="scale(1 1) rotate(0) translate(4 400)">
+<!-- q:1 -->
+<g class="node" id="node1">
+<title>q:1</title>
+<ellipse cx="105.86" cy="-18" fill="none" rx="27" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="105.86" xml:space="preserve" y="-12.95">1</text>
+</g>
+<!-- a0000000036 -->
+<g class="node" id="node2">
+<title>a0000000036</title>
+<ellipse cx="375.86" cy="-378" fill="none" rx="61.08" ry="18" stroke="blue" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="375.86" xml:space="preserve" y="-372.95">a0000000036</text>
+</g>
+<!-- lem:cz -->
+<g class="node" id="node3">
+<title>lem:cz</title>
+<ellipse cx="269.86" cy="-306" fill="none" rx="27" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="269.86" xml:space="preserve" y="-300.95">cz</text>
+</g>
+<!-- thm:main -->
+<g class="node" id="node4">
+<title>thm:main</title>
+<ellipse cx="266.86" cy="-234" fill="none" rx="29.86" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="266.86" xml:space="preserve" y="-228.95">main</text>
+</g>
+<!-- lem:cz&#45;&gt;thm:main -->
+<g class="edge" id="edge1">
+<title>lem:cz-&gt;thm:main</title>
+<path d="M269.1,-287.34C268.79,-280.07 268.42,-271.47 268.07,-263.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="267.65,-253.64 272.58,-263.43 267.82,-257.42 268.08,-263.63 268.08,-263.63 268.08,-263.63 267.82,-257.42 263.59,-263.82 267.65,-253.64" stroke="black"></polygon>
+</g>
+<!-- cor:lengths -->
+<g class="node" id="node5">
+<title>cor:lengths</title>
+<ellipse cx="114.86" cy="-90" fill="none" rx="37.53" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="114.86" xml:space="preserve" y="-84.95">lengths</text>
+</g>
+<!-- thm:main&#45;&gt;cor:lengths -->
+<g class="edge" id="edge2">
+<title>thm:main-&gt;cor:lengths</title>
+<path d="M237.3,-229.36C206.76,-223.98 159.99,-210.96 133.86,-180 119.85,-163.4 115.41,-138.97 114.29,-119.9" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="114.01,-110.05 118.79,-119.92 114.12,-113.83 114.29,-120.04 114.29,-120.04 114.29,-120.04 114.12,-113.83 109.8,-120.17 114.01,-110.05" stroke="black"></polygon>
+</g>
+<!-- cor:prime -->
+<g class="node" id="node6">
+<title>cor:prime</title>
+<ellipse cx="266.86" cy="-162" fill="none" rx="32.93" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="266.86" xml:space="preserve" y="-156.95">prime</text>
+</g>
+<!-- thm:main&#45;&gt;cor:prime -->
+<g class="edge" id="edge3">
+<title>thm:main-&gt;cor:prime</title>
+<path d="M266.86,-215.34C266.86,-208.07 266.86,-199.47 266.86,-191.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="266.86,-181.64 271.36,-191.64 266.86,-185.42 266.86,-191.64 266.86,-191.64 266.86,-191.64 266.86,-185.42 262.36,-191.64 266.86,-181.64" stroke="black"></polygon>
+</g>
+<!-- q:4 -->
+<g class="node" id="node7">
+<title>q:4</title>
+<ellipse cx="344.86" cy="-162" fill="none" rx="27" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="344.86" xml:space="preserve" y="-156.95">4</text>
+</g>
+<!-- thm:main&#45;&gt;q:4 -->
+<g class="edge" id="edge4">
+<title>thm:main-&gt;q:4</title>
+<path d="M283.4,-218.15C294.19,-208.47 308.47,-195.65 320.55,-184.81" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="327.96,-178.16 323.52,-188.19 325.15,-180.69 320.52,-184.84 320.52,-184.84 320.52,-184.84 325.15,-180.69 317.51,-181.49 327.96,-178.16" stroke="black"></polygon>
+</g>
+<!-- cor:special -->
+<g class="node" id="node8">
+<title>cor:special</title>
+<ellipse cx="179.86" cy="-162" fill="none" rx="36.51" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="179.86" xml:space="preserve" y="-156.95">special</text>
+</g>
+<!-- thm:main&#45;&gt;cor:special -->
+<g class="edge" id="edge5">
+<title>thm:main-&gt;cor:special</title>
+<path d="M249.25,-218.83C237.19,-209.13 220.97,-196.08 207.23,-185.03" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="199.59,-178.87 210.2,-181.64 202.53,-181.25 207.38,-185.15 207.38,-185.15 207.38,-185.15 202.53,-181.25 204.55,-188.65 199.59,-178.87" stroke="black"></polygon>
+</g>
+<!-- rem:halfturn -->
+<g class="node" id="node9">
+<title>rem:halfturn</title>
+<ellipse cx="429.86" cy="-162" fill="none" rx="40.09" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="429.86" xml:space="preserve" y="-156.95">halfturn</text>
+</g>
+<!-- thm:main&#45;&gt;rem:halfturn -->
+<g class="edge" id="edge6">
+<title>thm:main-&gt;rem:halfturn</title>
+<path d="M290.77,-222.54C295.75,-220.37 300.97,-218.11 305.86,-216 334.22,-203.76 366.3,-190.05 390.72,-179.64" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="399.9,-175.74 392.46,-183.79 396.42,-177.22 390.7,-179.65 390.7,-179.65 390.7,-179.65 396.42,-177.22 388.94,-175.51 399.9,-175.74" stroke="black"></polygon>
+</g>
+<!-- cor:lengths&#45;&gt;q:1 -->
+<g class="edge" id="edge7">
+<title>cor:lengths-&gt;q:1</title>
+<path d="M112.58,-71.34C111.65,-64.07 110.54,-55.47 109.5,-47.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="108.25,-37.62 113.99,-46.97 108.73,-41.38 109.52,-47.54 109.52,-47.54 109.52,-47.54 108.73,-41.38 105.06,-48.12 108.25,-37.62" stroke="black"></polygon>
+</g>
+<!-- q:6 -->
+<g class="node" id="node10">
+<title>q:6</title>
+<ellipse cx="180.86" cy="-18" fill="none" rx="27" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="180.86" xml:space="preserve" y="-12.95">6</text>
+</g>
+<!-- cor:lengths&#45;&gt;q:6 -->
+<g class="edge" id="edge8">
+<title>cor:lengths-&gt;q:6</title>
+<path d="M130.16,-72.77C138.73,-63.68 149.56,-52.19 159,-42.17" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="165.69,-35.08 162.11,-45.44 163.1,-37.83 158.83,-42.35 158.83,-42.35 158.83,-42.35 163.1,-37.83 155.56,-39.26 165.69,-35.08" stroke="black"></polygon>
+</g>
+<!-- cor:principal -->
+<g class="node" id="node11">
+<title>cor:principal</title>
+<ellipse cx="252.86" cy="-90" fill="none" rx="43.68" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="252.86" xml:space="preserve" y="-84.95">principal</text>
+</g>
+<!-- cor:prime&#45;&gt;cor:principal -->
+<g class="edge" id="edge9">
+<title>cor:prime-&gt;cor:principal</title>
+<path d="M263.32,-143.34C261.87,-136.07 260.15,-127.47 258.53,-119.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="256.58,-109.61 262.96,-118.54 257.32,-113.32 258.54,-119.42 258.54,-119.42 258.54,-119.42 257.32,-113.32 254.13,-120.3 256.58,-109.61" stroke="black"></polygon>
+</g>
+<!-- cor:yokoi -->
+<g class="node" id="node12">
+<title>cor:yokoi</title>
+<ellipse cx="346.86" cy="-90" fill="none" rx="31.9" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="346.86" xml:space="preserve" y="-84.95">yokoi</text>
+</g>
+<!-- cor:prime&#45;&gt;cor:yokoi -->
+<g class="edge" id="edge10">
+<title>cor:prime-&gt;cor:yokoi</title>
+<path d="M284.21,-145.81C295.09,-136.3 309.29,-123.87 321.42,-113.26" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="328.89,-106.72 324.33,-116.69 326.05,-109.21 321.37,-113.31 321.37,-113.31 321.37,-113.31 326.05,-109.21 318.4,-109.92 328.89,-106.72" stroke="black"></polygon>
+</g>
+<!-- q:5 -->
+<g class="node" id="node13">
+<title>q:5</title>
+<ellipse cx="423.86" cy="-90" fill="none" rx="27" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="423.86" xml:space="preserve" y="-84.95">5</text>
+</g>
+<!-- cor:prime&#45;&gt;q:5 -->
+<g class="edge" id="edge11">
+<title>cor:prime-&gt;q:5</title>
+<path d="M292.44,-150.04C317,-139.47 355.08,-122.91 387.86,-108 389.13,-107.42 390.43,-106.83 391.74,-106.22" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="400.72,-102.04 393.55,-110.34 397.29,-103.64 391.65,-106.26 391.65,-106.26 391.65,-106.26 397.29,-103.64 389.75,-102.18 400.72,-102.04" stroke="black"></polygon>
+</g>
+<!-- cor:special&#45;&gt;q:6 -->
+<g class="edge" id="edge12">
+<title>cor:special-&gt;q:6</title>
+<path d="M179.98,-143.3C180.15,-119.26 180.45,-75.99 180.66,-47.38" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="180.72,-37.69 185.16,-47.72 180.7,-41.47 180.66,-47.69 180.66,-47.69 180.66,-47.69 180.7,-41.47 176.16,-47.66 180.72,-37.69" stroke="black"></polygon>
+</g>
+<!-- cor:fixed -->
+<g class="node" id="node14">
+<title>cor:fixed</title>
+<ellipse cx="29.86" cy="-90" fill="none" rx="29.86" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="29.86" xml:space="preserve" y="-84.95">fixed</text>
+</g>
+<!-- cor:special&#45;&gt;cor:fixed -->
+<g class="edge" id="edge13">
+<title>cor:special-&gt;cor:fixed</title>
+<path d="M153.38,-148.65C128.18,-136.88 90.15,-119.14 62.95,-106.45" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="54.21,-102.37 65.18,-102.52 57.64,-103.97 63.27,-106.6 63.27,-106.6 63.27,-106.6 57.64,-103.97 61.37,-110.68 54.21,-102.37" stroke="black"></polygon>
+</g>
+<!-- cor:principal&#45;&gt;q:6 -->
+<g class="edge" id="edge14">
+<title>cor:principal-&gt;q:6</title>
+<path d="M236.16,-72.77C226.58,-63.46 214.43,-51.64 203.95,-41.46" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="196.86,-34.57 207.17,-38.31 199.58,-37.2 204.03,-41.54 204.03,-41.54 204.03,-41.54 199.58,-37.2 200.9,-44.76 196.86,-34.57" stroke="black"></polygon>
+</g>
+<!-- cor:fixed&#45;&gt;q:1 -->
+<g class="edge" id="edge22">
+<title>cor:fixed-&gt;q:1</title>
+<path d="M45.97,-74.16C56.49,-64.47 70.4,-51.65 82.17,-40.81" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="89.39,-34.17 85.08,-44.26 86.6,-36.73 82.03,-40.95 82.03,-40.95 82.03,-40.95 86.6,-36.73 78.98,-37.64 89.39,-34.17" stroke="black"></polygon>
+</g>
+<!-- q:2 -->
+<g class="node" id="node20">
+<title>q:2</title>
+<ellipse cx="29.86" cy="-18" fill="none" rx="27" ry="18" stroke="black" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="29.86" xml:space="preserve" y="-12.95">2</text>
+</g>
+<!-- cor:fixed&#45;&gt;q:2 -->
+<g class="edge" id="edge23">
+<title>cor:fixed-&gt;q:2</title>
+<path d="M29.86,-71.34C29.86,-64.07 29.86,-55.47 29.86,-47.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="29.86,-37.63 34.36,-47.63 29.86,-41.42 29.86,-47.63 29.86,-47.63 29.86,-47.63 29.86,-41.42 25.36,-47.63 29.86,-37.63" stroke="black"></polygon>
+</g>
+<!-- rem:matrices -->
+<g class="node" id="node15">
+<title>rem:matrices</title>
+<ellipse cx="429.86" cy="-234" fill="none" rx="42.65" ry="18" stroke="blue" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="429.86" xml:space="preserve" y="-228.95">matrices</text>
+</g>
+<!-- lem:dict -->
+<g class="node" id="node16">
+<title>lem:dict</title>
+<ellipse cx="269.86" cy="-378" fill="#a3d6ff" rx="27" ry="18" stroke="blue" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="269.86" xml:space="preserve" y="-372.95">dict</text>
+</g>
+<!-- lem:dict&#45;&gt;lem:cz -->
+<g class="edge" id="edge15">
+<title>lem:dict-&gt;lem:cz</title>
+<path d="M269.86,-359.34C269.86,-352.07 269.86,-343.47 269.86,-335.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="269.86,-325.64 274.36,-335.64 269.86,-329.42 269.86,-335.64 269.86,-335.64 269.86,-335.64 269.86,-329.42 265.36,-335.64 269.86,-325.64" stroke="black"></polygon>
+</g>
+<!-- lem:mirror -->
+<g class="node" id="node17">
+<title>lem:mirror</title>
+<ellipse cx="189.86" cy="-306" fill="#9cec8b" rx="34.97" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="189.86" xml:space="preserve" y="-300.95">mirror</text>
+</g>
+<!-- lem:dict&#45;&gt;lem:mirror -->
+<g class="edge" id="edge16">
+<title>lem:dict-&gt;lem:mirror</title>
+<path d="M253.67,-362.83C242.76,-353.29 228.14,-340.5 215.65,-329.57" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="208.33,-323.16 218.82,-326.36 211.17,-325.65 215.85,-329.75 215.85,-329.75 215.85,-329.75 211.17,-325.65 212.89,-333.13 208.33,-323.16" stroke="black"></polygon>
+</g>
+<!-- thm:fold -->
+<g class="node" id="node18">
+<title>thm:fold</title>
+<ellipse cx="341.86" cy="-306" fill="#9cec8b" rx="27" ry="18" stroke="green" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="341.86" xml:space="preserve" y="-300.95">fold</text>
+</g>
+<!-- lem:dict&#45;&gt;thm:fold -->
+<g class="edge" id="edge17">
+<title>lem:dict-&gt;thm:fold</title>
+<path d="M284.77,-362.5C294.72,-352.83 307.97,-339.94 319.21,-329.02" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="326.09,-322.34 322.05,-332.54 323.37,-324.97 318.91,-329.31 318.91,-329.31 318.91,-329.31 323.37,-324.97 315.78,-326.08 326.09,-322.34" stroke="black"></polygon>
+</g>
+<!-- lem:mirror&#45;&gt;thm:main -->
+<g class="edge" id="edge18">
+<title>lem:mirror-&gt;thm:main</title>
+<path d="M206.94,-289.46C217.43,-279.94 231.01,-267.58 242.6,-257.05" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="249.71,-250.59 245.34,-260.65 246.91,-253.13 242.31,-257.32 242.31,-257.32 242.31,-257.32 246.91,-253.13 239.28,-253.99 249.71,-250.59" stroke="black"></polygon>
+</g>
+<!-- thm:fold&#45;&gt;thm:main -->
+<g class="edge" id="edge19">
+<title>thm:fold-&gt;thm:main</title>
+<path d="M326.32,-290.5C316.1,-280.96 302.52,-268.28 290.91,-257.46" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="283.78,-250.8 294.16,-254.34 286.54,-253.38 291.09,-257.63 291.09,-257.63 291.09,-257.63 286.54,-253.38 288.02,-260.92 283.78,-250.8" stroke="black"></polygon>
+</g>
+<!-- thm:fold&#45;&gt;rem:matrices -->
+<g class="edge" id="edge20">
+<title>thm:fold-&gt;rem:matrices</title>
+<path d="M358.82,-291.5C370.98,-281.83 387.64,-268.58 401.77,-257.34" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="409.23,-251.41 404.2,-261.16 406.27,-253.76 401.4,-257.63 401.4,-257.63 401.4,-257.63 406.27,-253.76 398.6,-254.11 409.23,-251.41" stroke="black"></polygon>
+</g>
+<!-- q:3 -->
+<g class="node" id="node19">
+<title>q:3</title>
+<ellipse cx="341.86" cy="-234" fill="none" rx="27" ry="18" stroke="blue" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="341.86" xml:space="preserve" y="-228.95">3</text>
+</g>
+<!-- thm:fold&#45;&gt;q:3 -->
+<g class="edge" id="edge21">
+<title>thm:fold-&gt;q:3</title>
+<path d="M341.86,-287.34C341.86,-280.07 341.86,-271.47 341.86,-263.36" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="341.86,-253.64 346.36,-263.64 341.86,-257.42 341.86,-263.64 341.86,-263.64 341.86,-263.64 341.86,-257.42 337.36,-263.64 341.86,-253.64" stroke="black"></polygon>
+</g>
+<!-- q:7 -->
+<g class="node" id="node21">
+<title>q:7</title>
+<ellipse cx="481.86" cy="-378" fill="none" rx="27" ry="18" stroke="blue" stroke-width="1.8"></ellipse>
+<text font-family="Times New Roman,serif" font-size="14.00" text-anchor="middle" x="481.86" xml:space="preserve" y="-372.95">7</text>
+</g>
+</g>
+</svg>
+</div>
+<script>
+(function () {
+  if (location.protocol !== 'file:') return;
+  function swap() {
+    var g = document.getElementById('graph'), s = document.getElementById('lm-static-graph');
+    if (g) g.style.display = 'none';
+    if (s) s.style.display = 'block';
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', swap); else swap();
+})();
+</script>
+<script id="lm-tooltips">
+(function(){
+  var RULES = [["a[href$=\"index.html\"]:not([href*=\"#\"])", "The blueprint: every statement of the paper, with its proof"], ["a[href$=\"mapa.html\"]", "The whole paper on one page: main results, tools and what they serve"], ["a[href$=\"pdf.html\"]", "The paper itself, as a PDF (English or Español)"], ["a[href$=\"dep_graph_document.html\"]", "The graph of all the statements and their dependencies"], ["a[download]", "Download the PDF of the paper"], ["a.libbtn", "All the papers: the library of blueprints"], ["button[data-v=\"paper\"]", "Statements and proofs, as in the paper"], ["button[data-v=\"explore\"]", "Adds explanations, figures, other mathematical languages and labs"], ["a[href$=\"completo/index.html\"], a.lm-completo", "The whole paper: every section, its prose and every statement"], ["a[href$=\"../index.html\"]", "Back to the blueprint (the statements and how they depend on each other)"], ["a[href$=\"tour.html\"]", "The paper in five short screens: the result, in words, how it is proved, what is checked, where to try it"], ["a[href$=\"referee.html\"]", "What a referee has to check by hand: every statement with what supports it"], ["#showmore-minus", "Fold every block of the page (proofs, evidence, figures)"], ["#showmore-plus", "Unfold every block of the page"], ["nav.prev_up_next a", "Back to the start of the blueprint"], ["a.icon:has(svg.icon-cogs)", "Go to the proof"], ["button.modal:has(svg.icon-mindmap)", "Its dependencies: what this statement uses and where it is used"], [".closebtn, .dep-closebtn", "Close"], ["a.icon", "Link to this statement"], ["nav.toc a, nav.pc-toc a", "Read this part of the paper"], ["button.modal.lean", "The parts of this statement checked in Lean, with the code"], [".lean_decl, a.lean_decl", "Open the Lean code of this declaration"], ["a.bib-search", "Search for this reference online"], ["summary", null], ["button.lm-run", "Run the computation with these values"], [".lm-ex button", "Fill in this example and run it"], ["button.lm-goto", "Go to the figure, drawn with these values"], ["button.lm-figlink", "Open the lab of this figure: your own values and the exact results"], ["button.lm-figtoggle", "Show or hide the static figure of the paper"], [".lv-tabs button", "Show this panel of the figure"], [".lv-bar input, .l3-bar input", "Move the slider: the figure follows"], ["a.lm-tourbtn", "A guided tour of this page"], ["a[href*=\"doi.org\"], a[href^=\"doi:\"]", "Open the reference (DOI)"], ["a[href*=\"arxiv.org\"]", "Open the reference on arXiv"], ["a.show", "Show this on the page"]], SUMMARY = [["🛡️", "What was checked besides the written proof, and how far"], ["🖼️", "Show the figure"], ["🧪", "Open the lab: run the computation in your browser"], ["📐", "The definitions this statement uses, copied from the paper"], ["🗺️", "The map of the results"], ["🔎", "Show more"]], NAMES = {"lem:dict": "Lemma 1 — dictionary; compare \\cite{MOyoyo}", "lem:cz": "Lemma 2 — Choie--Zagier", "lem:mirror": "Lemma 3 — the mirror", "thm:fold": "Theorem 4", "rem:matrices": "Remark 5 — matrices", "thm:main": "Theorem 6", "rem:halfturn": "Remark 7 — the half-turn", "cor:prime": "Corollary 8 — the count stated in {\\cite[footnote~5]{MSZ}}", "cor:principal": "Corollary 9 — the principal orbit; the criterion Shiu asked for", "cor:special": "Corollary 10 — special orbits are ambiguous classes", "cor:fixed": "Corollary 11 — fixed points", "cor:lengths": "Corollary 12 — orbit lengths", "cor:yokoi": "Corollary 13", "q:1": "Question 1", "q:2": "Question 2", "q:3": "Question 3", "q:4": "Question 4", "q:5": "Question 5", "q:6": "Question 6", "q:7": "Question 7"};
+  function label(a){
+    var h = a.getAttribute('href') || '';
+    var k = h.indexOf('#'); if (k < 0) return null;
+    var id = decodeURIComponent(h.slice(k + 1).split('&')[0]);
+    if (NAMES[id]) return NAMES[id];
+    if (h.charAt(0) !== '#') return null;
+    var t = document.getElementById(id);  // a citation: its entry in the bibliography
+    if (t && /bib|ref/i.test((t.className || '') + ' ' + (t.parentElement && t.parentElement.className || ''))) {
+      var s = (t.closest('li, dd, p') || t).textContent.replace(/\s+/g, ' ').trim();
+      return s.length > 180 ? s.slice(0, 177) + '…' : s;
+    }
+    return null;
+  }
+  function apply(){
+    RULES.forEach(function (r) {
+      if (!r[1]) return;
+      document.querySelectorAll(r[0]).forEach(function (e) { if (!e.getAttribute('title')) e.setAttribute('title', r[1]); });
+    });
+    document.querySelectorAll('summary').forEach(function (e) {
+      if (e.getAttribute('title')) return;
+      var t = e.textContent.trim();
+      for (var i = 0; i < SUMMARY.length; i++) if (t.indexOf(SUMMARY[i][0]) === 0) { e.setAttribute('title', SUMMARY[i][1]); return; }
+    });
+    document.querySelectorAll('a[href*="#"]').forEach(function (a) {
+      if (a.getAttribute('title') || a.closest('svg')) return;
+      var t = label(a); if (t) a.setAttribute('title', t);
+    });
+  }
+  function start(){
+    apply();
+    var due = null;
+    // 24-nov: los cambios DENTRO de una figura viva (3D, niveles, svg, canvas) no cuentan: una figura que se repinta en
+    // cada fotograma relanzaba apply() sobre toda la página cada 300 ms (dilogarithm-clock: Chrome sin ventana no
+    // terminaba nunca y el navegador gastaba CPU sin parar)
+    var FIG = '.l3, .lv, .lm-3d, svg, canvas';
+    new MutationObserver(function (records) {
+      var fuera = records.some(function (r) {
+        var t = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+        return !(t && t.closest && t.closest(FIG));
+      });
+      if (fuera && due === null) due = setTimeout(function () { due = null; apply(); }, 300);
+    }).observe(document.body, {childList: true, subtree: true});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<link data-lm="lm-lean-panel-css" href="../lemmario-assets/lm-lean-panel-css.css" rel="stylesheet"/>
+<script data-lm="lm-lean-panel" src="../lemmario-assets/lm-lean-panel.js"></script>
+<script data-lm="lm-notranslate" src="../lemmario-assets/lm-notranslate.js"></script>
+</body>
+</html>

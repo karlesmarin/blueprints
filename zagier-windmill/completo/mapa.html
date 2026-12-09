@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width" name="viewport"/>
+<title>Map: Zagier's windmill counts classes of binary quadratic forms</title><style>
+body{font-family:serif;margin:16px 16px 1em;color:#222}
+.cont{margin:0 auto;max-width:1200px;padding:0 1em}
+h1{font-family:'Lucida Grande',Arial,Helvetica,sans-serif;font-weight:normal;font-size:1.8em;margin:.5em 0 .3em}
+#vistas{font-family:serif;position:sticky;top:0;z-index:50;background:#e3edf7;border-bottom:1px solid #b9cde2;
+        padding:.6em .2em;font-size:.9em;display:flex;flex-wrap:wrap;gap:.4em;align-items:center}
+#vistas a{font:13.333px Arial,sans-serif;border:1px solid #9fb7cf;background:#fff;border-radius:4px;padding:.2em .8em;
+          color:#222;text-decoration:none}
+#vistas a.on{background:#1cac78;color:#fff;border-color:#1cac78;font-weight:600}
+.aporta{border-left:4px solid #2b6cb0;background:#f5f8fc;padding:.2em 1em;margin:.6em 0 1em}
+.aporta h2{font-family:'Lucida Grande',Arial,Helvetica,sans-serif;font-weight:normal;font-size:1.15em;margin:.6em 0 .2em}
+.cifras{display:flex;flex-wrap:wrap;gap:.6em;margin:.6em 0;align-items:center}
+.cifra{border-radius:8px;padding:.4em .9em;font-size:.95em;background:#f2f4f7}
+.c-lean{background:#c8f0dc;border:1px solid #1cac78}
+.c-part{background:#e9f8f0;border:1px dashed #1cac78}
+.c-prog{background:#d6e9fb;border:1px solid #2b6cb0}
+.c-paper{background:#fff;border:1px solid #888}
+.nota{font-size:.85em;color:#555}
+.mapa{overflow-x:auto;border:1px solid #e3e8ee;border-radius:8px;padding:.5em;margin-top:.8em}
+.mapa svg{max-width:100%;height:auto}
+a{color:#1a4f8b}
+.campos{border-left:4px solid #8a99a8;background:#f7f8fa;padding:.2em 1em;margin:.6em 0 1em}
+.campos h2{font-family:'Lucida Grande',Arial,Helvetica,sans-serif;font-weight:normal;font-size:1.15em;margin:.6em 0 .2em}
+.campos ul{margin-top:.2em}
+
+.campo-index{justify-content:center}
+.campo{display:flex;flex-wrap:wrap;gap:.35em;align-items:center;margin:.3em 0 .8em;font:13px Arial,sans-serif}
+.campo .campo-main{background:#2b6cb0;color:#fff;border-radius:12px;padding:.15em .8em;font-weight:600}
+.campo a.msc{border:1px solid #9fb7cf;border-radius:12px;padding:.1em .6em;color:#1a4f8b;text-decoration:none;
+             background:#fff}
+.campo a.msc-p{border-color:#2b6cb0;font-weight:600}
+
+</style><link data-lm="pdf-css" href="../../lemmario-assets/pdf-css.css" rel="stylesheet"/><link data-lm="pc-map-css" href="../../lemmario-assets/pc-map-css.css" rel="stylesheet"/><script data-lm="pc-embed" src="../../lemmario-assets/pc-embed.js"></script>
+<link data-lm="pc-embed-css" href="../../lemmario-assets/pc-embed-css.css" rel="stylesheet"/>
+<link data-lm="pc-head-css" href="../../lemmario-assets/pc-head-css.css" rel="stylesheet"/><link data-lm="lm-maphere-css" href="../../lemmario-assets/lm-maphere-css.css" rel="stylesheet"/>
+<style id="lm-print-css" media="print">
+html,body{height:auto !important;overflow:visible !important;background:#fff !important}
+body{display:block !important}
+.pc-wrap,.pc-panel,.wrapper,.content,.cont{display:block !important;height:auto !important;overflow:visible !important;
+  position:static !important;max-height:none !important}
+section.pc-pane,section.pc-pane[hidden]{display:block !important}
+nav.pc-toc,nav.toc,nav.prev_up_next,header.pc-head nav,header nav.pc-opts,.thm_header_hidden_extras,.modal-container,
+button,.lm-figslot,.lm-figform,.lm-figtoggle,details.b-lab,#lm-tour,.lm-tourbtn,.lm-help,.lm-dl,#explore-banner,.toc-toggle{
+  display:none !important}
+a.lm-map,a.lm-cite,a.lm-report,a.icon,.lm-citebox,#lm-cite-box,span.expand-proof,.mz-bar{display:none !important}
+.lm-was-summary{font-weight:600;margin:.2em 0 .4em}
+div.proof_content{display:block !important}  /* a proof folded on screen is printed all the same */
+.b-fig{break-inside:avoid}  /* a figure and its caption move together: no empty box left behind */
+.b-fig img{width:auto !important;max-width:100% !important;max-height:150mm;margin:0 auto}
+header.pc-head,header{position:static !important}
+details>summary{list-style:none}
+details>summary::-webkit-details-marker{display:none}
+img{display:inline !important;max-width:100%;break-inside:avoid}
+[class$="_thmwrapper"]{break-inside:avoid-page}
+a{text-decoration:none}
+@page{size:A4;margin:12mm 12mm 14mm;@bottom-right{content:counter(page) " / " counter(pages);font:9px Arial,sans-serif;color:#777}}
+@page graph{size:1524pt 1071pt;margin:24pt}
+header.pc-head,.pc-paneltitle,#pane-deps{page:graph}
+#pane-deps{break-after:page}
+section.pc-pane .mapa{max-width:none !important;overflow:visible !important;height:auto !important;border:0 !important}
+section.pc-pane .mapa svg{width:1476pt !important;height:703pt !important;max-width:none !important;
+  max-height:none !important;min-width:0 !important}
+</style>
+</head><body class="pc-frame"><header class="pc-head"><a class="pc-title" href="index.html" title="Zagier's windmill counts classes of binary quadratic forms: blueprint"><span class="pc-emoji"><svg aria-label="blueprint" class="pc-bp" height="1.15em" role="img" viewbox="0 0 32 32" width="1.15em"><defs><lineargradient id="pc-bp-sheet" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3a7fd0"></stop><stop offset="1" stop-color="#123f7a"></stop></lineargradient></defs><rect fill="url(#pc-bp-sheet)" height="30" rx="4" stroke="#0d2f5c" stroke-width="1" width="30" x="1" y="1"></rect><path d="M4.5 2.2H27.5" stroke="#ffffff" stroke-linecap="round" stroke-opacity=".45" stroke-width="1"></path><path d="M5 9H27M5 16H27M5 23H27M9 5V27M16 5V27M23 5V27" stroke="#ffffff" stroke-opacity=".16" stroke-width=".7"></path><g fill="none" stroke="#08264d" stroke-linejoin="round" stroke-opacity=".75" stroke-width="1.5" transform="translate(2.5 1.1)"><path d="M16.00 15.91L16.78 17.30L15.86 18.11L14.57 17.18L13.41 17.73L13.30 19.32L12.10 19.51L11.51 18.03L10.24 17.86L9.29 19.15L8.17 18.65L8.48 17.09L7.50 16.26L6.01 16.83L5.34 15.81L6.44 14.66L6.07 13.43L4.50 13.10L4.49 11.88L6.04 11.51L6.39 10.27L5.25 9.15L5.90 8.12L7.40 8.65L8.36 7.79L8.02 6.24L9.12 5.72L10.10 6.97L11.37 6.77L11.92 5.28L13.13 5.44L13.27 7.02L14.45 7.54L15.72 6.58L16.65 7.37L15.91 8.78L16.62 9.85L18.21 9.73L18.57 10.90L17.18 11.69L17.20 12.97L18.61 13.73L18.28 14.90L16.68 14.82Z"></path><path d="M17.31 16.96L16.07 15.97L16.77 14.85L18.21 15.53L19.21 15.00L19.45 13.43L20.77 13.47L20.90 15.06L21.86 15.66L23.34 15.08L23.96 16.25L22.65 17.15L22.61 18.29L23.86 19.28L23.15 20.40L21.72 19.72L20.71 20.25L20.48 21.82L19.15 21.78L19.03 20.19L18.07 19.59L16.58 20.17L15.96 19.00L17.27 18.10Z"></path><circle cx="11.60" cy="12.40" r="1.90"></circle><circle cx="19.96" cy="17.63" r="1.10"></circle></g><g fill="#ffffff" fill-opacity=".14" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" transform="translate(1.7 0)"><path d="M16.00 15.91L16.78 17.30L15.86 18.11L14.57 17.18L13.41 17.73L13.30 19.32L12.10 19.51L11.51 18.03L10.24 17.86L9.29 19.15L8.17 18.65L8.48 17.09L7.50 16.26L6.01 16.83L5.34 15.81L6.44 14.66L6.07 13.43L4.50 13.10L4.49 11.88L6.04 11.51L6.39 10.27L5.25 9.15L5.90 8.12L7.40 8.65L8.36 7.79L8.02 6.24L9.12 5.72L10.10 6.97L11.37 6.77L11.92 5.28L13.13 5.44L13.27 7.02L14.45 7.54L15.72 6.58L16.65 7.37L15.91 8.78L16.62 9.85L18.21 9.73L18.57 10.90L17.18 11.69L17.20 12.97L18.61 13.73L18.28 14.90L16.68 14.82Z"></path><path d="M17.31 16.96L16.07 15.97L16.77 14.85L18.21 15.53L19.21 15.00L19.45 13.43L20.77 13.47L20.90 15.06L21.86 15.66L23.34 15.08L23.96 16.25L22.65 17.15L22.61 18.29L23.86 19.28L23.15 20.40L21.72 19.72L20.71 20.25L20.48 21.82L19.15 21.78L19.03 20.19L18.07 19.59L16.58 20.17L15.96 19.00L17.27 18.10Z"></path><circle cx="11.60" cy="12.40" r="1.90"></circle><circle cx="19.96" cy="17.63" r="1.10"></circle></g><path d="M8.6 27.2H23.4M8.6 25.9V28.5M23.4 25.9V28.5" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="1"></path></svg></span> Blueprint</a><nav><a href="index.html">📘 Blueprint</a><a href="tour.html">📱 In 5 screens</a><a class="on" href="mapa.html">🗺️ Map</a><a href="pdf.html">📕 PDF</a><a href="dep_graph_document.html">🕸️ Graph</a><a href="referee.html">🔎 Referee</a><a href="https://karlesmarin.github.io/blueprints/">Atlas</a><span class="lm-version" style="font:12px Arial,sans-serif;color:#d6e2ee;margin-left:.5em;align-self:center">Follows the paper v1 · no errata</span><a class="lm-dl" download="zagier-windmill-map.pdf" href="mapa.pdf" title="The map as a PDF: the graph alone on its first page, at full size (zoom in to read every box)">⬇ Map PDF</a><a class="lm-help" href="guide.html" title="How to use this site">❓ How to use</a></nav></header>
+<div class="pc-wrap"><nav class="pc-toc"><ul><li><a href="#deps">🕸️ Dependency map</a></li><li><a href="#results">Main results</a></li></ul></nav><div class="pc-panel"><div class="cont"><div class="pc-paneltitle"><h1>🗺️ Map of <i>Zagier's windmill counts classes of binary quadratic forms</i></h1><div class="campo" title="Fields of the paper">🏷️ <a class="msc msc-p" href="https://zbmath.org/classification/?q=cc:11E16" rel="noopener" target="_blank" title="MSC 2020 11E16">11E16</a> <a class="msc" href="https://zbmath.org/classification/?q=cc:11A55" rel="noopener" target="_blank" title="MSC 2020 11A55">11A55</a> <a class="msc" href="https://zbmath.org/classification/?q=cc:11E25" rel="noopener" target="_blank" title="MSC 2020 11E25">11E25</a></div></div><section class="pc-pane" id="pane-deps"><div class="cifras">
+<span class="cifra"><b>20</b> results</span>
+<span class="cifra c-lean" title="statements whose whole statement is proved in Lean">✅ <b>2</b> entirely in Lean</span>
+<span class="cifra c-part" title="statements with a part proved in Lean: the box says which part">◐ <b>2</b> partly in Lean</span>
+<span class="cifra c-prog">💻 <b>9</b> checked by a program</span>
+<span class="cifra c-paper">written proof only</span>
+<span class="nota">(a result can carry several tags)</span>
+</div><p class="nota">Dependencies in the written proof: an arrow A → B means that this proof of B uses A. Every result rests
+on its written proof; the tags record what was checked besides, and each statement's “Evidence &amp; scope” block says
+how far. The colour of a box is its strongest tag, in the order above; the tags in the box give the rest. Boxes with a
+thick border are the main results; click a box to read the statement.</p><div class="mapa"><svg height="703pt" style="min-width:760px" viewbox="0.00 0.00 1476.00 703.00" width="1476pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" id="graph0" transform="scale(1 1) rotate(0) translate(4 699.23)">
+<g class="cluster" id="clust1">
+<title>cluster_0</title>
+<path d="M43.62,-490.69C43.62,-490.69 322.62,-490.69 322.62,-490.69 328.62,-490.69 334.62,-496.69 334.62,-502.69 334.62,-502.69 334.62,-683.23 334.62,-683.23 334.62,-689.23 328.62,-695.23 322.62,-695.23 322.62,-695.23 43.62,-695.23 43.62,-695.23 37.62,-695.23 31.62,-689.23 31.62,-683.23 31.62,-683.23 31.62,-502.69 31.62,-502.69 31.62,-496.69 37.62,-490.69 43.62,-490.69" fill="none" stroke="#c9d6e3" stroke-dasharray="5,2"></path>
+<text fill="#445566" font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="183.12" xml:space="preserve" y="-679.84">Setting</text>
+</g>
+<g class="cluster" id="clust2">
+<title>cluster_1</title>
+<path d="M758.62,-486.57C758.62,-486.57 1063.62,-486.57 1063.62,-486.57 1069.62,-486.57 1075.62,-492.57 1075.62,-498.57 1075.62,-498.57 1075.62,-594.9 1075.62,-594.9 1075.62,-600.9 1069.62,-606.9 1063.62,-606.9 1063.62,-606.9 758.62,-606.9 758.62,-606.9 752.62,-606.9 746.62,-600.9 746.62,-594.9 746.62,-594.9 746.62,-498.57 746.62,-498.57 746.62,-492.57 752.62,-486.57 758.62,-486.57" fill="none" stroke="#c9d6e3" stroke-dasharray="5,2"></path>
+<text fill="#445566" font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="911.12" xml:space="preserve" y="-591.5">The composite g is folded Farey reduction</text>
+</g>
+<g class="cluster" id="clust3">
+<title>cluster_2</title>
+<path d="M16.62,-120.08C16.62,-120.08 427.62,-120.08 427.62,-120.08 433.62,-120.08 439.62,-126.08 439.62,-132.08 439.62,-132.08 439.62,-466.57 439.62,-466.57 439.62,-472.57 433.62,-478.57 427.62,-478.57 427.62,-478.57 16.62,-478.57 16.62,-478.57 10.62,-478.57 4.62,-472.57 4.62,-466.57 4.62,-466.57 4.62,-132.08 4.62,-132.08 4.62,-126.08 10.62,-120.08 16.62,-120.08" fill="none" stroke="#c9d6e3" stroke-dasharray="5,2"></path>
+<text fill="#445566" font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="222.12" xml:space="preserve" y="-463.17">Orbits are classes</text>
+</g>
+<g class="cluster" id="clust4">
+<title>cluster_3</title>
+<path d="M459.62,-120.08C459.62,-120.08 640.62,-120.08 640.62,-120.08 646.62,-120.08 652.62,-126.08 652.62,-132.08 652.62,-132.08 652.62,-232.91 652.62,-232.91 652.62,-238.91 646.62,-244.91 640.62,-244.91 640.62,-244.91 459.62,-244.91 459.62,-244.91 453.62,-244.91 447.62,-238.91 447.62,-232.91 447.62,-232.91 447.62,-132.08 447.62,-132.08 447.62,-126.08 453.62,-120.08 459.62,-120.08" fill="none" stroke="#c9d6e3" stroke-dasharray="5,2"></path>
+<text fill="#445566" font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="550.12" xml:space="preserve" y="-229.5">An example, and the primes k²+4k^2+4</text>
+</g>
+<g class="cluster" id="clust5">
+<title>cluster_4</title>
+<path d="M605.62,0C605.62,0 1455.62,0 1455.62,0 1461.62,0 1467.62,-6 1467.62,-12 1467.62,-12 1467.62,-100.08 1467.62,-100.08 1467.62,-106.08 1461.62,-112.08 1455.62,-112.08 1455.62,-112.08 605.62,-112.08 605.62,-112.08 599.62,-112.08 593.62,-106.08 593.62,-100.08 593.62,-100.08 593.62,-12 593.62,-12 593.62,-6 599.62,0 605.62,0" fill="none" stroke="#c9d6e3" stroke-dasharray="5,2"></path>
+<text fill="#445566" font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="1030.62" xml:space="preserve" y="-96.67">Open questions</text>
+</g>
+<!-- lem:dict -->
+<g class="node" id="node1">
+<title>lem:dict</title>
+<g id="a_node1"><a target="_top" xlink:href="index.html#lem:dict" xlink:title="Lemma 1: A point of x² + 4yz = n is a simple form with B &gt; 0">
+<path d="M312.79,-664.99C312.79,-664.99 206.44,-664.99 206.44,-664.99 200.44,-664.99 194.44,-658.99 194.44,-652.99 194.44,-652.99 194.44,-628.66 194.44,-628.66 194.44,-622.66 200.44,-616.66 206.44,-616.66 206.44,-616.66 312.79,-616.66 312.79,-616.66 318.79,-616.66 324.79,-622.66 324.79,-628.66 324.79,-628.66 324.79,-652.99 324.79,-652.99 324.79,-658.99 318.79,-664.99 312.79,-664.99" fill="#ffffff" stroke="#888888" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="259.62" xml:space="preserve" y="-649.97">Lemma 1</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="259.62" xml:space="preserve" y="-637.22">A point of x² + 4yz = n is</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="259.62" xml:space="preserve" y="-624.47">a simple form with B &gt; 0</text>
+</a>
+</g>
+</g>
+<!-- lem:cz -->
+<g class="node" id="node2">
+<title>lem:cz</title>
+<g id="a_node2"><a target="_top" xlink:href="index.html#lem:cz" xlink:title="Lemma 2: The Farey step permutes simple forms, one cycle per class (Choie–Zagier)">
+<path d="M153.54,-572.52C153.54,-572.52 51.69,-572.52 51.69,-572.52 45.69,-572.52 39.69,-566.52 39.69,-560.52 39.69,-560.52 39.69,-510.69 39.69,-510.69 39.69,-504.69 45.69,-498.69 51.69,-498.69 51.69,-498.69 153.54,-498.69 153.54,-498.69 159.54,-498.69 165.54,-504.69 165.54,-510.69 165.54,-510.69 165.54,-560.52 165.54,-560.52 165.54,-566.52 159.54,-572.52 153.54,-572.52" fill="#d6e9fb" stroke="#2b6cb0" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="102.62" xml:space="preserve" y="-557.51">Lemma 2</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="102.62" xml:space="preserve" y="-544.76">The Farey step permutes</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="102.62" xml:space="preserve" y="-532.01">simple forms, one cycle</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="102.62" xml:space="preserve" y="-519.26">per class (Choie–Zagier)</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="102.62" xml:space="preserve" y="-506.51">💻 program</text>
+</a>
+</g>
+</g>
+<!-- lem:dict&#45;&gt;lem:cz -->
+<g class="edge" id="edge1">
+<title>lem:dict-&gt;lem:cz</title>
+<path d="M194.05,-616.1C188.35,-613.27 182.79,-610.2 177.62,-606.9 165.05,-598.89 152.7,-588.62 141.76,-578.43" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="143.68,-576.88 136.92,-573.82 140.3,-580.43 143.68,-576.88" stroke="#9aa8b5"></polygon>
+</g>
+<!-- lem:mirror -->
+<g class="node" id="node3">
+<title>lem:mirror</title>
+<g id="a_node3"><a target="_top" xlink:href="index.html#lem:mirror" xlink:title="Lemma 3: The mirror commutes with the Farey step and sends a class A to ΘA">
+<path d="M314.79,-572.52C314.79,-572.52 202.44,-572.52 202.44,-572.52 196.44,-572.52 190.44,-566.52 190.44,-560.52 190.44,-560.52 190.44,-510.69 190.44,-510.69 190.44,-504.69 196.44,-498.69 202.44,-498.69 202.44,-498.69 314.79,-498.69 314.79,-498.69 320.79,-498.69 326.79,-504.69 326.79,-510.69 326.79,-510.69 326.79,-560.52 326.79,-560.52 326.79,-566.52 320.79,-572.52 314.79,-572.52" fill="#c8f0dc" stroke="#1cac78" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="258.62" xml:space="preserve" y="-557.51">Lemma 3</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="258.62" xml:space="preserve" y="-544.76">The mirror commutes with</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="258.62" xml:space="preserve" y="-532.01">the Farey step and sends a</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="258.62" xml:space="preserve" y="-519.26">class A to ΘA</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="258.62" xml:space="preserve" y="-506.51">✅ Lean</text>
+</a>
+</g>
+</g>
+<!-- lem:dict&#45;&gt;lem:mirror -->
+<g class="edge" id="edge2">
+<title>lem:dict-&gt;lem:mirror</title>
+<path d="M259.39,-616.14C259.29,-605.69 259.17,-593.07 259.05,-580.98" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="261.5,-581.22 258.98,-574.24 256.6,-581.27 261.5,-581.22" stroke="#9aa8b5"></polygon>
+</g>
+<!-- thm:fold -->
+<g class="node" id="node4">
+<title>thm:fold</title>
+<g id="a_node4"><a target="_top" xlink:href="index.html#thm:fold" xlink:title="Theorem 4: The composite g = ω∘τ is one Farey step, folded by the mirror">
+<path d="M894.67,-576.65C894.67,-576.65 766.57,-576.65 766.57,-576.65 760.57,-576.65 754.57,-570.65 754.57,-564.65 754.57,-564.65 754.57,-506.57 754.57,-506.57 754.57,-500.57 760.57,-494.57 766.57,-494.57 766.57,-494.57 894.67,-494.57 894.67,-494.57 900.67,-494.57 906.67,-500.57 906.67,-506.57 906.67,-506.57 906.67,-564.65 906.67,-564.65 906.67,-570.65 900.67,-576.65 894.67,-576.65" fill="#c8f0dc" stroke="#1cac78" stroke-width="2.6"></path>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="830.62" xml:space="preserve" y="-560.21">Theorem 4</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="830.62" xml:space="preserve" y="-545.96">The composite g = ω∘τ is</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="830.62" xml:space="preserve" y="-530.96">one Farey step, folded by</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="830.62" xml:space="preserve" y="-516.71">the mirror</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="830.62" xml:space="preserve" y="-502.46">✅ Lean · 💻 program</text>
+</a>
+</g>
+</g>
+<!-- lem:dict&#45;&gt;thm:fold -->
+<g class="edge" id="edge3">
+<title>lem:dict-&gt;thm:fold</title>
+<path d="M325.12,-627.98C428.82,-609.23 630.78,-572.73 745.54,-551.99" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="745.71,-554.45 752.16,-550.79 744.83,-549.63 745.71,-554.45" stroke="#9aa8b5"></polygon>
+</g>
+<!-- thm:main -->
+<g class="node" id="node6">
+<title>thm:main</title>
+<g id="a_node6"><a target="_top" xlink:href="index.html#thm:main" xlink:title="Theorem 6: Orbits of g are pairs of classes A, ΘA">
+<path d="M256.67,-448.32C256.67,-448.32 152.57,-448.32 152.57,-448.32 146.57,-448.32 140.57,-442.32 140.57,-436.32 140.57,-436.32 140.57,-393.24 140.57,-393.24 140.57,-387.24 146.57,-381.24 152.57,-381.24 152.57,-381.24 256.67,-381.24 256.67,-381.24 262.67,-381.24 268.67,-387.24 268.67,-393.24 268.67,-393.24 268.67,-436.32 268.67,-436.32 268.67,-442.32 262.67,-448.32 256.67,-448.32" fill="#d6e9fb" stroke="#2b6cb0" stroke-width="2.6"></path>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="204.62" xml:space="preserve" y="-431.88">Theorem 6</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="204.62" xml:space="preserve" y="-417.63">Orbits of g are pairs of</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="204.62" xml:space="preserve" y="-403.38">classes A, ΘA</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="204.62" xml:space="preserve" y="-389.13">💻 program</text>
+</a>
+</g>
+</g>
+<!-- lem:dict&#45;&gt;thm:main -->
+<g class="edge" id="edge6">
+<title>lem:dict-&gt;thm:main</title>
+<path d="M325.04,-621.29C330.73,-617.38 335.78,-612.64 339.62,-606.9 369.38,-562.47 374.76,-526.89 339.62,-486.57 331.07,-476.76 293.55,-483.76 281.62,-478.57 268.27,-472.76 255.35,-463.95 244.03,-454.75" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="245.64,-452.91 238.71,-450.28 242.49,-456.66 245.64,-452.91" stroke="#9aa8b5"></polygon>
+</g>
+<!-- lem:cz&#45;&gt;thm:main -->
+<g class="edge" id="edge5">
+<title>lem:cz-&gt;thm:main</title>
+<path d="M133.78,-498.31C145.36,-484.82 158.56,-469.44 170.41,-455.64" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="172.06,-457.48 174.75,-450.57 168.34,-454.29 172.06,-457.48" stroke="#9aa8b5"></polygon>
+</g>
+<!-- cor:lengths -->
+<g class="node" id="node12">
+<title>cor:lengths</title>
+<g id="a_node12"><a target="_top" xlink:href="index.html#cor:lengths" xlink:title="Corollary 12: Orbit lengths from continued fractions">
+<path d="M278.92,-328.49C278.92,-328.49 200.32,-328.49 200.32,-328.49 194.32,-328.49 188.32,-322.49 188.32,-316.49 188.32,-316.49 188.32,-279.41 188.32,-279.41 188.32,-273.41 194.32,-267.41 200.32,-267.41 200.32,-267.41 278.92,-267.41 278.92,-267.41 284.92,-267.41 290.92,-273.41 290.92,-279.41 290.92,-279.41 290.92,-316.49 290.92,-316.49 290.92,-322.49 284.92,-328.49 278.92,-328.49" fill="#d6e9fb" stroke="#2b6cb0" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="239.62" xml:space="preserve" y="-313.47">Corollary 12</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="239.62" xml:space="preserve" y="-300.72">Orbit lengths from</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="239.62" xml:space="preserve" y="-287.97">continued fractions</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="239.62" xml:space="preserve" y="-275.22">💻 program</text>
+</a>
+</g>
+</g>
+<!-- lem:cz&#45;&gt;cor:lengths -->
+<g class="edge" id="edge15">
+<title>lem:cz-&gt;cor:lengths</title>
+<path d="M101.03,-498.16C101.26,-465.29 105.86,-416.79 127.62,-381.24 131.74,-374.51 160.94,-353.14 188.48,-333.87" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="189.84,-335.91 194.18,-329.89 187.04,-331.88 189.84,-335.91" stroke="#9aa8b5"></polygon>
+</g>
+<!-- lem:mirror&#45;&gt;thm:main -->
+<g class="edge" id="edge7">
+<title>lem:mirror-&gt;thm:main</title>
+<path d="M242.12,-498.31C236.21,-485.3 229.51,-470.54 223.41,-457.14" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="225.65,-456.16 220.53,-450.8 221.19,-458.19 225.65,-456.16" stroke="#9aa8b5"></polygon>
+</g>
+<!-- rem:matrices -->
+<g class="node" id="node5">
+<title>rem:matrices</title>
+<g id="a_node5"><a target="_top" xlink:href="index.html#rem:matrices" xlink:title="Remark 5: Each branch is a change of variables (matrices of order 2 and 6)">
+<path d="M1055.42,-566.15C1055.42,-566.15 943.82,-566.15 943.82,-566.15 937.82,-566.15 931.82,-560.15 931.82,-554.15 931.82,-554.15 931.82,-517.07 931.82,-517.07 931.82,-511.07 937.82,-505.07 943.82,-505.07 943.82,-505.07 1055.42,-505.07 1055.42,-505.07 1061.42,-505.07 1067.42,-511.07 1067.42,-517.07 1067.42,-517.07 1067.42,-554.15 1067.42,-554.15 1067.42,-560.15 1061.42,-566.15 1055.42,-566.15" fill="#ffffff" stroke="#888888" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="999.62" xml:space="preserve" y="-551.13">Remark 5</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="999.62" xml:space="preserve" y="-538.38">Each branch is a change of</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="999.62" xml:space="preserve" y="-525.63">variables (matrices of</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="999.62" xml:space="preserve" y="-512.88">order 2 and 6)</text>
+</a>
+</g>
+</g>
+<!-- thm:fold&#45;&gt;rem:matrices -->
+<g class="edge lm-aux" id="edge4">
+<title>thm:fold-&gt;rem:matrices</title>
+<path d="M907.86,-535.61C912.91,-535.61 917.96,-535.61 923.01,-535.61" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="923,-538.06 930,-535.61 923,-533.16 923,-538.06" stroke="#9aa8b5"></polygon>
+</g>
+<!-- thm:fold&#45;&gt;thm:main -->
+<g class="edge" id="edge8">
+<title>thm:fold-&gt;thm:main</title>
+<path d="M753.56,-525.65C664.53,-515.45 513.6,-498.65 383.62,-486.57 360.98,-484.47 302.72,-487.03 281.62,-478.57 267.84,-473.05 254.62,-464.14 243.15,-454.75" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="245.03,-453.14 238.11,-450.48 241.86,-456.88 245.03,-453.14" stroke="#9aa8b5"></polygon>
+</g>
+<!-- q:3 -->
+<g class="node" id="node16">
+<title>q:3</title>
+<g id="a_node16"><a target="_top" xlink:href="index.html#q:3" xlink:title="Question 3: Other windmills, other discriminants">
+<path d="M1354.79,-69.08C1354.79,-69.08 1260.44,-69.08 1260.44,-69.08 1254.44,-69.08 1248.44,-63.08 1248.44,-57.08 1248.44,-57.08 1248.44,-32.75 1248.44,-32.75 1248.44,-26.75 1254.44,-20.75 1260.44,-20.75 1260.44,-20.75 1354.79,-20.75 1354.79,-20.75 1360.79,-20.75 1366.79,-26.75 1366.79,-32.75 1366.79,-32.75 1366.79,-57.08 1366.79,-57.08 1366.79,-63.08 1360.79,-69.08 1354.79,-69.08" fill="#ffffff" stroke="#888888" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="1307.62" xml:space="preserve" y="-54.07">Question 3</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="1307.62" xml:space="preserve" y="-41.32">Other windmills, other</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="1307.62" xml:space="preserve" y="-28.57">discriminants</text>
+</a>
+</g>
+</g>
+<!-- thm:fold&#45;&gt;q:3 -->
+<g class="edge" id="edge23">
+<title>thm:fold-&gt;q:3</title>
+<path d="M870.88,-493.37C964.88,-397.06 1197.02,-159.21 1278.62,-75.58" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="1280.28,-77.38 1283.45,-70.67 1276.79,-73.94 1280.28,-77.38" stroke="#9aa8b5"></polygon>
+</g>
+<!-- q:4 -->
+<g class="node" id="node17">
+<title>q:4</title>
+<g id="a_node17"><a target="_top" xlink:href="index.html#q:4" xlink:title="Question 4: Even n: a version of Theorem 6 for n ≡ 0 (mod 4)?">
+<path d="M1211.04,-75.46C1211.04,-75.46 1100.19,-75.46 1100.19,-75.46 1094.19,-75.46 1088.19,-69.46 1088.19,-63.46 1088.19,-63.46 1088.19,-26.38 1088.19,-26.38 1088.19,-20.38 1094.19,-14.38 1100.19,-14.38 1100.19,-14.38 1211.04,-14.38 1211.04,-14.38 1217.04,-14.38 1223.04,-20.38 1223.04,-26.38 1223.04,-26.38 1223.04,-63.46 1223.04,-63.46 1223.04,-69.46 1217.04,-75.46 1211.04,-75.46" fill="#ffffff" stroke="#888888" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="1155.62" xml:space="preserve" y="-60.44">Question 4</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="1155.62" xml:space="preserve" y="-47.69">Even n: a version of</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="1155.62" xml:space="preserve" y="-34.94">Theorem 6 for n ≡ 0 (mod</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="1155.62" xml:space="preserve" y="-22.19">4)?</text>
+</a>
+</g>
+</g>
+<!-- thm:fold&#45;&gt;q:4 -->
+<g class="edge" id="edge24">
+<title>thm:fold-&gt;q:4</title>
+<path d="M885.05,-493.28C948.58,-442.04 1052.12,-348.69 1108.62,-244.91 1136.52,-193.57 1148.02,-125.95 1152.62,-84.23" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="1155.03,-84.7 1153.27,-77.5 1150.16,-84.23 1155.03,-84.7" stroke="#9aa8b5"></polygon>
+</g>
+<!-- rem:halfturn -->
+<g class="node" id="node7">
+<title>rem:halfturn</title>
+<g id="a_node7"><a target="_top" xlink:href="index.html#rem:halfturn" xlink:title="Remark 7: When ΘA = A the mirror is the half-turn of the cycle">
+<path d="M419.54,-438.94C419.54,-438.94 305.69,-438.94 305.69,-438.94 299.69,-438.94 293.69,-432.94 293.69,-426.94 293.69,-426.94 293.69,-402.61 293.69,-402.61 293.69,-396.61 299.69,-390.61 305.69,-390.61 305.69,-390.61 419.54,-390.61 419.54,-390.61 425.54,-390.61 431.54,-396.61 431.54,-402.61 431.54,-402.61 431.54,-426.94 431.54,-426.94 431.54,-432.94 425.54,-438.94 419.54,-438.94" fill="#ffffff" stroke="#888888" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="362.62" xml:space="preserve" y="-423.93">Remark 7</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="362.62" xml:space="preserve" y="-411.18">When ΘA = A the mirror is</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="362.62" xml:space="preserve" y="-398.43">the half-turn of the cycle</text>
+</a>
+</g>
+</g>
+<!-- thm:main&#45;&gt;rem:halfturn -->
+<g class="edge lm-aux" id="edge9">
+<title>thm:main-&gt;rem:halfturn</title>
+<path d="M269.73,-414.78C274.77,-414.78 279.81,-414.78 284.84,-414.78" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="284.8,-417.23 291.8,-414.78 284.8,-412.33 284.8,-417.23" stroke="#9aa8b5"></polygon>
+</g>
+<!-- cor:prime -->
+<g class="node" id="node8">
+<title>cor:prime</title>
+<g id="a_node8"><a target="_top" xlink:href="index.html#cor:prime" xlink:title="Corollary 8: For a prime p: exactly h(p) orbits">
+<path d="M419.67,-328.49C419.67,-328.49 327.57,-328.49 327.57,-328.49 321.57,-328.49 315.57,-322.49 315.57,-316.49 315.57,-316.49 315.57,-279.41 315.57,-279.41 315.57,-273.41 321.57,-267.41 327.57,-267.41 327.57,-267.41 419.67,-267.41 419.67,-267.41 425.67,-267.41 431.67,-273.41 431.67,-279.41 431.67,-279.41 431.67,-316.49 431.67,-316.49 431.67,-322.49 425.67,-328.49 419.67,-328.49" fill="#d6e9fb" stroke="#2b6cb0" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="373.62" xml:space="preserve" y="-313.47">Corollary 8</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="373.62" xml:space="preserve" y="-300.72">For a prime p: exactly</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="373.62" xml:space="preserve" y="-287.97">h(p) orbits</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="373.62" xml:space="preserve" y="-275.22">💻 program</text>
+</a>
+</g>
+</g>
+<!-- thm:main&#45;&gt;cor:prime -->
+<g class="edge" id="edge10">
+<title>thm:main-&gt;cor:prime</title>
+<path d="M254.41,-379.95C275.85,-365.38 300.89,-348.37 322.48,-333.7" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="323.69,-335.84 328.1,-329.88 320.94,-331.78 323.69,-335.84" stroke="#9aa8b5"></polygon>
+</g>
+<!-- cor:principal -->
+<g class="node" id="node9">
+<title>cor:principal</title>
+<g id="a_node9"><a target="_top" xlink:href="index.html#cor:principal" xlink:title="Corollary 9: Shiu's question: the principal orbit is where the form represents ±1. In Lean: Easy direction.">
+<path d="M419.79,-212.41C419.79,-212.41 277.44,-212.41 277.44,-212.41 271.44,-212.41 265.44,-206.41 265.44,-200.41 265.44,-200.41 265.44,-142.33 265.44,-142.33 265.44,-136.33 271.44,-130.33 277.44,-130.33 277.44,-130.33 419.79,-130.33 419.79,-130.33 425.79,-130.33 431.79,-136.33 431.79,-142.33 431.79,-142.33 431.79,-200.41 431.79,-200.41 431.79,-206.41 425.79,-212.41 419.79,-212.41" fill="#e9f8f0" stroke="#1cac78" stroke-dasharray="5,2" stroke-width="2.6"></path>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="348.62" xml:space="preserve" y="-195.97">Corollary 9</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="348.62" xml:space="preserve" y="-181.72">Shiu's question: the</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="348.62" xml:space="preserve" y="-167.47">principal orbit is where</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="348.62" xml:space="preserve" y="-153.22">the form represents ±1</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="348.62" xml:space="preserve" y="-138.97">◐ part in Lean · 💻 program</text>
+</a>
+</g>
+</g>
+<!-- thm:main&#45;&gt;cor:principal -->
+<g class="edge" id="edge12">
+<title>thm:main-&gt;cor:principal</title>
+<path d="M139.32,-405.44C99.52,-396.62 51.66,-378.49 26.62,-341.24 5.15,-309.31 0,-282.45 26.62,-254.66 44,-236.51 228.97,-253.41 252.62,-244.91 269.01,-239.02 284.9,-229.27 298.89,-218.81" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="300.35,-220.78 304.39,-214.56 297.35,-216.9 300.35,-220.78" stroke="#9aa8b5"></polygon>
+</g>
+<!-- cor:special -->
+<g class="node" id="node10">
+<title>cor:special</title>
+<g id="a_node10"><a target="_top" xlink:href="index.html#cor:special" xlink:title="Corollary 10: Special orbits are the wide ambiguous classes (classes of order at most two)">
+<path d="M151.79,-341.24C151.79,-341.24 51.44,-341.24 51.44,-341.24 45.44,-341.24 39.44,-335.24 39.44,-329.24 39.44,-329.24 39.44,-266.66 39.44,-266.66 39.44,-260.66 45.44,-254.66 51.44,-254.66 51.44,-254.66 151.79,-254.66 151.79,-254.66 157.79,-254.66 163.79,-260.66 163.79,-266.66 163.79,-266.66 163.79,-329.24 163.79,-329.24 163.79,-335.24 157.79,-341.24 151.79,-341.24" fill="#d6e9fb" stroke="#2b6cb0" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="101.62" xml:space="preserve" y="-326.22">Corollary 10</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="101.62" xml:space="preserve" y="-313.47">Special orbits are the</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="101.62" xml:space="preserve" y="-300.72">wide ambiguous classes</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="101.62" xml:space="preserve" y="-287.97">(classes of order at most</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="101.62" xml:space="preserve" y="-275.22">two)</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="101.62" xml:space="preserve" y="-262.47">💻 program</text>
+</a>
+</g>
+</g>
+<!-- thm:main&#45;&gt;cor:special -->
+<g class="edge" id="edge13">
+<title>thm:main-&gt;cor:special</title>
+<path d="M174.27,-379.95C165.25,-369.88 155.17,-358.65 145.46,-347.83" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="147.3,-346.22 140.81,-342.64 143.65,-349.49 147.3,-346.22" stroke="#9aa8b5"></polygon>
+</g>
+<!-- thm:main&#45;&gt;cor:lengths -->
+<g class="edge" id="edge16">
+<title>thm:main-&gt;cor:lengths</title>
+<path d="M214.93,-379.95C219.04,-366.45 223.8,-350.86 228.03,-336.97" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="230.31,-337.89 230.01,-330.48 225.62,-336.46 230.31,-337.89" stroke="#9aa8b5"></polygon>
+</g>
+<!-- thm:main&#45;&gt;q:4 -->
+<g class="edge" id="edge25">
+<title>thm:main-&gt;q:4</title>
+<path d="M269.64,-384.53C273.65,-383.28 277.66,-382.17 281.62,-381.24 425.77,-347.5 817.23,-413.19 946.62,-341.24 1050.82,-283.31 1115.42,-148.96 1141.82,-83.34" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="1143.99,-84.51 1144.26,-77.1 1139.43,-82.72 1143.99,-84.51" stroke="#9aa8b5"></polygon>
+</g>
+<!-- q:5 -->
+<g class="node" id="node18">
+<title>q:5</title>
+<g id="a_node18"><a target="_top" xlink:href="index.html#q:5" xlink:title="Question 5: Conjecture: the principal orbit is strictly the longest (primes)">
+<path d="M1050.92,-75.46C1050.92,-75.46 948.32,-75.46 948.32,-75.46 942.32,-75.46 936.32,-69.46 936.32,-63.46 936.32,-63.46 936.32,-26.38 936.32,-26.38 936.32,-20.38 942.32,-14.38 948.32,-14.38 948.32,-14.38 1050.92,-14.38 1050.92,-14.38 1056.92,-14.38 1062.92,-20.38 1062.92,-26.38 1062.92,-26.38 1062.92,-63.46 1062.92,-63.46 1062.92,-69.46 1056.92,-75.46 1050.92,-75.46" fill="#ffffff" stroke="#888888" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="999.62" xml:space="preserve" y="-60.44">Question 5</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="999.62" xml:space="preserve" y="-47.69">Conjecture: the principal</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="999.62" xml:space="preserve" y="-34.94">orbit is strictly the</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="999.62" xml:space="preserve" y="-22.19">longest (primes)</text>
+</a>
+</g>
+</g>
+<!-- thm:main&#45;&gt;q:5 -->
+<g class="edge" id="edge27">
+<title>thm:main-&gt;q:5</title>
+<path d="M269.65,-384.56C273.66,-383.3 277.67,-382.18 281.62,-381.24 411.85,-350.32 760.92,-396.97 882.62,-341.24 937.29,-316.21 951.78,-299.2 977.62,-244.91 1002.12,-193.34 1004.22,-125.99 1002.62,-84.36" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="1005.07,-84.27 1002.29,-77.4 1000.17,-84.51 1005.07,-84.27" stroke="#9aa8b5"></polygon>
+</g>
+<!-- q:6 -->
+<g class="node" id="node19">
+<title>q:6</title>
+<g id="a_node19"><a target="_top" xlink:href="index.html#q:6" xlink:title="Question 6">
+<path d="M899.29,-62.92C899.29,-62.92 855.94,-62.92 855.94,-62.92 849.94,-62.92 843.94,-56.92 843.94,-50.92 843.94,-50.92 843.94,-38.92 843.94,-38.92 843.94,-32.92 849.94,-26.92 855.94,-26.92 855.94,-26.92 899.29,-26.92 899.29,-26.92 905.29,-26.92 911.29,-32.92 911.29,-38.92 911.29,-38.92 911.29,-50.92 911.29,-50.92 911.29,-56.92 905.29,-62.92 899.29,-62.92" fill="#ffffff" stroke="#888888" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="877.62" xml:space="preserve" y="-41.32">Question 6</text>
+</a>
+</g>
+</g>
+<!-- thm:main&#45;&gt;q:6 -->
+<g class="edge" id="edge32">
+<title>thm:main-&gt;q:6</title>
+<path d="M269.83,-385.22C273.79,-383.8 277.74,-382.46 281.62,-381.24 561.18,-293.52 742.1,-472.51 926.62,-244.91 961.56,-201.81 942.59,-173.21 926.62,-120.08 923.42,-109.45 908.34,-87.33 895.74,-70.01" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="897.9,-68.81 891.78,-64.62 893.95,-71.71 897.9,-68.81" stroke="#9aa8b5"></polygon>
+</g>
+<!-- cor:prime&#45;&gt;cor:principal -->
+<g class="edge" id="edge11">
+<title>cor:prime-&gt;cor:principal</title>
+<path d="M367.63,-267.11C364.88,-253.38 361.54,-236.73 358.43,-221.24" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="360.9,-221.13 357.12,-214.75 356.1,-222.1 360.9,-221.13" stroke="#9aa8b5"></polygon>
+</g>
+<!-- cor:yokoi -->
+<g class="node" id="node13">
+<title>cor:yokoi</title>
+<g id="a_node13"><a target="_top" xlink:href="index.html#cor:yokoi" xlink:title="Corollary 13: For p = k² + 4, g is transitive exactly for the six primes 5, 13, 29, 53, 173, 293">
+<path d="M570.54,-214.66C570.54,-214.66 468.69,-214.66 468.69,-214.66 462.69,-214.66 456.69,-208.66 456.69,-202.66 456.69,-202.66 456.69,-140.08 456.69,-140.08 456.69,-134.08 462.69,-128.08 468.69,-128.08 468.69,-128.08 570.54,-128.08 570.54,-128.08 576.54,-128.08 582.54,-134.08 582.54,-140.08 582.54,-140.08 582.54,-202.66 582.54,-202.66 582.54,-208.66 576.54,-214.66 570.54,-214.66" fill="#d6e9fb" stroke="#2b6cb0" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="519.62" xml:space="preserve" y="-199.65">Corollary 13</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="519.62" xml:space="preserve" y="-186.9">For p = k² + 4, g is</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="519.62" xml:space="preserve" y="-174.15">transitive exactly for the</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="519.62" xml:space="preserve" y="-161.4">six primes 5, 13, 29, 53,</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="519.62" xml:space="preserve" y="-148.65">173, 293</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="519.62" xml:space="preserve" y="-135.9">💻 program</text>
+</a>
+</g>
+</g>
+<!-- cor:prime&#45;&gt;cor:yokoi -->
+<g class="edge" id="edge17">
+<title>cor:prime-&gt;cor:yokoi</title>
+<path d="M417.44,-266.88C426.94,-259.92 436.78,-252.37 445.62,-244.91 454.56,-237.37 463.73,-228.98 472.44,-220.67" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="473.96,-222.61 477.29,-215.98 470.55,-219.08 473.96,-222.61" stroke="#9aa8b5"></polygon>
+</g>
+<!-- cor:prime&#45;&gt;q:5 -->
+<g class="edge" id="edge26">
+<title>cor:prime-&gt;q:5</title>
+<path d="M432.16,-294.94C566.44,-289.83 888.07,-274.61 926.62,-244.91 976.56,-206.43 992.35,-130.32 997.32,-84.19" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="999.73,-84.65 997.97,-77.44 994.86,-84.18 999.73,-84.65" stroke="#9aa8b5"></polygon>
+</g>
+<!-- cor:prime&#45;&gt;q:6 -->
+<g class="edge" id="edge29">
+<title>cor:prime-&gt;q:6</title>
+<path d="M431.89,-295.47C561.74,-291.56 865.88,-278.86 896.62,-244.91 940.17,-196.81 909.98,-112.84 890.53,-71.04" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="892.8,-70.12 887.57,-64.87 888.39,-72.24 892.8,-70.12" stroke="#9aa8b5"></polygon>
+</g>
+<!-- cor:principal&#45;&gt;q:6 -->
+<g class="edge" id="edge30">
+<title>cor:principal-&gt;q:6</title>
+<path d="M416.43,-129.06C424.69,-125.44 433.19,-122.31 441.62,-120.08 462.57,-114.55 812.52,-122.32 831.62,-112.08 848.11,-103.25 859.92,-85.59 867.44,-70.74" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="869.54,-72.03 870.34,-64.66 865.11,-69.92 869.54,-72.03" stroke="#9aa8b5"></polygon>
+</g>
+<!-- cor:fixed -->
+<g class="node" id="node11">
+<title>cor:fixed</title>
+<g id="a_node11"><a target="_top" xlink:href="index.html#cor:fixed" xlink:title="Corollary 11: Each special orbit has two fixed points; the number of ambiguous classes is d(n)/4 + r₂(n)/16. In Lean: Combinatorial part only: two fixed points per special orbit.">
+<path d="M228.17,-214.66C228.17,-214.66 97.07,-214.66 97.07,-214.66 91.07,-214.66 85.07,-208.66 85.07,-202.66 85.07,-202.66 85.07,-140.08 85.07,-140.08 85.07,-134.08 91.07,-128.08 97.07,-128.08 97.07,-128.08 228.17,-128.08 228.17,-128.08 234.17,-128.08 240.17,-134.08 240.17,-140.08 240.17,-140.08 240.17,-202.66 240.17,-202.66 240.17,-208.66 234.17,-214.66 228.17,-214.66" fill="#e9f8f0" stroke="#1cac78" stroke-dasharray="5,2" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="162.62" xml:space="preserve" y="-199.65">Corollary 11</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="162.62" xml:space="preserve" y="-186.9">Each special orbit has two</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="162.62" xml:space="preserve" y="-174.15">fixed points; the number</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="162.62" xml:space="preserve" y="-161.4">of ambiguous classes is</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="162.62" xml:space="preserve" y="-148.65">d(n)/4 + r₂(n)/16</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="162.62" xml:space="preserve" y="-135.9">◐ part in Lean · 💻 program</text>
+</a>
+</g>
+</g>
+<!-- cor:special&#45;&gt;cor:fixed -->
+<g class="edge" id="edge14">
+<title>cor:special-&gt;cor:fixed</title>
+<path d="M122.61,-254.08C127.6,-243.88 132.97,-232.92 138.11,-222.43" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="140.25,-223.62 141.13,-216.26 135.85,-221.47 140.25,-223.62" stroke="#9aa8b5"></polygon>
+</g>
+<!-- q:1 -->
+<g class="node" id="node14">
+<title>q:1</title>
+<g id="a_node14"><a target="_top" xlink:href="index.html#q:1" xlink:title="Question 1">
+<path d="M807.29,-62.92C807.29,-62.92 763.94,-62.92 763.94,-62.92 757.94,-62.92 751.94,-56.92 751.94,-50.92 751.94,-50.92 751.94,-38.92 751.94,-38.92 751.94,-32.92 757.94,-26.92 763.94,-26.92 763.94,-26.92 807.29,-26.92 807.29,-26.92 813.29,-26.92 819.29,-32.92 819.29,-38.92 819.29,-38.92 819.29,-50.92 819.29,-50.92 819.29,-56.92 813.29,-62.92 807.29,-62.92" fill="#ffffff" stroke="#888888" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="785.62" xml:space="preserve" y="-41.32">Question 1</text>
+</a>
+</g>
+</g>
+<!-- cor:special&#45;&gt;q:1 -->
+<g class="edge" id="edge20">
+<title>cor:special-&gt;q:1</title>
+<path d="M164.08,-258.52C167.91,-257.03 171.77,-255.72 175.62,-254.66 203.21,-247.05 666.56,-260.4 690.62,-244.91 706.47,-234.7 754.17,-122.41 775.32,-71.16" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="777.5,-72.28 777.9,-64.88 772.97,-70.42 777.5,-72.28" stroke="#9aa8b5"></polygon>
+</g>
+<!-- q:2 -->
+<g class="node" id="node15">
+<title>q:2</title>
+<g id="a_node15"><a target="_top" xlink:href="index.html#q:2" xlink:title="Question 2: Which special orbits contain fixed points of τ and which of ω? (genus theory)">
+<path d="M715.17,-81.83C715.17,-81.83 614.07,-81.83 614.07,-81.83 608.07,-81.83 602.07,-75.83 602.07,-69.83 602.07,-69.83 602.07,-20 602.07,-20 602.07,-14 608.07,-8 614.07,-8 614.07,-8 715.17,-8 715.17,-8 721.17,-8 727.17,-14 727.17,-20 727.17,-20 727.17,-69.83 727.17,-69.83 727.17,-75.83 721.17,-81.83 715.17,-81.83" fill="#ffffff" stroke="#888888" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="664.62" xml:space="preserve" y="-66.82">Question 2</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="664.62" xml:space="preserve" y="-54.07">Which special orbits</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="664.62" xml:space="preserve" y="-41.32">contain fixed points of τ</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="664.62" xml:space="preserve" y="-28.57">and which of ω? (genus</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="664.62" xml:space="preserve" y="-15.82">theory)</text>
+</a>
+</g>
+</g>
+<!-- cor:special&#45;&gt;q:2 -->
+<g class="edge" id="edge22">
+<title>cor:special-&gt;q:2</title>
+<path d="M164.08,-258.53C167.91,-257.04 171.77,-255.72 175.62,-254.66 201.38,-247.54 637.53,-263.62 656.62,-244.91 696.72,-205.6 689.16,-136.09 678.28,-90.51" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="680.66,-89.95 676.58,-83.76 675.91,-91.14 680.66,-89.95" stroke="#9aa8b5"></polygon>
+</g>
+<!-- cor:special&#45;&gt;q:6 -->
+<g class="edge" id="edge31">
+<title>cor:special-&gt;q:6</title>
+<path d="M164.08,-258.51C167.9,-257.02 171.77,-255.72 175.62,-254.66 205.89,-246.34 714.65,-262.55 740.62,-244.91 790.34,-211.14 746.24,-158.3 792.62,-120.08 806.28,-108.83 816.85,-121.82 831.62,-112.08 846.8,-102.08 858.42,-85.18 866.18,-70.97" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="868.35,-72.09 869.4,-64.75 864,-69.84 868.35,-72.09" stroke="#9aa8b5"></polygon>
+</g>
+<!-- cor:fixed&#45;&gt;q:1 -->
+<g class="edge" id="edge18">
+<title>cor:fixed-&gt;q:1</title>
+<path d="M231.44,-127.57C238.41,-124.57 245.53,-121.99 252.62,-120.08 278.75,-113.05 715.74,-124.81 739.62,-112.08 756.12,-103.28 767.94,-85.62 775.46,-70.77" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="777.56,-72.05 778.35,-64.68 773.13,-69.95 777.56,-72.05" stroke="#9aa8b5"></polygon>
+</g>
+<!-- cor:fixed&#45;&gt;q:2 -->
+<g class="edge" id="edge21">
+<title>cor:fixed-&gt;q:2</title>
+<path d="M234.59,-127.48C240.58,-124.74 246.64,-122.22 252.62,-120.08 367.72,-78.87 509.46,-59.79 593.12,-51.56" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="593.29,-54 600.02,-50.89 592.82,-49.13 593.29,-54" stroke="#9aa8b5"></polygon>
+</g>
+<!-- cor:lengths&#45;&gt;q:1 -->
+<g class="edge" id="edge19">
+<title>cor:lengths-&gt;q:1</title>
+<path d="M277.14,-266.82C285.14,-261.87 293.83,-257.44 302.62,-254.66 325.98,-247.26 724.76,-260.56 743.62,-244.91 794.72,-202.52 793.41,-115.04 789.12,-71.58" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="791.57,-71.44 788.36,-64.75 786.7,-71.98 791.57,-71.44" stroke="#9aa8b5"></polygon>
+</g>
+<!-- cor:lengths&#45;&gt;q:6 -->
+<g class="edge" id="edge28">
+<title>cor:lengths-&gt;q:6</title>
+<path d="M277.14,-266.81C285.13,-261.85 293.83,-257.43 302.62,-254.66 328.27,-246.57 764.14,-259.67 786.62,-244.91 846.61,-205.52 867.61,-115.91 874.51,-71.64" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="876.9,-72.2 875.48,-64.92 872.05,-71.49 876.9,-72.2" stroke="#9aa8b5"></polygon>
+</g>
+<!-- q:7 -->
+<g class="node" id="node20">
+<title>q:7</title>
+<g id="a_node20"><a target="_top" xlink:href="index.html#q:7" xlink:title="Question 7">
+<path d="M1447.29,-62.92C1447.29,-62.92 1403.94,-62.92 1403.94,-62.92 1397.94,-62.92 1391.94,-56.92 1391.94,-50.92 1391.94,-50.92 1391.94,-38.92 1391.94,-38.92 1391.94,-32.92 1397.94,-26.92 1403.94,-26.92 1403.94,-26.92 1447.29,-26.92 1447.29,-26.92 1453.29,-26.92 1459.29,-32.92 1459.29,-38.92 1459.29,-38.92 1459.29,-50.92 1459.29,-50.92 1459.29,-56.92 1453.29,-62.92 1447.29,-62.92" fill="#ffffff" stroke="#888888" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="1425.62" xml:space="preserve" y="-41.32">Question 7</text>
+</a>
+</g>
+</g>
+</g>
+</svg>
+</div></section><section class="pc-pane" id="pane-results"><p>🚀 <b>Start here:</b> <a href="index.html#lem:dict"><b>Lemma 1</b></a>: A point of x² + 4yz = n is a simple form with B &gt; 0.</p><p><b>Main results:</b></p><ul><li><a href="index.html#thm:fold"><b>Theorem 4</b></a>: The composite g = ω∘τ is one Farey step, folded by the mirror</li><li><a href="index.html#thm:main"><b>Theorem 6</b></a>: Orbits of g are pairs of classes A, ΘA</li><li><a href="index.html#cor:principal"><b>Corollary 9</b></a>: Shiu's question: the principal orbit is where the form represents ±1</li></ul></section></div></div></div>
+<script>
+(function(){
+  var panes = [].slice.call(document.querySelectorAll('section.pc-pane')), box = document.querySelector('.pc-panel');
+  if (!panes.length || !box) return;
+  function mark(p){
+    document.querySelectorAll('nav.pc-toc li').forEach(function(li){
+      li.classList.toggle('on', li.querySelector('a').getAttribute('href') === '#' + p.id.slice(5));
+    });
+  }
+  function go(h){
+    var p = document.getElementById('pane-' + h);
+    if (!p) { box.scrollTop = 0; mark(panes[0]); return; }
+    p.scrollIntoView({block: 'start'});
+    mark(p);
+  }
+  box.addEventListener('scroll', function(){
+    var top = box.getBoundingClientRect().top + 90, cur = panes[0];
+    panes.forEach(function(p){ if (p.getBoundingClientRect().top <= top) cur = p; });
+    mark(cur);
+  }, {passive: true});
+  window.addEventListener('hashchange', function(){ go(location.hash.slice(1)); });
+  document.addEventListener('click', function(ev){  // same hash again: no hashchange
+    var a = ev.target.closest && ev.target.closest('nav.pc-toc a');
+    if (a && a.getAttribute('href') === location.hash) { ev.preventDefault(); go(location.hash.slice(1)); }
+  });
+  if (!new URLSearchParams(location.search).get('n')) go(location.hash.slice(1));  // ?n= : maphere places the view
+  else mark(panes[0]);
+})();
+</script>
+<script defer="" src="../../lemmario-assets/mapzoom.js"></script>
+<script data-lm="lm-maphere" src="../../lemmario-assets/lm-maphere.js"></script>
+<script id="lm-tooltips">
+(function(){
+  var RULES = [["a[href$=\"index.html\"]:not([href*=\"#\"])", "The blueprint: every statement of the paper, with its proof"], ["a[href$=\"mapa.html\"]", "The whole paper on one page: main results, tools and what they serve"], ["a[href$=\"pdf.html\"]", "The paper itself, as a PDF (English or Español)"], ["a[href$=\"dep_graph_document.html\"]", "The graph of all the statements and their dependencies"], ["a[download]", "Download the PDF of the paper"], ["a.libbtn", "All the papers: the library of blueprints"], ["button[data-v=\"paper\"]", "Statements and proofs, as in the paper"], ["button[data-v=\"explore\"]", "Adds explanations, figures, other mathematical languages and labs"], ["a[href$=\"completo/index.html\"], a.lm-completo", "The whole paper: every section, its prose and every statement"], ["a[href$=\"../index.html\"]", "Back to the blueprint (the statements and how they depend on each other)"], ["a[href$=\"tour.html\"]", "The paper in five short screens: the result, in words, how it is proved, what is checked, where to try it"], ["a[href$=\"referee.html\"]", "What a referee has to check by hand: every statement with what supports it"], ["#showmore-minus", "Fold every block of the page (proofs, evidence, figures)"], ["#showmore-plus", "Unfold every block of the page"], ["nav.prev_up_next a", "Back to the start of the blueprint"], ["a.icon:has(svg.icon-cogs)", "Go to the proof"], ["button.modal:has(svg.icon-mindmap)", "Its dependencies: what this statement uses and where it is used"], [".closebtn, .dep-closebtn", "Close"], ["a.icon", "Link to this statement"], ["nav.toc a, nav.pc-toc a", "Read this part of the paper"], ["button.modal.lean", "The parts of this statement checked in Lean, with the code"], [".lean_decl, a.lean_decl", "Open the Lean code of this declaration"], ["a.bib-search", "Search for this reference online"], ["summary", null], ["button.lm-run", "Run the computation with these values"], [".lm-ex button", "Fill in this example and run it"], ["button.lm-goto", "Go to the figure, drawn with these values"], ["button.lm-figlink", "Open the lab of this figure: your own values and the exact results"], ["button.lm-figtoggle", "Show or hide the static figure of the paper"], [".lv-tabs button", "Show this panel of the figure"], [".lv-bar input, .l3-bar input", "Move the slider: the figure follows"], ["a.lm-tourbtn", "A guided tour of this page"], ["a[href*=\"doi.org\"], a[href^=\"doi:\"]", "Open the reference (DOI)"], ["a[href*=\"arxiv.org\"]", "Open the reference on arXiv"], ["a.show", "Show this on the page"]], SUMMARY = [["🛡️", "What was checked besides the written proof, and how far"], ["🖼️", "Show the figure"], ["🧪", "Open the lab: run the computation in your browser"], ["📐", "The definitions this statement uses, copied from the paper"], ["🗺️", "The map of the results"], ["🔎", "Show more"]], NAMES = {"lem:dict": "Lemma 1 — dictionary; compare \\cite{MOyoyo}", "lem:cz": "Lemma 2 — Choie--Zagier", "lem:mirror": "Lemma 3 — the mirror", "thm:fold": "Theorem 4", "rem:matrices": "Remark 5 — matrices", "thm:main": "Theorem 6", "rem:halfturn": "Remark 7 — the half-turn", "cor:prime": "Corollary 8 — the count stated in {\\cite[footnote~5]{MSZ}}", "cor:principal": "Corollary 9 — the principal orbit; the criterion Shiu asked for", "cor:special": "Corollary 10 — special orbits are ambiguous classes", "cor:fixed": "Corollary 11 — fixed points", "cor:lengths": "Corollary 12 — orbit lengths", "cor:yokoi": "Corollary 13", "q:1": "Question 1", "q:2": "Question 2", "q:3": "Question 3", "q:4": "Question 4", "q:5": "Question 5", "q:6": "Question 6", "q:7": "Question 7"};
+  function label(a){
+    var h = a.getAttribute('href') || '';
+    var k = h.indexOf('#'); if (k < 0) return null;
+    var id = decodeURIComponent(h.slice(k + 1).split('&')[0]);
+    if (NAMES[id]) return NAMES[id];
+    if (h.charAt(0) !== '#') return null;
+    var t = document.getElementById(id);  // a citation: its entry in the bibliography
+    if (t && /bib|ref/i.test((t.className || '') + ' ' + (t.parentElement && t.parentElement.className || ''))) {
+      var s = (t.closest('li, dd, p') || t).textContent.replace(/\s+/g, ' ').trim();
+      return s.length > 180 ? s.slice(0, 177) + '…' : s;
+    }
+    return null;
+  }
+  function apply(){
+    RULES.forEach(function (r) {
+      if (!r[1]) return;
+      document.querySelectorAll(r[0]).forEach(function (e) { if (!e.getAttribute('title')) e.setAttribute('title', r[1]); });
+    });
+    document.querySelectorAll('summary').forEach(function (e) {
+      if (e.getAttribute('title')) return;
+      var t = e.textContent.trim();
+      for (var i = 0; i < SUMMARY.length; i++) if (t.indexOf(SUMMARY[i][0]) === 0) { e.setAttribute('title', SUMMARY[i][1]); return; }
+    });
+    document.querySelectorAll('a[href*="#"]').forEach(function (a) {
+      if (a.getAttribute('title') || a.closest('svg')) return;
+      var t = label(a); if (t) a.setAttribute('title', t);
+    });
+  }
+  function start(){
+    apply();
+    var due = null;
+    // 24-nov: los cambios DENTRO de una figura viva (3D, niveles, svg, canvas) no cuentan: una figura que se repinta en
+    // cada fotograma relanzaba apply() sobre toda la página cada 300 ms (dilogarithm-clock: Chrome sin ventana no
+    // terminaba nunca y el navegador gastaba CPU sin parar)
+    var FIG = '.l3, .lv, .lm-3d, svg, canvas';
+    new MutationObserver(function (records) {
+      var fuera = records.some(function (r) {
+        var t = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+        return !(t && t.closest && t.closest(FIG));
+      });
+      if (fuera && due === null) due = setTimeout(function () { due = null; apply(); }, 300);
+    }).observe(document.body, {childList: true, subtree: true});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<script data-lm="lm-notranslate" src="../../lemmario-assets/lm-notranslate.js"></script>
+<script data-lm="lm-print-js" src="../../lemmario-assets/lm-print-js.js"></script>
+</body></html>
