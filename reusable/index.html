@@ -15,6 +15,22 @@
 <script>MathJax={tex:{inlineMath:[["\\(","\\)"]]},options:{skipHtmlTags:["script","noscript","style","textarea","pre","code"]}}</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" defer></script>
 <script src="vitrina.js?v=64c26b4e9e" defer></script>
+<script id="pc-embed">
+(function(){
+  if (window.self === window.top) return;
+  document.documentElement.classList.add('pc-embed');
+  function tell(){ try { window.parent.postMessage({pcLoc: location.href}, '*'); } catch (e) {} }
+  window.addEventListener('hashchange', tell);
+  window.addEventListener('load', tell);
+  window.addEventListener('message', function(e){
+    var d = e.data || {};
+    if (d.pcVista) { var b = document.querySelector('#vistas button[data-v="' + d.pcVista + '"]'); if (b) b.click(); }
+  });
+})();
+</script>
+<style id="pc-embed-css">html.pc-embed body>header,html.pc-embed nav.toc,html.pc-embed nav.prev_up_next,
+html.pc-embed header.pc-head,html.pc-embed nav.pc-toc{display:none !important}
+html.pc-embed section.pc-pane[hidden]{display:block !important}</style>
 </head><body>
 <header class="pc-head"><a class="pc-title" href="index.html">💎 Reusable layer</a><nav><a href="manual/">📘 Guide</a><a href="https://github.com/karlesmarin/formalizations/tree/v0.19.2">GitHub · v0.19.2</a><a href="https://karlesmarin.github.io/formalizations/docs">📖 API docs</a><a href="https://karlesmarin.github.io/blueprints/">🏛️ Atlas</a></nav></header>
 <main class="indice"><section class="intro"><h1>Reusable layer <span class="ver">v0.19.2</span></h1><p>120 results of the <a href="https://github.com/karlesmarin/formalizations">formalizations</a> archive under stable names <code>Formalizations.Reusable.*</code>. Each is proved by the archive theorem it re-exposes (no proof is copied). Usage example: 120 of 120. Axioms audited, standard only: 120 of 120. The showcase also lists 5 verified components in Agda and Isabelle (🧭 Topology), outside the Lean layer: 125 cards in all. <span class="badge api">API</span> marks lemmas to import into other proofs; <span class="badge show">showcase</span>, classical theorems to consult.</p><p class="guia">📘 New to the layer? The <a href="manual/">practical guide</a> takes you from installing it to using every theorem, with recipes and worked examples (<a href="manual/es/">en castellano</a>, <a href="https://karlesmarin.github.io/visor/?d=6a5e373de937926ef1794ee19657101b&amp;pdf=https://karlesmarin.github.io/blueprints/reusable/manual/reusable-guide-en.pdf">PDF</a>).</p><div class="acciones" aria-label="Explore Reusable in action"><a class="accion video" href="machines/#en"><span class="accion-icon" aria-hidden="true">▶</span><span><strong>Watch the video</strong><small>Build a mathematical machine · EN / ES</small></span></a><a class="accion simulador" href="machines/simulacion.html#en"><span class="accion-icon" aria-hidden="true">◉</span><span><strong>Try the simulator</strong><small>Change the threshold and inspect exact counts</small></span></a><a class="accion simulador" href="torus/jewel.html#en"><span class="accion-icon" aria-hidden="true">◇</span><span><strong>Explore a topology jewel</strong><small>Certified torus winding · Cubical Agda</small></span></a></div><p class="estado">Install directly from GitHub (Reservoir indexing pending).</p><p class="estado">Topology extension: 5 checked components in Isabelle and Cubical Agda. They are separate from the Lean-importable R results; each links its proof, pinned to a commit, and its examples.</p></section><section class="uso" aria-label="How to use"><div class="paso"><h2><span>1</span> Create a project</h2><div class="codigo"><div class="barra"><span>Shell</span><button class="copiar" type="button" aria-label="Copy project">copy</button></div><pre><code class="language-sh">lake +leanprover/lean4:v4.35.0 new myproject std.toml

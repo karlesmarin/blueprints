@@ -15,6 +15,22 @@
 <script>MathJax={tex:{inlineMath:[["\\(","\\)"]]},options:{skipHtmlTags:["script","noscript","style","textarea","pre","code"]}}</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" defer></script>
 <script src="vitrina.js?v=64c26b4e9e" defer></script>
+<script id="pc-embed">
+(function(){
+  if (window.self === window.top) return;
+  document.documentElement.classList.add('pc-embed');
+  function tell(){ try { window.parent.postMessage({pcLoc: location.href}, '*'); } catch (e) {} }
+  window.addEventListener('hashchange', tell);
+  window.addEventListener('load', tell);
+  window.addEventListener('message', function(e){
+    var d = e.data || {};
+    if (d.pcVista) { var b = document.querySelector('#vistas button[data-v="' + d.pcVista + '"]'); if (b) b.click(); }
+  });
+})();
+</script>
+<style id="pc-embed-css">html.pc-embed body>header,html.pc-embed nav.toc,html.pc-embed nav.prev_up_next,
+html.pc-embed header.pc-head,html.pc-embed nav.pc-toc{display:none !important}
+html.pc-embed section.pc-pane[hidden]{display:block !important}</style>
 </head><body>
 <header class="pc-head"><a class="pc-title" href="index.html">💎 Reusable layer</a><nav><a href="manual/">📘 Guide</a><a href="https://github.com/karlesmarin/formalizations/tree/v0.19.2">GitHub · v0.19.2</a><a href="https://karlesmarin.github.io/formalizations/docs">📖 API docs</a><a href="https://karlesmarin.github.io/blueprints/">🏛️ Atlas</a></nav></header>
 <main class="joya"><div class="titulo"><a class="volver" href="index.html">← all 120</a><span class="rid">R0095</span><h1>Migotti&#x27;s theorem (1883)</h1><span class="badge show" title="a classical theorem, to consult"><span class="emo" aria-hidden="true">🏛️</span> showcase</span></div><section class="enunciado" aria-label="Statement"><p class="palabras">For distinct primes p and q, every coefficient of the cyclotomic polynomial \(Φ_{pq}\) over the integers is −1, 0 or 1.</p><p class="mut sin-explicacion">No hand-written explanation of this piece yet: the map below comes straight from the Lean proof.</p></section><section class="bloque prueba-sec" aria-label="How it is proved"><h2>How it is proved</h2><dl class="meta"><div class="fila fila-ancha"><dt>Map</dt><dd><p class="mut">1 declaration of ours in the proof · about 99 Mathlib lemmas used directly. Extracted from the Lean proof terms; click a box or a step.</p><div class="mapa-barra"><p class="leyenda"><span><i class="lg-teorema"></i>the theorem</span><span><i class="lg-propio"></i>ours, ✔ Lean</span><span><i class="lg-def"></i>definition</span><span><i class="lg-indirecta"></i>through other lemmas</span><span>→ is used to prove</span></p></div><div class="prueba"><div class="mapa-caja"><svg id="mapa" class="mapa" role="group" aria-label="Proof map"></svg></div><aside class="panel" id="panel" aria-live="polite"></aside></div></dd></div></dl><script type="application/json" id="mapa-datos">{"vistas": {"todo": {"nodos": [{"id": "Migotti.coeff_cyclotomic_mul_mem", "etiqueta": "coeff_cyclotomic_mul_mem", "lean": "Migotti.coeff_cyclotomic_mul_mem", "texto": "<b>Migotti (1883).<\/b> For distinct primes <code>p ≠ q<\/code>, every coefficient of the cyclotomic polynomial <code>Φ_{pq}<\/code> over <code>ℤ<\/code> is <code>-1<\/code>, <code>0<\/code> or <code>1<\/code>.  Proof: Lam–Leung (1996).", "clase": "propio teorema", "url": "https://github.com/karlesmarin/formalizations/blob/v0.19.2/Formalizations/RingTheory/Polynomial/Cyclotomic/Migotti.lean#L222"}], "aristas": []}}, "inicial": "Migotti.coeff_cyclotomic_mul_mem", "vista": "todo"}</script></section><section class="bloque conexiones" aria-label="Connections"><h2>Connections</h2><dl class="meta"><div class="fila"><dt>Shares with</dt><dd><p>None: its proof shares no declaration of ours with any other piece of the layer.</p></dd></div></dl></section><section class="bloque en-lean" aria-label="In Lean"><h2>In Lean</h2><div class="pliegue"><div class="col"><div class="codigo"><div class="barra"><span>Lean 4</span><button class="copiar" type="button" aria-label="Copy statement">copy</button></div><pre><code class="language-lean">theorem coeff_cyclotomic_mul_mem (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) (k : ℕ) :
