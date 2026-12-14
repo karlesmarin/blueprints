@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width" name="viewport"/>
+<title>Map: Ducci Sequences: Shifts, Densities and Period Spectra</title><style>
+body{font-family:serif;margin:16px 16px 1em;color:#222}
+.cont{margin:0 auto;max-width:1200px;padding:0 1em}
+h1{font-family:'Lucida Grande',Arial,Helvetica,sans-serif;font-weight:normal;font-size:1.8em;margin:.5em 0 .3em}
+#vistas{font-family:serif;position:sticky;top:0;z-index:50;background:#e3edf7;border-bottom:1px solid #b9cde2;
+        padding:.6em .2em;font-size:.9em;display:flex;flex-wrap:wrap;gap:.4em;align-items:center}
+#vistas a{font:13.333px Arial,sans-serif;border:1px solid #9fb7cf;background:#fff;border-radius:4px;padding:.2em .8em;
+          color:#222;text-decoration:none}
+#vistas a.on{background:#1cac78;color:#fff;border-color:#1cac78;font-weight:600}
+.aporta{border-left:4px solid #2b6cb0;background:#f5f8fc;padding:.2em 1em;margin:.6em 0 1em}
+.aporta h2{font-family:'Lucida Grande',Arial,Helvetica,sans-serif;font-weight:normal;font-size:1.15em;margin:.6em 0 .2em}
+.cifras{display:flex;flex-wrap:wrap;gap:.6em;margin:.6em 0;align-items:center}
+.cifra{border-radius:8px;padding:.4em .9em;font-size:.95em;background:#f2f4f7}
+.c-lean{background:#c8f0dc;border:1px solid #1cac78}
+.c-part{background:#e9f8f0;border:1px dashed #1cac78}
+.c-prog{background:#d6e9fb;border:1px solid #2b6cb0}
+.c-paper{background:#fff;border:1px solid #888}
+.nota{font-size:.85em;color:#555}
+.mapa{overflow-x:auto;border:1px solid #e3e8ee;border-radius:8px;padding:.5em;margin-top:.8em}
+.mapa svg{max-width:100%;height:auto}
+a{color:#1a4f8b}
+.campos{border-left:4px solid #8a99a8;background:#f7f8fa;padding:.2em 1em;margin:.6em 0 1em}
+.campos h2{font-family:'Lucida Grande',Arial,Helvetica,sans-serif;font-weight:normal;font-size:1.15em;margin:.6em 0 .2em}
+.campos ul{margin-top:.2em}
+
+.campo-index{justify-content:center}
+.campo{display:flex;flex-wrap:wrap;gap:.35em;align-items:center;margin:.3em 0 .8em;font:13px Arial,sans-serif}
+.campo .campo-main{background:#2b6cb0;color:#fff;border-radius:12px;padding:.15em .8em;font-weight:600}
+.campo a.msc{border:1px solid #9fb7cf;border-radius:12px;padding:.1em .6em;color:#1a4f8b;text-decoration:none;
+             background:#fff}
+.campo a.msc-p{border-color:#2b6cb0;font-weight:600}
+
+</style><link data-lm="pdf-css" href="../../lemmario-assets/pdf-css.css" rel="stylesheet"/><link data-lm="pc-map-css" href="../../lemmario-assets/pc-map-css.css" rel="stylesheet"/><script data-lm="pc-embed" src="../../lemmario-assets/pc-embed.js"></script>
+<link data-lm="pc-embed-css" href="../../lemmario-assets/pc-embed-css.css" rel="stylesheet"/>
+<link data-lm="pc-head-css" href="../../lemmario-assets/pc-head-css.css" rel="stylesheet"/><link data-lm="lm-maphere-css" href="../../lemmario-assets/lm-maphere-css.css" rel="stylesheet"/>
+<style id="lm-print-css" media="print">
+html,body{height:auto !important;overflow:visible !important;background:#fff !important}
+body{display:block !important}
+.pc-wrap,.pc-panel,.wrapper,.content,.cont{display:block !important;height:auto !important;overflow:visible !important;
+  position:static !important;max-height:none !important}
+section.pc-pane,section.pc-pane[hidden]{display:block !important}
+nav.pc-toc,nav.toc,nav.prev_up_next,header.pc-head nav,header nav.pc-opts,.thm_header_hidden_extras,.modal-container,
+button,.lm-figslot,.lm-figform,.lm-figtoggle,details.b-lab,#lm-tour,.lm-tourbtn,.lm-help,.lm-dl,#explore-banner,.toc-toggle{
+  display:none !important}
+a.lm-map,a.lm-cite,a.lm-report,a.icon,.lm-citebox,#lm-cite-box,span.expand-proof,.mz-bar{display:none !important}
+.lm-was-summary{font-weight:600;margin:.2em 0 .4em}
+div.proof_content{display:block !important}  /* a proof folded on screen is printed all the same */
+.b-fig{break-inside:avoid}  /* a figure and its caption move together: no empty box left behind */
+.b-fig img{width:auto !important;max-width:100% !important;max-height:150mm;margin:0 auto}
+header.pc-head,header{position:static !important}
+details>summary{list-style:none}
+details>summary::-webkit-details-marker{display:none}
+img{display:inline !important;max-width:100%;break-inside:avoid}
+[class$="_thmwrapper"]{break-inside:avoid-page}
+a{text-decoration:none}
+@page{size:A4;margin:12mm 12mm 14mm;@bottom-right{content:counter(page) " / " counter(pages);font:9px Arial,sans-serif;color:#777}}
+@page graph{size:1068pt 858pt;margin:24pt}
+header.pc-head,.pc-paneltitle,#pane-deps{page:graph}
+#pane-deps{break-after:page}
+section.pc-pane .mapa{max-width:none !important;overflow:visible !important;height:auto !important;border:0 !important}
+section.pc-pane .mapa svg{width:1020pt !important;height:490pt !important;max-width:none !important;
+  max-height:none !important;min-width:0 !important}
+</style>
+<script id="pc-embed">
+(function(){
+  if (window.self === window.top) return;
+  document.documentElement.classList.add('pc-embed');
+  function tell(){ try { window.parent.postMessage({pcLoc: location.href}, '*'); } catch (e) {} }
+  window.addEventListener('hashchange', tell);
+  window.addEventListener('load', tell);
+  window.addEventListener('message', function(e){
+    var d = e.data || {};
+    if (d.pcVista) { var b = document.querySelector('#vistas button[data-v="' + d.pcVista + '"]'); if (b) b.click(); }
+  });
+})();
+</script>
+<style id="pc-embed-css">html.pc-embed body>header,html.pc-embed nav.toc,html.pc-embed nav.prev_up_next,
+html.pc-embed header.pc-head,html.pc-embed nav.pc-toc{display:none !important}
+html.pc-embed section.pc-pane[hidden]{display:block !important}</style>
+</head><body class="pc-frame"><header class="pc-head"><a class="pc-title" href="index.html" title="Ducci Sequences: Shifts, Densities and Period Spectra: blueprint"><span class="pc-emoji"><svg aria-label="blueprint" class="pc-bp" height="1.15em" role="img" viewbox="0 0 32 32" width="1.15em"><defs><lineargradient id="pc-bp-sheet" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3a7fd0"></stop><stop offset="1" stop-color="#123f7a"></stop></lineargradient></defs><rect fill="url(#pc-bp-sheet)" height="30" rx="4" stroke="#0d2f5c" stroke-width="1" width="30" x="1" y="1"></rect><path d="M4.5 2.2H27.5" stroke="#ffffff" stroke-linecap="round" stroke-opacity=".45" stroke-width="1"></path><path d="M5 9H27M5 16H27M5 23H27M9 5V27M16 5V27M23 5V27" stroke="#ffffff" stroke-opacity=".16" stroke-width=".7"></path><g fill="none" stroke="#08264d" stroke-linejoin="round" stroke-opacity=".75" stroke-width="1.5" transform="translate(2.5 1.1)"><path d="M16.00 15.91L16.78 17.30L15.86 18.11L14.57 17.18L13.41 17.73L13.30 19.32L12.10 19.51L11.51 18.03L10.24 17.86L9.29 19.15L8.17 18.65L8.48 17.09L7.50 16.26L6.01 16.83L5.34 15.81L6.44 14.66L6.07 13.43L4.50 13.10L4.49 11.88L6.04 11.51L6.39 10.27L5.25 9.15L5.90 8.12L7.40 8.65L8.36 7.79L8.02 6.24L9.12 5.72L10.10 6.97L11.37 6.77L11.92 5.28L13.13 5.44L13.27 7.02L14.45 7.54L15.72 6.58L16.65 7.37L15.91 8.78L16.62 9.85L18.21 9.73L18.57 10.90L17.18 11.69L17.20 12.97L18.61 13.73L18.28 14.90L16.68 14.82Z"></path><path d="M17.31 16.96L16.07 15.97L16.77 14.85L18.21 15.53L19.21 15.00L19.45 13.43L20.77 13.47L20.90 15.06L21.86 15.66L23.34 15.08L23.96 16.25L22.65 17.15L22.61 18.29L23.86 19.28L23.15 20.40L21.72 19.72L20.71 20.25L20.48 21.82L19.15 21.78L19.03 20.19L18.07 19.59L16.58 20.17L15.96 19.00L17.27 18.10Z"></path><circle cx="11.60" cy="12.40" r="1.90"></circle><circle cx="19.96" cy="17.63" r="1.10"></circle></g><g fill="#ffffff" fill-opacity=".14" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" transform="translate(1.7 0)"><path d="M16.00 15.91L16.78 17.30L15.86 18.11L14.57 17.18L13.41 17.73L13.30 19.32L12.10 19.51L11.51 18.03L10.24 17.86L9.29 19.15L8.17 18.65L8.48 17.09L7.50 16.26L6.01 16.83L5.34 15.81L6.44 14.66L6.07 13.43L4.50 13.10L4.49 11.88L6.04 11.51L6.39 10.27L5.25 9.15L5.90 8.12L7.40 8.65L8.36 7.79L8.02 6.24L9.12 5.72L10.10 6.97L11.37 6.77L11.92 5.28L13.13 5.44L13.27 7.02L14.45 7.54L15.72 6.58L16.65 7.37L15.91 8.78L16.62 9.85L18.21 9.73L18.57 10.90L17.18 11.69L17.20 12.97L18.61 13.73L18.28 14.90L16.68 14.82Z"></path><path d="M17.31 16.96L16.07 15.97L16.77 14.85L18.21 15.53L19.21 15.00L19.45 13.43L20.77 13.47L20.90 15.06L21.86 15.66L23.34 15.08L23.96 16.25L22.65 17.15L22.61 18.29L23.86 19.28L23.15 20.40L21.72 19.72L20.71 20.25L20.48 21.82L19.15 21.78L19.03 20.19L18.07 19.59L16.58 20.17L15.96 19.00L17.27 18.10Z"></path><circle cx="11.60" cy="12.40" r="1.90"></circle><circle cx="19.96" cy="17.63" r="1.10"></circle></g><path d="M8.6 27.2H23.4M8.6 25.9V28.5M23.4 25.9V28.5" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="1"></path></svg></span> Blueprint</a><nav><a href="index.html">📘 Blueprint</a><a href="tour.html">📱 In 5 screens</a><a class="on" href="mapa.html">🗺️ Map</a><a href="pdf.html">📕 PDF</a><a href="dep_graph_document.html">🕸️ Graph</a><a href="referee.html">🔎 Referee</a><a href="https://karlesmarin.github.io/blueprints/">🏛️ Atlas</a><span class="lm-version" style="font:12px Arial,sans-serif;color:#d6e2ee;margin-left:.5em;align-self:center">Follows the paper v1 (<a href="https://doi.org/10.5281/zenodo.25196170" rel="noopener" style="color:inherit;text-decoration:underline;border:0;padding:0;background:none;border-radius:0;white-space:nowrap" target="_blank" title="The published paper (Zenodo)">doi:10.5281/zenodo.25196170</a>) · no errata</span><a class="lm-dl" download="ducci-ii-map.pdf" href="mapa.pdf" title="The map as a PDF: the graph alone on its first page, at full size (zoom in to read every box)">⬇ Map PDF</a><a class="lm-help" href="guide.html" title="How to use this site">❓ How to use</a></nav></header>
+<div class="pc-wrap"><nav class="pc-toc"><ul><li><a href="#deps">🕸️ Dependency map</a></li><li><a href="#results">Main results</a></li></ul></nav><div class="pc-panel"><div class="cont"><div class="pc-paneltitle"><h1>🗺️ Map of <i>Ducci Sequences: Shifts, Densities and Period Spectra</i></h1><div class="campo" title="Fields of the paper">🏷️ <a class="msc msc-p" href="https://zbmath.org/classification/?q=cc:11B83" rel="noopener" target="_blank" title="MSC 2020 11B83">11B83</a> <a class="msc" href="https://zbmath.org/classification/?q=cc:11T30" rel="noopener" target="_blank" title="MSC 2020 11T30">11T30</a></div></div><section class="pc-pane" id="pane-deps"><div class="cifras">
+<span class="cifra"><b>15</b> results</span>
+<span class="cifra c-lean" title="statements whose whole statement is proved in Lean">✅ <b>15</b> entirely in Lean</span>
+<span class="cifra c-part" title="statements with a part proved in Lean: the box says which part">◐ <b>0</b> partly in Lean</span>
+<span class="cifra c-prog">💻 <b>0</b> checked by a program</span>
+<span class="cifra c-paper">written proof only</span>
+<span class="nota">(a result can carry several tags)</span>
+</div><p class="nota">Dependencies in the written proof: an arrow A → B means that this proof of B uses A. Every result rests
+on its written proof; the tags record what was checked besides, and each statement's “Evidence &amp; scope” block says
+how far. The colour of a box is its strongest tag, in the order above; the tags in the box give the rest. Boxes with a
+thick border are the main results; click a box to read the statement.</p><div class="mapa"><svg height="490pt" style="min-width:760px" viewbox="0.00 0.00 1020.00 490.00" width="1020pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" id="graph0" transform="scale(1 1) rotate(0) translate(4 486.32)">
+<g class="cluster" id="clust1">
+<title>cluster_0</title>
+<path d="M62,-372.86C62,-372.86 186,-372.86 186,-372.86 192,-372.86 198,-378.86 198,-384.86 198,-384.86 198,-460.19 198,-460.19 198,-466.19 192,-472.19 186,-472.19 186,-472.19 62,-472.19 62,-472.19 56,-472.19 50,-466.19 50,-460.19 50,-460.19 50,-384.86 50,-384.86 50,-378.86 56,-372.86 62,-372.86" fill="none" stroke="#c9d6e3" stroke-dasharray="5,2"></path>
+<text fill="#445566" font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="124" xml:space="preserve" y="-456.8">Ramification</text>
+</g>
+<g class="cluster" id="clust2">
+<title>cluster_1</title>
+<path d="M12,-127.58C12,-127.58 132,-127.58 132,-127.58 138,-127.58 144,-133.58 144,-139.58 144,-139.58 144,-341.87 144,-341.87 144,-347.87 138,-353.87 132,-353.87 132,-353.87 12,-353.87 12,-353.87 6,-353.87 0,-347.87 0,-341.87 0,-341.87 0,-139.58 0,-139.58 0,-133.58 6,-127.58 12,-127.58" fill="none" stroke="#c9d6e3" stroke-dasharray="5,2"></path>
+<text fill="#445566" font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="72" xml:space="preserve" y="-338.47">Radical</text>
+</g>
+<g class="cluster" id="clust3">
+<title>cluster_2</title>
+<path d="M417,-369.86C417,-369.86 543,-369.86 543,-369.86 549,-369.86 555,-375.86 555,-381.86 555,-381.86 555,-463.19 555,-463.19 555,-469.19 549,-475.19 543,-475.19 543,-475.19 417,-475.19 417,-475.19 411,-475.19 405,-469.19 405,-463.19 405,-463.19 405,-381.86 405,-381.86 405,-375.86 411,-369.86 417,-369.86" fill="none" stroke="#c9d6e3" stroke-dasharray="5,2"></path>
+<text fill="#445566" font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="480" xml:space="preserve" y="-459.8">Unified first return</text>
+</g>
+<g class="cluster" id="clust4">
+<title>cluster_3</title>
+<path d="M573,-3.75C573,-3.75 697,-3.75 697,-3.75 703,-3.75 709,-9.75 709,-15.75 709,-15.75 709,-345.24 709,-345.24 709,-351.24 703,-357.24 697,-357.24 697,-357.24 573,-357.24 573,-357.24 567,-357.24 561,-351.24 561,-345.24 561,-345.24 561,-15.75 561,-15.75 561,-9.75 567,-3.75 573,-3.75" fill="none" stroke="#c9d6e3" stroke-dasharray="5,2"></path>
+<text fill="#445566" font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="635" xml:space="preserve" y="-341.85">Length six</text>
+</g>
+<g class="cluster" id="clust5">
+<title>cluster_4</title>
+<path d="M216,-127.58C216,-127.58 489,-127.58 489,-127.58 495,-127.58 501,-133.58 501,-139.58 501,-139.58 501,-348.99 501,-348.99 501,-354.99 495,-360.99 489,-360.99 489,-360.99 216,-360.99 216,-360.99 210,-360.99 204,-354.99 204,-348.99 204,-348.99 204,-139.58 204,-139.58 204,-133.58 210,-127.58 216,-127.58" fill="none" stroke="#c9d6e3" stroke-dasharray="5,2"></path>
+<text fill="#445566" font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="352.5" xml:space="preserve" y="-345.6">Densities</text>
+</g>
+<g class="cluster" id="clust6">
+<title>cluster_5</title>
+<path d="M371,0C371,0 524,0 524,0 530,0 536,-6 536,-12 536,-12 536,-107.58 536,-107.58 536,-113.58 530,-119.58 524,-119.58 524,-119.58 371,-119.58 371,-119.58 365,-119.58 359,-113.58 359,-107.58 359,-107.58 359,-12 359,-12 359,-6 365,0 371,0" fill="none" stroke="#c9d6e3" stroke-dasharray="5,2"></path>
+<text fill="#445566" font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="447.5" xml:space="preserve" y="-104.17">Exact prime densities in length six</text>
+</g>
+<g class="cluster" id="clust7">
+<title>cluster_6</title>
+<path d="M729,-245.16C729,-245.16 1000,-245.16 1000,-245.16 1006,-245.16 1012,-251.16 1012,-257.16 1012,-257.16 1012,-470.32 1012,-470.32 1012,-476.32 1006,-482.32 1000,-482.32 1000,-482.32 729,-482.32 729,-482.32 723,-482.32 717,-476.32 717,-470.32 717,-470.32 717,-257.16 717,-257.16 717,-251.16 723,-245.16 729,-245.16" fill="none" stroke="#c9d6e3" stroke-dasharray="5,2"></path>
+<text fill="#445566" font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="864.5" xml:space="preserve" y="-466.92">Period spectra and tuple shifts</text>
+</g>
+<!-- prop:ram -->
+<g class="node" id="node1">
+<title>prop:ram</title>
+<g id="a_node1"><a target="_top" xlink:href="index.html#prop:ram" xlink:title="Proposition 1: Ramification divides both exponents">
+<path d="M177.55,-441.94C177.55,-441.94 70.45,-441.94 70.45,-441.94 64.45,-441.94 58.45,-435.94 58.45,-429.94 58.45,-429.94 58.45,-392.86 58.45,-392.86 58.45,-386.86 64.45,-380.86 70.45,-380.86 70.45,-380.86 177.55,-380.86 177.55,-380.86 183.55,-380.86 189.55,-386.86 189.55,-392.86 189.55,-392.86 189.55,-429.94 189.55,-429.94 189.55,-435.94 183.55,-441.94 177.55,-441.94" fill="#c8f0dc" stroke="#1cac78" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="124" xml:space="preserve" y="-426.92">Proposition 1</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="124" xml:space="preserve" y="-414.17">Ramification divides both</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="124" xml:space="preserve" y="-401.42">exponents</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="124" xml:space="preserve" y="-388.67">✅ Lean</text>
+</a>
+</g>
+</g>
+<!-- thm:rad -->
+<g class="node" id="node2">
+<title>thm:rad</title>
+<g id="a_node2"><a target="_top" xlink:href="index.html#thm:rad" xlink:title="Theorem 2: Realized shifts depend only on the radical">
+<path d="M124.05,-323.61C124.05,-323.61 19.95,-323.61 19.95,-323.61 13.95,-323.61 7.95,-317.61 7.95,-311.61 7.95,-311.61 7.95,-268.53 7.95,-268.53 7.95,-262.53 13.95,-256.53 19.95,-256.53 19.95,-256.53 124.05,-256.53 124.05,-256.53 130.05,-256.53 136.05,-262.53 136.05,-268.53 136.05,-268.53 136.05,-311.61 136.05,-311.61 136.05,-317.61 130.05,-323.61 124.05,-323.61" fill="#c8f0dc" stroke="#1cac78" stroke-width="2.6"></path>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="72" xml:space="preserve" y="-307.17">Theorem 2</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="72" xml:space="preserve" y="-292.92">Realized shifts depend</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="72" xml:space="preserve" y="-278.67">only on the radical</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="72" xml:space="preserve" y="-264.42">✅ Lean</text>
+</a>
+</g>
+</g>
+<!-- prop:ram&#45;&gt;thm:rad -->
+<g class="edge" id="edge1">
+<title>prop:ram-&gt;thm:rad</title>
+<path d="M110.88,-380.29C104.52,-365.7 96.78,-347.94 89.89,-332.13" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="92.23,-331.37 87.19,-325.93 87.74,-333.32 92.23,-331.37" stroke="#9aa8b5"></polygon>
+</g>
+<!-- cor:radclass -->
+<g class="node" id="node3">
+<title>cor:radclass</title>
+<g id="a_node3"><a target="_top" xlink:href="index.html#cor:radclass" xlink:title="Corollary 3: The effective shift order and closure class survive reduction">
+<path d="M122.92,-209.41C122.92,-209.41 21.08,-209.41 21.08,-209.41 15.08,-209.41 9.08,-203.41 9.08,-197.41 9.08,-197.41 9.08,-147.58 9.08,-147.58 9.08,-141.58 15.08,-135.58 21.08,-135.58 21.08,-135.58 122.92,-135.58 122.92,-135.58 128.92,-135.58 134.92,-141.58 134.92,-147.58 134.92,-147.58 134.92,-197.41 134.92,-197.41 134.92,-203.41 128.92,-209.41 122.92,-209.41" fill="#c8f0dc" stroke="#1cac78" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="72" xml:space="preserve" y="-194.39">Corollary 3</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="72" xml:space="preserve" y="-181.64">The effective shift order</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="72" xml:space="preserve" y="-168.89">and closure class survive</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="72" xml:space="preserve" y="-156.14">reduction</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="72" xml:space="preserve" y="-143.39">✅ Lean</text>
+</a>
+</g>
+</g>
+<!-- prop:ram&#45;&gt;cor:radclass -->
+<g class="edge" id="edge2">
+<title>prop:ram-&gt;cor:radclass</title>
+<path d="M141.94,-380.42C144.86,-374.2 147.44,-367.54 149,-360.99 160.95,-310.92 169.55,-292.36 149,-245.16 144.32,-234.41 137.15,-224.55 129.02,-215.8" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="130.98,-214.3 124.33,-211.01 127.48,-217.73 130.98,-214.3" stroke="#9aa8b5"></polygon>
+</g>
+<!-- thm:rad&#45;&gt;cor:radclass -->
+<g class="edge" id="edge3">
+<title>thm:rad-&gt;cor:radclass</title>
+<path d="M72,-255.33C72,-243.75 72,-230.59 72,-218.27" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="74.45,-218.41 72,-211.41 69.55,-218.41 74.45,-218.41" stroke="#9aa8b5"></polygon>
+</g>
+<!-- cor:odd -->
+<g class="node" id="node4">
+<title>cor:odd</title>
+<g id="a_node4"><a target="_top" xlink:href="index.html#cor:odd" xlink:title="Theorem 4: First return in the odd and both even branches">
+<path d="M534.68,-444.94C534.68,-444.94 425.32,-444.94 425.32,-444.94 419.32,-444.94 413.32,-438.94 413.32,-432.94 413.32,-432.94 413.32,-389.86 413.32,-389.86 413.32,-383.86 419.32,-377.86 425.32,-377.86 425.32,-377.86 534.68,-377.86 534.68,-377.86 540.68,-377.86 546.68,-383.86 546.68,-389.86 546.68,-389.86 546.68,-432.94 546.68,-432.94 546.68,-438.94 540.68,-444.94 534.68,-444.94" fill="#c8f0dc" stroke="#1cac78" stroke-width="2.6"></path>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="480" xml:space="preserve" y="-428.5">Theorem 4</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="480" xml:space="preserve" y="-414.25">First return in the odd</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="480" xml:space="preserve" y="-400">and both even branches</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="480" xml:space="preserve" y="-385.75">✅ Lean</text>
+</a>
+</g>
+</g>
+<!-- thm:six -->
+<g class="node" id="node6">
+<title>thm:six</title>
+<g id="a_node6"><a target="_top" xlink:href="index.html#thm:six" xlink:title="Theorem 6: Uniform first-return formula in length six">
+<path d="M676.55,-206.03C676.55,-206.03 581.45,-206.03 581.45,-206.03 575.45,-206.03 569.45,-200.03 569.45,-194.03 569.45,-194.03 569.45,-150.95 569.45,-150.95 569.45,-144.95 575.45,-138.95 581.45,-138.95 581.45,-138.95 676.55,-138.95 676.55,-138.95 682.55,-138.95 688.55,-144.95 688.55,-150.95 688.55,-150.95 688.55,-194.03 688.55,-194.03 688.55,-200.03 682.55,-206.03 676.55,-206.03" fill="#c8f0dc" stroke="#1cac78" stroke-width="2.6"></path>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="629" xml:space="preserve" y="-189.59">Theorem 6</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="629" xml:space="preserve" y="-175.34">Uniform first-return</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="629" xml:space="preserve" y="-161.09">formula in length six</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="629" xml:space="preserve" y="-146.84">✅ Lean</text>
+</a>
+</g>
+</g>
+<!-- cor:odd&#45;&gt;thm:six -->
+<g class="edge" id="edge4">
+<title>cor:odd-&gt;thm:six</title>
+<path d="M499.01,-376.6C501.77,-371.41 504.51,-366.09 507,-360.99 531.58,-310.59 525.45,-291.51 557,-245.16 564.64,-233.93 574.2,-222.97 583.84,-213.14" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="585.53,-214.92 588.76,-208.24 582.07,-211.44 585.53,-214.92" stroke="#9aa8b5"></polygon>
+</g>
+<!-- cor:small&#45;density -->
+<g class="node" id="node11">
+<title>cor:small-density</title>
+<g id="a_node11"><a target="_top" xlink:href="index.html#cor:small-density" xlink:title="Corollary 11: Known order densities recover lengths three and four">
+<path d="M481.05,-326.99C481.05,-326.99 376.95,-326.99 376.95,-326.99 370.95,-326.99 364.95,-320.99 364.95,-314.99 364.95,-314.99 364.95,-265.16 364.95,-265.16 364.95,-259.16 370.95,-253.16 376.95,-253.16 376.95,-253.16 481.05,-253.16 481.05,-253.16 487.05,-253.16 493.05,-259.16 493.05,-265.16 493.05,-265.16 493.05,-314.99 493.05,-314.99 493.05,-320.99 487.05,-326.99 481.05,-326.99" fill="#c8f0dc" stroke="#1cac78" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="429" xml:space="preserve" y="-311.97">Corollary 11</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="429" xml:space="preserve" y="-299.22">Known order densities</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="429" xml:space="preserve" y="-286.47">recover lengths three and</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="429" xml:space="preserve" y="-273.72">four</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="429" xml:space="preserve" y="-260.97">✅ Lean</text>
+</a>
+</g>
+</g>
+<!-- cor:odd&#45;&gt;cor:small&#45;density -->
+<g class="edge" id="edge9">
+<title>cor:odd-&gt;cor:small-density</title>
+<path d="M465.66,-376.85C460.09,-363.82 453.64,-348.72 447.71,-334.86" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="450.08,-334.17 445.07,-328.69 445.57,-336.09 450.08,-334.17" stroke="#9aa8b5"></polygon>
+</g>
+<!-- lem:wpowers -->
+<g class="node" id="node5">
+<title>lem:wpowers</title>
+<g id="a_node5"><a target="_top" xlink:href="index.html#lem:wpowers" xlink:title="Lemma 5: Powers of the symmetric operator on the length-six factors">
+<path d="M688.55,-326.99C688.55,-326.99 581.45,-326.99 581.45,-326.99 575.45,-326.99 569.45,-320.99 569.45,-314.99 569.45,-314.99 569.45,-265.16 569.45,-265.16 569.45,-259.16 575.45,-253.16 581.45,-253.16 581.45,-253.16 688.55,-253.16 688.55,-253.16 694.55,-253.16 700.55,-259.16 700.55,-265.16 700.55,-265.16 700.55,-314.99 700.55,-314.99 700.55,-320.99 694.55,-326.99 688.55,-326.99" fill="#c8f0dc" stroke="#1cac78" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="635" xml:space="preserve" y="-311.97">Lemma 5</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="635" xml:space="preserve" y="-299.22">Powers of the symmetric</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="635" xml:space="preserve" y="-286.47">operator on the length-six</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="635" xml:space="preserve" y="-273.72">factors</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="635" xml:space="preserve" y="-260.97">✅ Lean</text>
+</a>
+</g>
+</g>
+<!-- lem:wpowers&#45;&gt;thm:six -->
+<g class="edge" id="edge5">
+<title>lem:wpowers-&gt;thm:six</title>
+<path d="M633.12,-252.82C632.5,-240.99 631.82,-227.75 631.18,-215.53" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="633.64,-215.63 630.83,-208.77 628.75,-215.89 633.64,-215.63" stroke="#9aa8b5"></polygon>
+</g>
+<!-- cor:sixsize -->
+<g class="node" id="node7">
+<title>cor:sixsize</title>
+<g id="a_node7"><a target="_top" xlink:href="index.html#cor:sixsize" xlink:title="Corollary 7: Exponent classes and distinct realized shifts in length six">
+<path d="M673.92,-85.58C673.92,-85.58 584.08,-85.58 584.08,-85.58 578.08,-85.58 572.08,-79.58 572.08,-73.58 572.08,-73.58 572.08,-23.75 572.08,-23.75 572.08,-17.75 578.08,-11.75 584.08,-11.75 584.08,-11.75 673.92,-11.75 673.92,-11.75 679.92,-11.75 685.92,-17.75 685.92,-23.75 685.92,-23.75 685.92,-73.58 685.92,-73.58 685.92,-79.58 679.92,-85.58 673.92,-85.58" fill="#c8f0dc" stroke="#1cac78" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="629" xml:space="preserve" y="-70.56">Corollary 7</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="629" xml:space="preserve" y="-57.81">Exponent classes and</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="629" xml:space="preserve" y="-45.06">distinct realized shifts</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="629" xml:space="preserve" y="-32.31">in length six</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="629" xml:space="preserve" y="-19.56">✅ Lean</text>
+</a>
+</g>
+</g>
+<!-- thm:six&#45;&gt;cor:sixsize -->
+<g class="edge" id="edge6">
+<title>thm:six-&gt;cor:sixsize</title>
+<path d="M629,-137.88C629,-124.46 629,-108.8 629,-94.44" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="631.45,-94.67 629,-87.67 626.55,-94.67 631.45,-94.67" stroke="#9aa8b5"></polygon>
+</g>
+<!-- thm:sixdensity -->
+<g class="node" id="node12">
+<title>thm:sixdensity</title>
+<g id="a_node12"><a target="_top" xlink:href="index.html#thm:sixdensity" xlink:title="Theorem 12: Exact strong, weak-only and absent densities in length six">
+<path d="M503.55,-89.33C503.55,-89.33 390.45,-89.33 390.45,-89.33 384.45,-89.33 378.45,-83.33 378.45,-77.33 378.45,-77.33 378.45,-20 378.45,-20 378.45,-14 384.45,-8 390.45,-8 390.45,-8 503.55,-8 503.55,-8 509.55,-8 515.55,-14 515.55,-20 515.55,-20 515.55,-77.33 515.55,-77.33 515.55,-83.33 509.55,-89.33 503.55,-89.33" fill="#c8f0dc" stroke="#1cac78" stroke-width="2.6"></path>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="447" xml:space="preserve" y="-72.89">Theorem 12</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="447" xml:space="preserve" y="-58.64">Exact strong, weak-only</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="447" xml:space="preserve" y="-44.39">and absent densities in</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="447" xml:space="preserve" y="-30.14">length six</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="447" xml:space="preserve" y="-15.89">✅ Lean</text>
+</a>
+</g>
+</g>
+<!-- thm:six&#45;&gt;thm:sixdensity -->
+<g class="edge" id="edge11">
+<title>thm:six-&gt;thm:sixdensity</title>
+<path d="M578.79,-137.88C559.04,-124.66 536.06,-109.28 514.87,-95.1" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="516.5,-93.24 509.32,-91.38 513.77,-97.31 516.5,-93.24" stroke="#9aa8b5"></polygon>
+</g>
+<!-- prop:phase -->
+<g class="node" id="node8">
+<title>prop:phase</title>
+<g id="a_node8"><a target="_top" xlink:href="index.html#prop:phase" xlink:title="Proposition 8: A single phase decides prime closure across factors">
+<path d="M328.43,-330.74C328.43,-330.74 223.57,-330.74 223.57,-330.74 217.57,-330.74 211.57,-324.74 211.57,-318.74 211.57,-318.74 211.57,-261.4 211.57,-261.4 211.57,-255.4 217.57,-249.4 223.57,-249.4 223.57,-249.4 328.43,-249.4 328.43,-249.4 334.43,-249.4 340.43,-255.4 340.43,-261.4 340.43,-261.4 340.43,-318.74 340.43,-318.74 340.43,-324.74 334.43,-330.74 328.43,-330.74" fill="#c8f0dc" stroke="#1cac78" stroke-width="2.6"></path>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="276" xml:space="preserve" y="-314.3">Proposition 8</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="276" xml:space="preserve" y="-300.05">A single phase decides</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="276" xml:space="preserve" y="-285.8">prime closure across</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="276" xml:space="preserve" y="-271.55">factors</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="276" xml:space="preserve" y="-257.3">✅ Lean</text>
+</a>
+</g>
+</g>
+<!-- prop:ratios -->
+<g class="node" id="node9">
+<title>prop:ratios</title>
+<g id="a_node9"><a target="_top" xlink:href="index.html#prop:ratios" xlink:title="Proposition 9: Cyclotomic quotients give the size and time of the first return">
+<path d="M332.3,-209.41C332.3,-209.41 223.7,-209.41 223.7,-209.41 217.7,-209.41 211.7,-203.41 211.7,-197.41 211.7,-197.41 211.7,-147.58 211.7,-147.58 211.7,-141.58 217.7,-135.58 223.7,-135.58 223.7,-135.58 332.3,-135.58 332.3,-135.58 338.3,-135.58 344.3,-141.58 344.3,-147.58 344.3,-147.58 344.3,-197.41 344.3,-197.41 344.3,-203.41 338.3,-209.41 332.3,-209.41" fill="#c8f0dc" stroke="#1cac78" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="278" xml:space="preserve" y="-194.39">Proposition 9</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="278" xml:space="preserve" y="-181.64">Cyclotomic quotients give</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="278" xml:space="preserve" y="-168.89">the size and time of the</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="278" xml:space="preserve" y="-156.14">first return</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="278" xml:space="preserve" y="-143.39">✅ Lean</text>
+</a>
+</g>
+</g>
+<!-- prop:phase&#45;&gt;prop:ratios -->
+<g class="edge" id="edge7">
+<title>prop:phase-&gt;prop:ratios</title>
+<path d="M276.71,-248.33C276.88,-238.48 277.06,-227.9 277.23,-217.89" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="279.67,-218.2 277.34,-211.16 274.78,-218.12 279.67,-218.2" stroke="#9aa8b5"></polygon>
+</g>
+<!-- thm:density -->
+<g class="node" id="node10">
+<title>thm:density</title>
+<g id="a_node10"><a target="_top" xlink:href="index.html#thm:density" xlink:title="Theorem 10: Natural densities in arbitrary length">
+<path d="M475.18,-206.03C475.18,-206.03 386.83,-206.03 386.83,-206.03 380.83,-206.03 374.83,-200.03 374.83,-194.03 374.83,-194.03 374.83,-150.95 374.83,-150.95 374.83,-144.95 380.83,-138.95 386.83,-138.95 386.83,-138.95 475.18,-138.95 475.18,-138.95 481.18,-138.95 487.18,-144.95 487.18,-150.95 487.18,-150.95 487.18,-194.03 487.18,-194.03 487.18,-200.03 481.18,-206.03 475.18,-206.03" fill="#c8f0dc" stroke="#1cac78" stroke-width="2.6"></path>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="431" xml:space="preserve" y="-189.59">Theorem 10</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="431" xml:space="preserve" y="-175.34">Natural densities in</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="431" xml:space="preserve" y="-161.09">arbitrary length</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="431" xml:space="preserve" y="-146.84">✅ Lean</text>
+</a>
+</g>
+</g>
+<!-- prop:phase&#45;&gt;thm:density -->
+<g class="edge" id="edge8">
+<title>prop:phase-&gt;thm:density</title>
+<path d="M330.65,-248.33C346.43,-236.55 363.61,-223.75 379.22,-212.11" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="380.44,-214.26 384.59,-208.11 377.51,-210.33 380.44,-214.26" stroke="#9aa8b5"></polygon>
+</g>
+<!-- thm:density&#45;&gt;thm:sixdensity -->
+<g class="edge" id="edge10">
+<title>thm:density-&gt;thm:sixdensity</title>
+<path d="M435.41,-137.88C437.01,-125.75 438.84,-111.8 440.57,-98.62" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="442.95,-99.3 441.43,-92.04 438.09,-98.66 442.95,-99.3" stroke="#9aa8b5"></polygon>
+</g>
+<!-- prop:spec -->
+<g class="node" id="node13">
+<title>prop:spec</title>
+<g id="a_node13"><a target="_top" xlink:href="index.html#prop:spec" xlink:title="Proposition 13: Tuple annihilators determine period and shifts">
+<path d="M834.68,-452.07C834.68,-452.07 737.33,-452.07 737.33,-452.07 731.33,-452.07 725.33,-446.07 725.33,-440.07 725.33,-440.07 725.33,-382.73 725.33,-382.73 725.33,-376.73 731.33,-370.73 737.33,-370.73 737.33,-370.73 834.68,-370.73 834.68,-370.73 840.68,-370.73 846.68,-376.73 846.68,-382.73 846.68,-382.73 846.68,-440.07 846.68,-440.07 846.68,-446.07 840.68,-452.07 834.68,-452.07" fill="#c8f0dc" stroke="#1cac78" stroke-width="2.6"></path>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="786" xml:space="preserve" y="-435.62">Proposition 13</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="786" xml:space="preserve" y="-421.38">Tuple annihilators</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="786" xml:space="preserve" y="-407.12">determine period and</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="786" xml:space="preserve" y="-392.88">shifts</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="786" xml:space="preserve" y="-378.62">✅ Lean</text>
+</a>
+</g>
+</g>
+<!-- thm:transient -->
+<g class="node" id="node15">
+<title>thm:transient</title>
+<g id="a_node15"><a target="_top" xlink:href="index.html#thm:transient" xlink:title="Theorem 15: Joint spectrum of transient lengths and eventual periods">
+<path d="M904.3,-326.99C904.3,-326.99 819.7,-326.99 819.7,-326.99 813.7,-326.99 807.7,-320.99 807.7,-314.99 807.7,-314.99 807.7,-265.16 807.7,-265.16 807.7,-259.16 813.7,-253.16 819.7,-253.16 819.7,-253.16 904.3,-253.16 904.3,-253.16 910.3,-253.16 916.3,-259.16 916.3,-265.16 916.3,-265.16 916.3,-314.99 916.3,-314.99 916.3,-320.99 910.3,-326.99 904.3,-326.99" fill="#c8f0dc" stroke="#1cac78" stroke-width="1.2"></path>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="862" xml:space="preserve" y="-311.97">Theorem 15</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="862" xml:space="preserve" y="-299.22">Joint spectrum of</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="862" xml:space="preserve" y="-286.47">transient lengths and</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="862" xml:space="preserve" y="-273.72">eventual periods</text>
+<text font-family="Times New Roman,serif" font-size="10.50" text-anchor="middle" x="862" xml:space="preserve" y="-260.97">✅ Lean</text>
+</a>
+</g>
+</g>
+<!-- prop:spec&#45;&gt;thm:transient -->
+<g class="edge" id="edge12">
+<title>prop:spec-&gt;thm:transient</title>
+<path d="M811.94,-369.67C819.21,-358.27 827.13,-345.83 834.48,-334.29" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="836.47,-335.73 838.16,-328.51 832.33,-333.1 836.47,-335.73" stroke="#9aa8b5"></polygon>
+</g>
+<!-- thm:joint -->
+<g class="node" id="node14">
+<title>thm:joint</title>
+<g id="a_node14"><a target="_top" xlink:href="index.html#thm:joint" xlink:title="Theorem 14: Smith invariants count joint time-shift relations">
+<path d="M992.3,-444.94C992.3,-444.94 883.7,-444.94 883.7,-444.94 877.7,-444.94 871.7,-438.94 871.7,-432.94 871.7,-432.94 871.7,-389.86 871.7,-389.86 871.7,-383.86 877.7,-377.86 883.7,-377.86 883.7,-377.86 992.3,-377.86 992.3,-377.86 998.3,-377.86 1004.3,-383.86 1004.3,-389.86 1004.3,-389.86 1004.3,-432.94 1004.3,-432.94 1004.3,-438.94 998.3,-444.94 992.3,-444.94" fill="#c8f0dc" stroke="#1cac78" stroke-width="2.6"></path>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="938" xml:space="preserve" y="-428.5">Theorem 14</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="938" xml:space="preserve" y="-414.25">Smith invariants count</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="938" xml:space="preserve" y="-400">joint time-shift relations</text>
+<text font-family="Times New Roman,serif" font-size="12.00" text-anchor="middle" x="938" xml:space="preserve" y="-385.75">✅ Lean</text>
+</a>
+</g>
+</g>
+<!-- thm:joint&#45;&gt;thm:transient -->
+<g class="edge" id="edge13">
+<title>thm:joint-&gt;thm:transient</title>
+<path d="M916.63,-376.85C908.25,-363.7 898.54,-348.44 889.64,-334.47" fill="none" stroke="#9aa8b5"></path>
+<polygon fill="#9aa8b5" points="891.71,-333.16 885.88,-328.58 887.58,-335.8 891.71,-333.16" stroke="#9aa8b5"></polygon>
+</g>
+</g>
+</svg>
+</div></section><section class="pc-pane" id="pane-results"><p>🚀 <b>Start here:</b> <a href="index.html#thm:rad"><b>Theorem 2</b></a>: Realized shifts depend only on the radical.</p><p><b>Main results:</b></p><ul><li><a href="index.html#thm:rad"><b>Theorem 2</b></a>: Realized shifts depend only on the radical</li><li><a href="index.html#cor:odd"><b>Theorem 4</b></a>: First return in the odd and both even branches</li><li><a href="index.html#thm:six"><b>Theorem 6</b></a>: Uniform first-return formula in length six</li><li><a href="index.html#prop:phase"><b>Proposition 8</b></a>: A single phase decides prime closure across factors</li><li><a href="index.html#thm:density"><b>Theorem 10</b></a>: Natural densities in arbitrary length</li><li><a href="index.html#thm:sixdensity"><b>Theorem 12</b></a>: Exact strong, weak-only and absent densities in length six</li><li><a href="index.html#prop:spec"><b>Proposition 13</b></a>: Tuple annihilators determine period and shifts</li><li><a href="index.html#thm:joint"><b>Theorem 14</b></a>: Smith invariants count joint time-shift relations</li></ul></section></div></div></div>
+<script>
+(function(){
+  var panes = [].slice.call(document.querySelectorAll('section.pc-pane')), box = document.querySelector('.pc-panel');
+  if (!panes.length || !box) return;
+  function mark(p){
+    document.querySelectorAll('nav.pc-toc li').forEach(function(li){
+      li.classList.toggle('on', li.querySelector('a').getAttribute('href') === '#' + p.id.slice(5));
+    });
+  }
+  function go(h){
+    var p = document.getElementById('pane-' + h);
+    if (!p) { box.scrollTop = 0; mark(panes[0]); return; }
+    p.scrollIntoView({block: 'start'});
+    mark(p);
+  }
+  box.addEventListener('scroll', function(){
+    var top = box.getBoundingClientRect().top + 90, cur = panes[0];
+    panes.forEach(function(p){ if (p.getBoundingClientRect().top <= top) cur = p; });
+    mark(cur);
+  }, {passive: true});
+  window.addEventListener('hashchange', function(){ go(location.hash.slice(1)); });
+  document.addEventListener('click', function(ev){  // same hash again: no hashchange
+    var a = ev.target.closest && ev.target.closest('nav.pc-toc a');
+    if (a && a.getAttribute('href') === location.hash) { ev.preventDefault(); go(location.hash.slice(1)); }
+  });
+  if (!new URLSearchParams(location.search).get('n')) go(location.hash.slice(1));  // ?n= : maphere places the view
+  else mark(panes[0]);
+})();
+</script>
+<script defer="" src="../../lemmario-assets/mapzoom.js"></script>
+<script data-lm="lm-maphere" src="../../lemmario-assets/lm-maphere.js"></script>
+<script id="lm-tooltips">
+(function(){
+  var RULES = [["a[href$=\"index.html\"]:not([href*=\"#\"])", "The blueprint: every statement of the paper, with its proof"], ["a[href$=\"mapa.html\"]", "The whole paper on one page: main results, tools and what they serve"], ["a[href$=\"pdf.html\"]", "The paper itself, as a PDF (English or Español)"], ["a[href$=\"dep_graph_document.html\"]", "The graph of all the statements and their dependencies"], ["a[download]", "Download the PDF of the paper"], ["a.libbtn", "All the papers: the library of blueprints"], ["button[data-v=\"paper\"]", "Statements and proofs, as in the paper"], ["button[data-v=\"explore\"]", "Adds explanations, figures, other mathematical languages and labs"], ["a[href$=\"completo/index.html\"], a.lm-completo", "The whole paper: every section, its prose and every statement"], ["a[href$=\"../index.html\"]", "Back to the blueprint (the statements and how they depend on each other)"], ["a[href$=\"tour.html\"]", "The paper in five short screens: the result, in words, how it is proved, what is checked, where to try it"], ["a[href$=\"referee.html\"]", "What a referee has to check by hand: every statement with what supports it"], ["#showmore-minus", "Fold every block of the page (proofs, evidence, figures)"], ["#showmore-plus", "Unfold every block of the page"], ["nav.prev_up_next a", "Back to the start of the blueprint"], ["a.icon:has(svg.icon-cogs)", "Go to the proof"], ["button.modal:has(svg.icon-mindmap)", "Its dependencies: what this statement uses and where it is used"], [".closebtn, .dep-closebtn", "Close"], ["a.icon", "Link to this statement"], ["nav.toc a, nav.pc-toc a", "Read this part of the paper"], ["button.modal.lean", "The parts of this statement checked in Lean, with the code"], [".lean_decl, a.lean_decl", "Open the Lean code of this declaration"], ["a.bib-search", "Search for this reference online"], ["summary", null], ["button.lm-run", "Run the computation with these values"], [".lm-ex button", "Fill in this example and run it"], ["button.lm-goto", "Go to the figure, drawn with these values"], ["button.lm-figlink", "Open the lab of this figure: your own values and the exact results"], ["button.lm-figtoggle", "Show or hide the static figure of the paper"], [".lv-tabs button", "Show this panel of the figure"], [".lv-bar input, .l3-bar input", "Move the slider: the figure follows"], ["a.lm-tourbtn", "A guided tour of this page"], ["a[href*=\"doi.org\"], a[href^=\"doi:\"]", "Open the reference (DOI)"], ["a[href*=\"arxiv.org\"]", "Open the reference on arXiv"], ["a.show", "Show this on the page"]], SUMMARY = [["🛡️", "What was checked besides the written proof, and how far"], ["🖼️", "Show the figure"], ["🧪", "Open the lab: run the computation in your browser"], ["📐", "The definitions this statement uses, copied from the paper"], ["🗺️", "The map of the results"], ["🔎", "Show more"]], NAMES = {"prop:ram": "Proposition 1", "thm:rad": "Theorem 2", "cor:radclass": "Corollary 3", "cor:odd": "Theorem 4", "lem:wpowers": "Lemma 5", "thm:six": "Theorem 6", "cor:sixsize": "Corollary 7", "prop:phase": "Proposition 8", "prop:ratios": "Proposition 9", "thm:density": "Theorem 10", "cor:small-density": "Corollary 11", "thm:sixdensity": "Theorem 12", "prop:spec": "Proposition 13", "thm:joint": "Theorem 14", "thm:transient": "Theorem 15"};
+  function label(a){
+    var h = a.getAttribute('href') || '';
+    var k = h.indexOf('#'); if (k < 0) return null;
+    var id = decodeURIComponent(h.slice(k + 1).split('&')[0]);
+    if (NAMES[id]) return NAMES[id];
+    if (h.charAt(0) !== '#') return null;
+    var t = document.getElementById(id);  // a citation: its entry in the bibliography
+    if (t && /bib|ref/i.test((t.className || '') + ' ' + (t.parentElement && t.parentElement.className || ''))) {
+      var s = (t.closest('li, dd, p') || t).textContent.replace(/\s+/g, ' ').trim();
+      return s.length > 180 ? s.slice(0, 177) + '…' : s;
+    }
+    return null;
+  }
+  function apply(){
+    RULES.forEach(function (r) {
+      if (!r[1]) return;
+      document.querySelectorAll(r[0]).forEach(function (e) { if (!e.getAttribute('title')) e.setAttribute('title', r[1]); });
+    });
+    document.querySelectorAll('summary').forEach(function (e) {
+      if (e.getAttribute('title')) return;
+      var t = e.textContent.trim();
+      for (var i = 0; i < SUMMARY.length; i++) if (t.indexOf(SUMMARY[i][0]) === 0) { e.setAttribute('title', SUMMARY[i][1]); return; }
+    });
+    document.querySelectorAll('a[href*="#"]').forEach(function (a) {
+      if (a.getAttribute('title') || a.closest('svg')) return;
+      var t = label(a); if (t) a.setAttribute('title', t);
+    });
+  }
+  function start(){
+    apply();
+    var due = null;
+    // 24-nov: los cambios DENTRO de una figura viva (3D, niveles, svg, canvas) no cuentan: una figura que se repinta en
+    // cada fotograma relanzaba apply() sobre toda la página cada 300 ms (dilogarithm-clock: Chrome sin ventana no
+    // terminaba nunca y el navegador gastaba CPU sin parar)
+    var FIG = '.l3, .lv, .lm-3d, svg, canvas';
+    new MutationObserver(function (records) {
+      var fuera = records.some(function (r) {
+        var t = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+        return !(t && t.closest && t.closest(FIG));
+      });
+      if (fuera && due === null) due = setTimeout(function () { due = null; apply(); }, 300);
+    }).observe(document.body, {childList: true, subtree: true});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<script data-lm="lm-notranslate" src="../../lemmario-assets/lm-notranslate.js"></script>
+<script data-lm="lm-print-js" src="../../lemmario-assets/lm-print-js.js"></script>
+</body></html>
