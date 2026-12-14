@@ -14,7 +14,7 @@ project:
 repository:
   substantive_formalization:
     id: https://github.com/karlesmarin/formalizations
-    revision: 091e31c6219986704c78d95cceb506b74bc352bd
+    revision: 41f329b8757e48c778a61ddf6579c97b4395e5ee
 sources:
 - title: Frobenius, Cyclic Shifts and the Arithmetic of H-Closed Ducci Sequences. Part I
   authors:
@@ -30,7 +30,7 @@ classification:
   arxiv: []
   msc2020: []
 status:
-  scope: '24 statements: 12 formalized whole, 1 in part (of 13 with a formal part); the rest by hand or by computation,
+  scope: '24 statements: 13 formalized whole, 3 in part (of 16 with a formal part); the rest by hand or by computation,
     as the blueprint says statement by statement'
   main_results:
   - declaration: DucciFormalPapers.evenPrimePowHClosed
@@ -91,6 +91,10 @@ status:
     file: ''
     system: Lean 4
     note: the whole statement
+  - declaration: DucciI.thm_four_full
+    file: ''
+    system: Lean 4
+    note: the whole statement
   - declaration: DucciRadical.realized
     file: ''
     system: Lean 4
@@ -120,12 +124,12 @@ status:
     system: Lean 4
     note: the whole statement
   counts:
-    formal: 10
-    part: 1
-    computation: 4
-    hand: 1
+    formal: 11
+    part: 3
+    computation: 2
+    hand: 0
     cited: 8
-    to_check: 6
+    to_check: 5
 automation:
   methods:
   - method: agent
@@ -137,7 +141,9 @@ automation:
     make the build fail).
 fidelity:
   divergences: 'Theorem 4: The tuple-level identity in length 4 for exactly two distinct primes congruent to minus
-    one modulo 4, both different from 3.'
+    one modulo 4, both different from 3.; Lemma 6: tuple form only: K = D^N(Z_m^n) with N = nΩ(m); the equality
+    with the ideal u^N R_m is not formalized; Corollary 8: tuple form only: the alternating-sum kernel, D(Z_{p^l}^n)
+    = K, D bijective on K and |K| = p^{l(n−1)}; the ring clauses K = 0×S ≅ S and «D acts as u» are not formalized'
 review:
   status: self-assessed
   reviewers: []
@@ -181,12 +187,17 @@ alignment:
     status: proved
     lean: DucciI.formula_ii_false_4_12
   - source: Lemma 6
-    status: not-formalized
+    status: 'other: partly formalized'
+    lean: DucciI.lem_stable_group
+    note: 'tuple form only: K = D^N(Z_m^n) with N = nΩ(m); the equality with the ideal u^N R_m is not formalized'
   - source: Lemma 7
     status: literature-dependency
     lean: DucciI.lem_basic
   - source: Corollary 8
-    status: not-formalized
+    status: 'other: partly formalized'
+    lean: DucciI.cor_K
+    note: 'tuple form only: the alternating-sum kernel, D(Z_{p^l}^n) = K, D bijective on K and |K| = p^{l(n−1)};
+      the ring clauses K = 0×S ≅ S and «D acts as u» are not formalized'
   - source: Lemma 9
     status: literature-dependency
     lean: DucciHClosed.liftStep
@@ -206,7 +217,8 @@ alignment:
     status: proved
     lean: DucciI.prop_crit_least
   - source: Theorem 14
-    status: not-formalized
+    status: proved
+    lean: DucciI.thm_four_full
   - source: Proposition 15
     status: proved
     lean: DucciRadical.realized
