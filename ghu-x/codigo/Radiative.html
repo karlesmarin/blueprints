@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Radiative.lean · GHU X · Blueprint</title><meta name="author" content="Carles Marín"><meta name="description" content="Five-site inverse seesaw. 54 results with proofs, a dependency map and formal verification scope."><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles/theme-blue.css"><link rel="stylesheet" href="../styles/classic.css"><link rel="stylesheet" href="../styles/ghu.css"><script defer src="../js/lector.js"></script></head>
+<body class="wide secondary" data-screen="codigo/Radiative"><a href="#main" class="skip">Skip to content</a><header><button id="toc-toggle" aria-controls="contents" aria-expanded="false" aria-label="Show or hide contents">☰</button><h1 id="doc_title"><a href="../index.html"><span class="pc-emoji"><svg class="pc-bp" viewBox="0 0 32 32" width="1.15em" height="1.15em" role="img" aria-label="blueprint"><defs><linearGradient id="pc-bp-sheet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a7fd0"/><stop offset="1" stop-color="#123f7a"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="4" fill="url(#pc-bp-sheet)" stroke="#0d2f5c" stroke-width="1"/><path d="M4.5 2.2H27.5" stroke="#ffffff" stroke-opacity=".45" stroke-width="1" stroke-linecap="round"/><path d="M5 9H27M5 16H27M5 23H27M9 5V27M16 5V27M23 5V27" stroke="#ffffff" stroke-opacity=".16" stroke-width=".7"/><g transform="translate(2.5 1.1)" fill="none" stroke="#08264d" stroke-opacity=".75" stroke-width="1.5" stroke-linejoin="round"><path d="M16.00 15.91L16.78 17.30L15.86 18.11L14.57 17.18L13.41 17.73L13.30 19.32L12.10 19.51L11.51 18.03L10.24 17.86L9.29 19.15L8.17 18.65L8.48 17.09L7.50 16.26L6.01 16.83L5.34 15.81L6.44 14.66L6.07 13.43L4.50 13.10L4.49 11.88L6.04 11.51L6.39 10.27L5.25 9.15L5.90 8.12L7.40 8.65L8.36 7.79L8.02 6.24L9.12 5.72L10.10 6.97L11.37 6.77L11.92 5.28L13.13 5.44L13.27 7.02L14.45 7.54L15.72 6.58L16.65 7.37L15.91 8.78L16.62 9.85L18.21 9.73L18.57 10.90L17.18 11.69L17.20 12.97L18.61 13.73L18.28 14.90L16.68 14.82Z"/><path d="M17.31 16.96L16.07 15.97L16.77 14.85L18.21 15.53L19.21 15.00L19.45 13.43L20.77 13.47L20.90 15.06L21.86 15.66L23.34 15.08L23.96 16.25L22.65 17.15L22.61 18.29L23.86 19.28L23.15 20.40L21.72 19.72L20.71 20.25L20.48 21.82L19.15 21.78L19.03 20.19L18.07 19.59L16.58 20.17L15.96 19.00L17.27 18.10Z"/><circle cx="11.60" cy="12.40" r="1.90"/><circle cx="19.96" cy="17.63" r="1.10"/></g><g transform="translate(1.7 0)" fill="#ffffff" fill-opacity=".14" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"><path d="M16.00 15.91L16.78 17.30L15.86 18.11L14.57 17.18L13.41 17.73L13.30 19.32L12.10 19.51L11.51 18.03L10.24 17.86L9.29 19.15L8.17 18.65L8.48 17.09L7.50 16.26L6.01 16.83L5.34 15.81L6.44 14.66L6.07 13.43L4.50 13.10L4.49 11.88L6.04 11.51L6.39 10.27L5.25 9.15L5.90 8.12L7.40 8.65L8.36 7.79L8.02 6.24L9.12 5.72L10.10 6.97L11.37 6.77L11.92 5.28L13.13 5.44L13.27 7.02L14.45 7.54L15.72 6.58L16.65 7.37L15.91 8.78L16.62 9.85L18.21 9.73L18.57 10.90L17.18 11.69L17.20 12.97L18.61 13.73L18.28 14.90L16.68 14.82Z"/><path d="M17.31 16.96L16.07 15.97L16.77 14.85L18.21 15.53L19.21 15.00L19.45 13.43L20.77 13.47L20.90 15.06L21.86 15.66L23.34 15.08L23.96 16.25L22.65 17.15L22.61 18.29L23.86 19.28L23.15 20.40L21.72 19.72L20.71 20.25L20.48 21.82L19.15 21.78L19.03 20.19L18.07 19.59L16.58 20.17L15.96 19.00L17.27 18.10Z"/><circle cx="11.60" cy="12.40" r="1.90"/><circle cx="19.96" cy="17.63" r="1.10"/></g><path d="M8.6 27.2H23.4M8.6 25.9V28.5M23.4 25.9V28.5" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round"/></svg></span> Blueprint</a></h1><nav class="pc-opts" aria-label="Views"><a href="../index.html"><span aria-hidden="true">📘</span> Results</a><a href="../completo/index.html"><span aria-hidden="true">📖</span> Complete</a><a href="../tour.html"><span aria-hidden="true">🧭</span> Tour</a><a href="../guide.html"><span aria-hidden="true">▦</span> In 5</a><a href="../mapa.html"><span aria-hidden="true">🗺️</span> Map</a><a href="../pdf.html"><span aria-hidden="true">📕</span> PDF</a><a href="../dep_graph_document.html"><span aria-hidden="true">∿</span> Graph</a><a href="../referee.html"><span aria-hidden="true">🔎</span> Referee</a><a href="../lab/ghu-x-3d.html?lang=en" class="nav-lab"><span aria-hidden="true">◇</span> Lab 3D</a><a href="../como.html"><span aria-hidden="true">?</span> Help</a></nav></header>
+<div class="wrapper"><nav class="toc" id="contents" aria-label="Contents"><ul class="sub-toc-0"><li><a href="../index.html#top">At a glance</a></li><li><a href="../completo/1.html#sec:intro">1 What the spectrum leaves open</a></li><li><a href="../completo/2.html#sec:modelo">2 The ring, the two sites and the measured data</a></li><li><a href="../completo/3.html#sec:levi">3 A condition for a gauge–Higgs origin</a><button type="button" aria-expanded="false" aria-label="Results in section 3" aria-controls="toc-3">▶</button><ul id="toc-3" hidden><li><a href="../index.html#th:levi">Theorem 1 · The smallest SU(4) multiplet</a></li><li><a href="../index.html#pr:defecto">Proposition 1 · The cost of changing the couplings</a></li><li><a href="../index.html#cor:defectogeneral">Corollary 1 · A bound for mixed representations</a></li></ul></li><li><a href="../completo/4.html#sec:bordes">4 Which spectra and projections do the boundaries allow?</a><button type="button" aria-expanded="false" aria-label="Results in section 4" aria-controls="toc-4">▶</button><ul id="toc-4" hidden><li><a href="../index.html#th:triangulos">Theorem 2 · Triangle sums of weights</a></li><li><a href="../index.html#cor:socios">Corollary 2 · Partners required by the X charge</a></li><li><a href="../index.html#th:restoX">Theorem 3 · The residual order must divide six</a></li><li><a href="../index.html#pr:lineas">Proposition 2 · Allowed lines at the boundaries</a></li><li><a href="../index.html#th:pendientes">Theorem 4 · A discrete determinant law</a></li><li><a href="../index.html#th:tresramas">Theorem 5 · Local spectra of three families</a></li></ul></li><li><a href="../completo/5.html#sec:exacta">5 Inverting the thirteen masses</a><button type="button" aria-expanded="false" aria-label="Results in section 5" aria-controls="toc-5">▶</button><ul id="toc-5" hidden><li><a href="../index.html#th:exacto">Theorem 6 · Thirteen masses fix seven parameters</a></li><li><a href="../index.html#th:condicion">Theorem 7 · Cubic loss of stability</a></li><li><a href="../index.html#pr:positiva">Proposition 3 · Positive mixing and linear loss</a></li></ul></li><li><a href="../completo/6.html#sec:ondas">6 What an active current adds</a><button type="button" aria-expanded="false" aria-label="Results in section 6" aria-controls="toc-6">▶</button><ul id="toc-6" hidden><li><a href="../index.html#th:peso">Theorem 8 · What a residue adds</a></li><li><a href="../index.html#th:siete">Theorem 9 · Seven continuous data suffice</a></li><li><a href="../index.html#th:activa">Theorem 10 · Eight moments of one current</a></li><li><a href="../index.html#th:sonda">Theorem 11 · A readout at another site</a></li><li><a href="../index.html#co:seis">Corollary 3 · Six or seven moments on the faces</a></li><li><a href="../index.html#th:muestras">Theorem 12 · Eight high-transfer windows</a></li></ul></li><li><a href="../completo/7.html#sec:menores">7 Which zeros depend only on the conserving sector?</a><button type="button" aria-expanded="false" aria-label="Results in section 7" aria-controls="toc-7">▶</button><ul id="toc-7" hidden><li><a href="../index.html#th:menores">Theorem 13 · Rank at fixed transfer</a></li><li><a href="../index.html#co:puertos">Corollary 4 · The location of the channels</a></li><li><a href="../index.html#th:sector">Theorem 14 · The universal half-plane criterion</a></li><li><a href="../index.html#co:rango">Corollary 5 · Integrated rank and observability</a></li><li><a href="../index.html#lem:monotono">Lemma 1 · A response rising from zero to one</a></li><li><a href="../index.html#co:dosmodulos">Corollary 6 · Two moduli fix the coupling</a></li><li><a href="../index.html#th:relativa">Theorem 15 · Two windows without gain calibration</a></li></ul></li><li><a href="../completo/8.html#sec:interna">8 A Majorana phase visible in the masses</a><button type="button" aria-expanded="false" aria-label="Results in section 8" aria-controls="toc-8">▶</button><ul id="toc-8" hidden><li><a href="../index.html#pr:camino">Proposition 4 · First path sensitive to phase</a></li><li><a href="../index.html#co:tres">Corollary 7 · Three data with known geometry</a></li><li><a href="../index.html#th:direcciones">Theorem 16 · When orientation is recoverable</a></li><li><a href="../index.html#co:vuelta">Corollary 8 · Ring twist and internal phase</a></li><li><a href="../index.html#co:sondacompleja">Corollary 9 · Complex reconstruction from ten data</a></li><li><a href="../index.html#th:interno">Theorem 17 · One or three positive roots</a></li></ul></li><li><a href="../completo/9.html#sec:toro">9 Two phases and a torus</a><button type="button" aria-expanded="false" aria-label="Results in section 9" aria-controls="toc-9">▶</button><ul id="toc-9" hidden><li><a href="../index.html#th:disjuntos">Theorem 18 · Disjoint zeros in three families</a></li><li><a href="../index.html#th:toro">Theorem 19 · Four intensities determine two phases</a></li><li><a href="../index.html#pr:lazo">Proposition 5 · A winding jump orients a loop</a></li><li><a href="../index.html#th:doslazos">Theorem 20 · Two loops at the benchmark</a></li></ul></li><li><a href="../completo/10.html#sec:colision">10 A uniform energy bound for the effective model</a><button type="button" aria-expanded="false" aria-label="Results in section 10" aria-controls="toc-10">▶</button><ul id="toc-10" hidden><li><a href="../index.html#th:envolvente">Theorem 21 · A uniform propagator bound</a></li><li><a href="../index.html#th:tasa">Theorem 22 · A bound at every energy</a></li></ul></li><li><a href="../completo/11.html#sec:secantes">11 Two flavours in finite angular windows</a><button type="button" aria-expanded="false" aria-label="Results in section 11" aria-controls="toc-11">▶</button><ul id="toc-11" hidden><li><a href="../index.html#th:secantes">Theorem 23 · Secants of the phase torus</a></li><li><a href="../index.html#th:tres-triangulos">Theorem 24 · Three triangles count ambiguities</a></li><li><a href="../index.html#pr:triples">Proposition 6 · One triple or several pairs</a></li><li><a href="../index.html#pr:holder">Proposition 7 · Cubic stability at the boundary</a></li><li><a href="../index.html#co:nulos-ventanas">Corollary 10 · When a component vanishes</a></li><li><a href="../index.html#pr:minimo-secantes">Proposition 8 · The two-flavour minimum</a></li><li><a href="../index.html#pr:ventanas-secantes">Proposition 9 · Angular acceptance transitions</a></li></ul></li><li><a href="../completo/12.html#sec:datos">12 What reaches the experiments</a><button type="button" aria-expanded="false" aria-label="Results in section 12" aria-controls="toc-12">▶</button><ul id="toc-12" hidden><li><a href="../index.html#pr:triW">Proposition 10 · A triangle for the W and Z currents</a></li><li><a href="../index.html#pr:dipolo">Proposition 11 · When the dipole vanishes</a></li><li><a href="../index.html#pr:radiativa">Proposition 12 · The one-loop cancellation curve</a></li><li><a href="../index.html#pr:solapamiento">Proposition 13 · A second interference maximum</a></li></ul></li><li><a href="../completo/13.html#sec:conclusiones">13 Conclusions and scope</a></li><li><a href="../completo/14.html#sec:abiertas">14 Open questions</a></li><li><a href="../completo/A.html#sec:separacion">A Uniform separation and mass ordering</a><button type="button" aria-expanded="false" aria-label="Results in section A" aria-controls="toc-A">▶</button><ul id="toc-A" hidden><li><a href="../index.html#lem:separacion">Lemma 2 · A gap between the six pairs</a></li><li><a href="../index.html#cor:estricta">Corollary 11 · Strict splittings and the light mass</a></li></ul></li><li><a href="../completo/B.html#app:entradas">B Three-family inputs and rounding</a></li><li><a href="../completo/C.html#app:peso">C Stability from active weights</a><button type="button" aria-expanded="false" aria-label="Results in section C" aria-controls="toc-C">▶</button><ul id="toc-C" hidden><li><a href="../index.html#lem:peso">Lemma 3 · One residue removes degeneracy</a></li></ul></li><li><a href="../completo/D.html#app:activa">D Visibility of all thirteen modes and stability without signs</a><button type="button" aria-expanded="false" aria-label="Results in section D" aria-controls="toc-D">▶</button><ul id="toc-D" hidden><li><a href="../index.html#lem:ciclico">Lemma 4 · All thirteen modes are visible</a></li></ul></li><li><a href="../completo/E.html#sec:pares">E Mathematical supplement on coincidences and entanglement</a><button type="button" aria-expanded="false" aria-label="Results in section E" aria-controls="toc-E">▶</button><ul id="toc-E" hidden><li><a href="../index.html#prop:testpar">Proposition 14 · An absolute entanglement test</a></li><li><a href="../index.html#prop:visibilidadpar">Proposition 15 · A separable imitation of visibility</a></li></ul></li><li><a href="../figuras.html">Figures · 19</a></li><li><a href="../tablas.html">Tables · 11</a></li><li><a href="../completo/bibliografia.html#sec:biblio">References · 169</a></li><li><a href="../licencias.html">Credits and licences</a></li></ul></nav><div class="content" id="scroller"><div class="content-wrapper"><main class="main-text" id="main" tabindex="-1">
+<section class="card" id="top"><div class="mast"><h1>Radiative.lean</h1></div><div class="actions"><a href="../referee.html#pr:radiativa">Proposition 12</a><a href="../licencias/lean.txt">Apache 2.0</a></div><p>Reading copy with original line numbers. Source comments retain their original language. The internal technical note is omitted. The digest covers the original UTF-8 file with LF line endings.</p><p><code>lean/GHUX/Radiative.lean · leanprover/lean4:v4.35.0</code></p><p><code>SHA-256 · cb1f32f133d318a4c153ca7dd3edbf80ff11b0de915774e81754ae5483c77f0f</code></p><div class="tab scroll"><table><thead><tr><th>Declaration</th><th>Line</th><th>Axioms</th></tr></thead><tbody><tr><td><a href="#L428"><code>GHUX.Radiative.axis_sign</code></a></td><td>L428</td><td><code>propext, Classical.choice, Quot.sound</code></td></tr><tr><td><a href="#L456"><code>GHUX.Radiative.axis_drop</code></a></td><td>L456</td><td><code>propext, Classical.choice, Quot.sound</code></td></tr><tr><td><a href="#L478"><code>GHUX.Radiative.unique_curve</code></a></td><td>L478</td><td><code>propext, Classical.choice, Quot.sound</code></td></tr></tbody></table></div></section><pre class="sourcecode"><code><span id="L1"><a href="#L1" aria-label="Line 1">1</a>/-
+</span><span id="L2"><a href="#L2" aria-label="Line 2">2</a>Copyright (c) 2026 Carles Marín. All rights reserved.
+</span><span id="L3"><a href="#L3" aria-label="Line 3">3</a>Released under Apache 2.0 license as described in the file LICENSE.
+</span><span id="L4"><a href="#L4" aria-label="Line 4">4</a>Authors: Carles Marín, (AI assistant)
+</span><span id="L5"><a href="#L5" aria-label="Line 5">5</a>-/
+</span><span id="L6"><a href="#L6" aria-label="Line 6">6</a>import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+</span><span id="L7"><a href="#L7" aria-label="Line 7">7</a>import Mathlib.Analysis.Calculus.Deriv.MeanValue
+</span><span id="L8"><a href="#L8" aria-label="Line 8">8</a>import Mathlib.Tactic.FieldSimp
+</span><span id="L9"><a href="#L9" aria-label="Line 9">9</a>import Mathlib.Tactic.Linarith
+</span><span id="L10"><a href="#L10" aria-label="Line 10">10</a>import Mathlib.Tactic.Ring
+</span><span id="L11"><a href="#L11" aria-label="Line 11">11</a>import Mathlib.Tactic.LinearCombination
+</span><span id="L12"><a href="#L12" aria-label="Line 12">12</a>import Mathlib.Data.Matrix.Basis
+</span><span id="L13"><a href="#L13" aria-label="Line 13">13</a>
+</span><span id="L14"><a href="#L14" aria-label="Line 14">14</a>/-!
+</span><span id="L15"><a href="#L15" aria-label="Line 15">15</a># Signo de la corrección por una fuente
+</span><span id="L16"><a href="#L16" aria-label="Line 16">16</a>
+</span><span id="L17"><a href="#L17" aria-label="Line 17">17</a>Obtiene el signo y la caída por unidad de inserción en una matriz bipartita.
+</span><span id="L18"><a href="#L18" aria-label="Line 18">18</a>La curva de ceros se deduce de hipótesis de signo y continuidad. Las cotas
+</span><span id="L19"><a href="#L19" aria-label="Line 19">19</a>numéricas de las derivadas se justifican por separado.
+</span><span id="L20"><a href="#L20" aria-label="Line 20">20</a>-/
+</span><span id="L21"><a href="#L21" aria-label="Line 21">21</a>
+</span><span id="L22"><a href="#L22" aria-label="Line 22">22</a>
+</span><span id="L23"><a href="#L23" aria-label="Line 23">23</a>
+</span><span id="L24"><a href="#L24" aria-label="Line 24">24</a>
+</span><span id="L25"><a href="#L25" aria-label="Line 25">25</a>
+</span><span id="L26"><a href="#L26" aria-label="Line 26">26</a>
+</span><span id="L27"><a href="#L27" aria-label="Line 27">27</a>
+</span><span id="L28"><a href="#L28" aria-label="Line 28">28</a>noncomputable section
+</span><span id="L29"><a href="#L29" aria-label="Line 29">29</a>
+</span><span id="L30"><a href="#L30" aria-label="Line 30">30</a>namespace GHUX.Radiative
+</span><span id="L31"><a href="#L31" aria-label="Line 31">31</a>
+</span><span id="L32"><a href="#L32" aria-label="Line 32">32</a>open Set Finset
+</span><span id="L33"><a href="#L33" aria-label="Line 33">33</a>
+</span><span id="L34"><a href="#L34" aria-label="Line 34">34</a>/-- Finite real signed spectrum seen by an active state. Only the vanishing
+</span><span id="L35"><a href="#L35" aria-label="Line 35">35</a>first moment is used. A zero eigenvalue is allowed. -/
+</span><span id="L36"><a href="#L36" aria-label="Line 36">36</a>structure Spectrum (ι : Type*) [Fintype ι] where
+</span><span id="L37"><a href="#L37" aria-label="Line 37">37</a>  mass : ι → ℝ
+</span><span id="L38"><a href="#L38" aria-label="Line 38">38</a>  weight : ι → ℝ
+</span><span id="L39"><a href="#L39" aria-label="Line 39">39</a>  balance : ∑ i, weight i * mass i = 0
+</span><span id="L40"><a href="#L40" aria-label="Line 40">40</a>
+</span><span id="L41"><a href="#L41" aria-label="Line 41">41</a>variable {ι : Type*} [Fintype ι]
+</span><span id="L42"><a href="#L42" aria-label="Line 42">42</a>
+</span><span id="L43"><a href="#L43" aria-label="Line 43">43</a>/-- Odd active propagator at positive squared Euclidean momentum. -/
+</span><span id="L44"><a href="#L44" aria-label="Line 44">44</a>def odd (p : Spectrum ι) (s : ℝ) : ℝ :=
+</span><span id="L45"><a href="#L45" aria-label="Line 45">45</a>  ∑ i, p.weight i * p.mass i / (s + p.mass i ^ 2)
+</span><span id="L46"><a href="#L46" aria-label="Line 46">46</a>
+</span><span id="L47"><a href="#L47" aria-label="Line 47">47</a>/-- The logarithmic kernel with its removable singularity filled in.
+</span><span id="L48"><a href="#L48" aria-label="Line 48">48</a>At zero mass only the product with the cubic factor is used. -/
+</span><span id="L49"><a href="#L49" aria-label="Line 49">49</a>def form (x y : ℝ) : ℝ := if x = y then 1 else Real.log (x / y) / (x / y - 1)
+</span><span id="L50"><a href="#L50" aria-label="Line 50">50</a>
+</span><span id="L51"><a href="#L51" aria-label="Line 51">51</a>/-- Spectral sum for a single boson of squared mass y. -/
+</span><span id="L52"><a href="#L52" aria-label="Line 52">52</a>def term (p : Spectrum ι) (y : ℝ) : ℝ :=
+</span><span id="L53"><a href="#L53" aria-label="Line 53">53</a>  ∑ i, p.weight i * p.mass i ^ 3 * form (p.mass i ^ 2) y
+</span><span id="L54"><a href="#L54" aria-label="Line 54">54</a>
+</span><span id="L55"><a href="#L55" aria-label="Line 55">55</a>/-- The neutral one-doublet active-block correction. h, z and v are masses. -/
+</span><span id="L56"><a href="#L56" aria-label="Line 56">56</a>def correction (p : Spectrum ι) (h z v : ℝ) : ℝ :=
+</span><span id="L57"><a href="#L57" aria-label="Line 57">57</a>  (term p (h ^ 2) + 3 * term p (z ^ 2)) / (16 * Real.pi ^ 2 * v ^ 2)
+</span><span id="L58"><a href="#L58" aria-label="Line 58">58</a>
+</span><span id="L59"><a href="#L59" aria-label="Line 59">59</a>private def pole (m w y u : ℝ) : ℝ :=
+</span><span id="L60"><a href="#L60" aria-label="Line 60">60</a>  w * m ^ 3 * y * ((m ^ 2 - y) * u + y)⁻¹
+</span><span id="L61"><a href="#L61" aria-label="Line 61">61</a>
+</span><span id="L62"><a href="#L62" aria-label="Line 62">62</a>private theorem pole_cont (m w : ℝ) {y : ℝ} (hy : 0 &lt; y) :
+</span><span id="L63"><a href="#L63" aria-label="Line 63">63</a>    ContinuousOn (pole m w y) (Icc 0 1) := by
+</span><span id="L64"><a href="#L64" aria-label="Line 64">64</a>  by_cases hm : m = 0
+</span><span id="L65"><a href="#L65" aria-label="Line 65">65</a>  · unfold pole
+</span><span id="L66"><a href="#L66" aria-label="Line 66">66</a>    simp only [hm, zero_pow (by decide : (3 : ℕ) ≠ 0), mul_zero, zero_mul]
+</span><span id="L67"><a href="#L67" aria-label="Line 67">67</a>    exact continuousOn_const
+</span><span id="L68"><a href="#L68" aria-label="Line 68">68</a>  unfold pole
+</span><span id="L69"><a href="#L69" aria-label="Line 69">69</a>  refine continuousOn_const.mul ((continuousOn_const.mul (continuousOn_id&#x27; _)).add
+</span><span id="L70"><a href="#L70" aria-label="Line 70">70</a>    continuousOn_const |&gt;.inv₀ ?_)
+</span><span id="L71"><a href="#L71" aria-label="Line 71">71</a>  intro u hu
+</span><span id="L72"><a href="#L72" aria-label="Line 72">72</a>  change (m ^ 2 - y) * u + y ≠ 0
+</span><span id="L73"><a href="#L73" aria-label="Line 73">73</a>  have hm&#x27; : 0 &lt; m ^ 2 := sq_pos_of_ne_zero hm
+</span><span id="L74"><a href="#L74" aria-label="Line 74">74</a>  rcases eq_or_lt_of_le hu.1 with h | h
+</span><span id="L75"><a href="#L75" aria-label="Line 75">75</a>  · simp [← h, hy.ne&#x27;]
+</span><span id="L76"><a href="#L76" aria-label="Line 76">76</a>  · exact ne_of_gt (by nlinarith only [mul_pos hm&#x27; h, mul_nonneg hy.le (sub_nonneg.mpr hu.2)])
+</span><span id="L77"><a href="#L77" aria-label="Line 77">77</a>
+</span><span id="L78"><a href="#L78" aria-label="Line 78">78</a>private theorem pole_integral (m w : ℝ) {y : ℝ} (hy : 0 &lt; y) :
+</span><span id="L79"><a href="#L79" aria-label="Line 79">79</a>    (∫ u in (0 : ℝ)..1, pole m w y u) = w * m ^ 3 * form (m ^ 2) y := by
+</span><span id="L80"><a href="#L80" aria-label="Line 80">80</a>  by_cases hm : m = 0
+</span><span id="L81"><a href="#L81" aria-label="Line 81">81</a>  · simp [pole, hm]
+</span><span id="L82"><a href="#L82" aria-label="Line 82">82</a>  have hm&#x27; : 0 &lt; m ^ 2 := sq_pos_of_ne_zero hm
+</span><span id="L83"><a href="#L83" aria-label="Line 83">83</a>  by_cases he : m ^ 2 = y
+</span><span id="L84"><a href="#L84" aria-label="Line 84">84</a>  · simp only [pole, form, he, ite_true, sub_self, zero_mul, zero_add]
+</span><span id="L85"><a href="#L85" aria-label="Line 85">85</a>    rw [intervalIntegral.integral_const]
+</span><span id="L86"><a href="#L86" aria-label="Line 86">86</a>    simp [hy.ne&#x27;]
+</span><span id="L87"><a href="#L87" aria-label="Line 87">87</a>  unfold pole
+</span><span id="L88"><a href="#L88" aria-label="Line 88">88</a>  rw [intervalIntegral.integral_const_mul,
+</span><span id="L89"><a href="#L89" aria-label="Line 89">89</a>    intervalIntegral.integral_comp_mul_add (fun x : ℝ =&gt; x⁻¹) (sub_ne_zero.mpr he) y,
+</span><span id="L90"><a href="#L90" aria-label="Line 90">90</a>    mul_zero, zero_add, mul_one, sub_add_cancel, integral_inv_of_pos hy hm&#x27;, smul_eq_mul,
+</span><span id="L91"><a href="#L91" aria-label="Line 91">91</a>    form, ite_eq_right he, div_sub_one hy.ne&#x27;]
+</span><span id="L92"><a href="#L92" aria-label="Line 92">92</a>  field_simp
+</span><span id="L93"><a href="#L93" aria-label="Line 93">93</a>
+</span><span id="L94"><a href="#L94" aria-label="Line 94">94</a>/-- Parameter integral on a compact interval. -/
+</span><span id="L95"><a href="#L95" aria-label="Line 95">95</a>def density (p : Spectrum ι) (y u : ℝ) : ℝ :=
+</span><span id="L96"><a href="#L96" aria-label="Line 96">96</a>  ∑ i, pole (p.mass i) (p.weight i) y u
+</span><span id="L97"><a href="#L97" aria-label="Line 97">97</a>
+</span><span id="L98"><a href="#L98" aria-label="Line 98">98</a>theorem density_cont (p : Spectrum ι) {y : ℝ} (hy : 0 &lt; y) :
+</span><span id="L99"><a href="#L99" aria-label="Line 99">99</a>    ContinuousOn (density p y) (Icc 0 1) :=
+</span><span id="L100"><a href="#L100" aria-label="Line 100">100</a>  continuousOn_finsetSum _ fun i _ =&gt; pole_cont (p.mass i) (p.weight i) hy
+</span><span id="L101"><a href="#L101" aria-label="Line 101">101</a>
+</span><span id="L102"><a href="#L102" aria-label="Line 102">102</a>/-- Integrating the compact density recovers the logarithmic spectral sum exactly. -/
+</span><span id="L103"><a href="#L103" aria-label="Line 103">103</a>theorem integral_density (p : Spectrum ι) {y : ℝ} (hy : 0 &lt; y) :
+</span><span id="L104"><a href="#L104" aria-label="Line 104">104</a>    (∫ u in (0 : ℝ)..1, density p y u) = term p y := by
+</span><span id="L105"><a href="#L105" aria-label="Line 105">105</a>  unfold density term
+</span><span id="L106"><a href="#L106" aria-label="Line 106">106</a>  rw [intervalIntegral.integral_finsetSum]
+</span><span id="L107"><a href="#L107" aria-label="Line 107">107</a>  · exact Finset.sum_congr rfl fun i _ =&gt; pole_integral _ _ hy
+</span><span id="L108"><a href="#L108" aria-label="Line 108">108</a>  · exact fun i _ =&gt; (pole_cont _ _ hy).intervalIntegrable_of_Icc zero_le_one
+</span><span id="L109"><a href="#L109" aria-label="Line 109">109</a>
+</span><span id="L110"><a href="#L110" aria-label="Line 110">110</a>private theorem pole_eq (m w y : ℝ) {s u : ℝ} (hs : 0 ≤ s) (hu : 0 &lt; u)
+</span><span id="L111"><a href="#L111" aria-label="Line 111">111</a>    (hus : u * s = y * (1 - u)) :
+</span><span id="L112"><a href="#L112" aria-label="Line 112">112</a>    pole m w y u = y / u * (w * m - s * (w * m / (s + m ^ 2))) := by
+</span><span id="L113"><a href="#L113" aria-label="Line 113">113</a>  by_cases hm : m = 0
+</span><span id="L114"><a href="#L114" aria-label="Line 114">114</a>  · simp [pole, hm]
+</span><span id="L115"><a href="#L115" aria-label="Line 115">115</a>  have hm&#x27; : 0 &lt; s + m ^ 2 := by positivity
+</span><span id="L116"><a href="#L116" aria-label="Line 116">116</a>  have he : (m ^ 2 - y) * u + y = u * (s + m ^ 2) := by linarith only [hus]
+</span><span id="L117"><a href="#L117" aria-label="Line 117">117</a>  unfold pole
+</span><span id="L118"><a href="#L118" aria-label="Line 118">118</a>  rw [he]
+</span><span id="L119"><a href="#L119" aria-label="Line 119">119</a>  field_simp
+</span><span id="L120"><a href="#L120" aria-label="Line 120">120</a>  ring
+</span><span id="L121"><a href="#L121" aria-label="Line 121">121</a>
+</span><span id="L122"><a href="#L122" aria-label="Line 122">122</a>/-- Compactified Stieltjes identity, valid also at the endpoint u = 1. -/
+</span><span id="L123"><a href="#L123" aria-label="Line 123">123</a>theorem density_eq (p : Spectrum ι) {s u y : ℝ} (hs : 0 ≤ s) (hu : 0 &lt; u)
+</span><span id="L124"><a href="#L124" aria-label="Line 124">124</a>    (hus : u * s = y * (1 - u)) :
+</span><span id="L125"><a href="#L125" aria-label="Line 125">125</a>    density p y u = -(y / u * s) * odd p s := by
+</span><span id="L126"><a href="#L126" aria-label="Line 126">126</a>  unfold density odd
+</span><span id="L127"><a href="#L127" aria-label="Line 127">127</a>  simp_rw [pole_eq _ _ _ hs hu hus]
+</span><span id="L128"><a href="#L128" aria-label="Line 128">128</a>  rw [← Finset.mul_sum, Finset.sum_sub_distrib, p.balance, ← Finset.mul_sum]
+</span><span id="L129"><a href="#L129" aria-label="Line 129">129</a>  ring
+</span><span id="L130"><a href="#L130" aria-label="Line 130">130</a>
+</span><span id="L131"><a href="#L131" aria-label="Line 131">131</a>variable {p q : Spectrum ι} {c d h z v : ℝ}
+</span><span id="L132"><a href="#L132" aria-label="Line 132">132</a>
+</span><span id="L133"><a href="#L133" aria-label="Line 133">133</a>private theorem term_compare {y : ℝ} (hy : 0 &lt; y)
+</span><span id="L134"><a href="#L134" aria-label="Line 134">134</a>    (hle : ∀ s : ℝ, 0 &lt; s → c * odd p s ≤ d * odd q s)
+</span><span id="L135"><a href="#L135" aria-label="Line 135">135</a>    (hlt : ∃ s : ℝ, 0 &lt; s ∧ c * odd p s &lt; d * odd q s) :
+</span><span id="L136"><a href="#L136" aria-label="Line 136">136</a>    d * term q y &lt; c * term p y := by
+</span><span id="L137"><a href="#L137" aria-label="Line 137">137</a>  rw [← integral_density q hy, ← integral_density p hy,
+</span><span id="L138"><a href="#L138" aria-label="Line 138">138</a>    ← intervalIntegral.integral_const_mul, ← intervalIntegral.integral_const_mul]
+</span><span id="L139"><a href="#L139" aria-label="Line 139">139</a>  apply intervalIntegral.integral_lt_integral_of_continuousOn_of_le_of_exists_lt
+</span><span id="L140"><a href="#L140" aria-label="Line 140">140</a>    zero_lt_one (continuousOn_const.mul (density_cont _ hy))
+</span><span id="L141"><a href="#L141" aria-label="Line 141">141</a>      (continuousOn_const.mul (density_cont _ hy))
+</span><span id="L142"><a href="#L142" aria-label="Line 142">142</a>  · intro u hu
+</span><span id="L143"><a href="#L143" aria-label="Line 143">143</a>    change d * density q y u ≤ c * density p y u
+</span><span id="L144"><a href="#L144" aria-label="Line 144">144</a>    let s := y * (1 - u) / u
+</span><span id="L145"><a href="#L145" aria-label="Line 145">145</a>    have hu&#x27; := hu.1
+</span><span id="L146"><a href="#L146" aria-label="Line 146">146</a>    have hs : 0 ≤ s := div_nonneg (mul_nonneg hy.le (sub_nonneg.mpr hu.2)) hu&#x27;.le
+</span><span id="L147"><a href="#L147" aria-label="Line 147">147</a>    have hus : u * s = y * (1 - u) := mul_div_cancel₀ _ hu&#x27;.ne&#x27;
+</span><span id="L148"><a href="#L148" aria-label="Line 148">148</a>    rw [density_eq _ hs hu&#x27; hus, density_eq _ hs hu&#x27; hus, mul_left_comm d, mul_left_comm c]
+</span><span id="L149"><a href="#L149" aria-label="Line 149">149</a>    rcases eq_or_lt_of_le hs with hz | hz
+</span><span id="L150"><a href="#L150" aria-label="Line 150">150</a>    · simp [← hz]
+</span><span id="L151"><a href="#L151" aria-label="Line 151">151</a>    exact mul_le_mul_of_nonpos_left (hle s hz) (neg_nonpos.mpr (by positivity))
+</span><span id="L152"><a href="#L152" aria-label="Line 152">152</a>  · obtain ⟨s, hs, hs&#x27;⟩ := hlt
+</span><span id="L153"><a href="#L153" aria-label="Line 153">153</a>    let u := y / (s + y)
+</span><span id="L154"><a href="#L154" aria-label="Line 154">154</a>    have hu : 0 &lt; u := by unfold u; positivity
+</span><span id="L155"><a href="#L155" aria-label="Line 155">155</a>    have hus : u * s = y * (1 - u) := by unfold u; field_simp; ring
+</span><span id="L156"><a href="#L156" aria-label="Line 156">156</a>    refine ⟨u, ⟨hu.le, (div_le_one (by positivity : 0 &lt; s + y)).mpr (by linarith)⟩, ?_⟩
+</span><span id="L157"><a href="#L157" aria-label="Line 157">157</a>    change d * density q y u &lt; c * density p y u
+</span><span id="L158"><a href="#L158" aria-label="Line 158">158</a>    rw [density_eq _ hs.le hu hus, density_eq _ hs.le hu hus, mul_left_comm d, mul_left_comm c]
+</span><span id="L159"><a href="#L159" aria-label="Line 159">159</a>    exact mul_lt_mul_of_neg_left hs&#x27; (neg_lt_zero.mpr (by positivity))
+</span><span id="L160"><a href="#L160" aria-label="Line 160">160</a>
+</span><span id="L161"><a href="#L161" aria-label="Line 161">161</a>/-- The order of scaled propagators is reversed by the spectral loop.
+</span><span id="L162"><a href="#L162" aria-label="Line 162">162</a>Strict separation at one positive momentum suffices. -/
+</span><span id="L163"><a href="#L163" aria-label="Line 163">163</a>theorem correction_compare (hh : 0 &lt; h) (hz : 0 &lt; z) (hv : 0 &lt; v)
+</span><span id="L164"><a href="#L164" aria-label="Line 164">164</a>    (hle : ∀ s : ℝ, 0 &lt; s → c * odd p s ≤ d * odd q s)
+</span><span id="L165"><a href="#L165" aria-label="Line 165">165</a>    (hlt : ∃ s : ℝ, 0 &lt; s ∧ c * odd p s &lt; d * odd q s) :
+</span><span id="L166"><a href="#L166" aria-label="Line 166">166</a>    d * correction q h z v &lt; c * correction p h z v := by
+</span><span id="L167"><a href="#L167" aria-label="Line 167">167</a>  unfold correction
+</span><span id="L168"><a href="#L168" aria-label="Line 168">168</a>  rw [← mul_div_assoc, ← mul_div_assoc]
+</span><span id="L169"><a href="#L169" aria-label="Line 169">169</a>  apply div_lt_div_of_pos_right _ (by positivity)
+</span><span id="L170"><a href="#L170" aria-label="Line 170">170</a>  linarith only [term_compare (pow_pos hh 2) hle hlt, term_compare (pow_pos hz 2) hle hlt]
+</span><span id="L171"><a href="#L171" aria-label="Line 171">171</a>
+</span><span id="L172"><a href="#L172" aria-label="Line 172">172</a>/-- Either sign of the odd propagator gives the opposite sign of the loop. -/
+</span><span id="L173"><a href="#L173" aria-label="Line 173">173</a>theorem spectral_sign (hh : 0 &lt; h) (hz : 0 &lt; z) (hv : 0 &lt; v)
+</span><span id="L174"><a href="#L174" aria-label="Line 174">174</a>    (hle : ∀ s : ℝ, 0 &lt; s → 0 ≤ d * odd p s)
+</span><span id="L175"><a href="#L175" aria-label="Line 175">175</a>    (hlt : ∃ s : ℝ, 0 &lt; s ∧ 0 &lt; d * odd p s) :
+</span><span id="L176"><a href="#L176" aria-label="Line 176">176</a>    d * correction p h z v &lt; 0 := by
+</span><span id="L177"><a href="#L177" aria-label="Line 177">177</a>  simpa only [zero_mul] using
+</span><span id="L178"><a href="#L178" aria-label="Line 178">178</a>    (correction_compare (p := p) (q := p) (c := 0) (d := d) hh hz hv
+</span><span id="L179"><a href="#L179" aria-label="Line 179">179</a>      (by simpa only [zero_mul] using hle) (by simpa only [zero_mul] using hlt))
+</span><span id="L180"><a href="#L180" aria-label="Line 180">180</a>
+</span><span id="L181"><a href="#L181" aria-label="Line 181">181</a>variable [DecidableEq ι]
+</span><span id="L182"><a href="#L182" aria-label="Line 182">182</a>
+</span><span id="L183"><a href="#L183" aria-label="Line 183">183</a>/-- Matrix algebra of the single diagonal insertion, using just two inverse
+</span><span id="L184"><a href="#L184" aria-label="Line 184">184</a>equations and symmetry of the unperturbed cross entry. -/
+</span><span id="L185"><a href="#L185" aria-label="Line 185">185</a>theorem rank_one {A R S : Matrix ι ι ℂ} {i j : ι} {r : ℝ}
+</span><span id="L186"><a href="#L186" aria-label="Line 186">186</a>    (hR : R * A = 1) (hS : (A + Matrix.single j j (r : ℂ)) * S = 1)
+</span><span id="L187"><a href="#L187" aria-label="Line 187">187</a>    (hsym : R j i = R i j) (hdiag : (R j j).re = 0) :
+</span><span id="L188"><a href="#L188" aria-label="Line 188">188</a>    S i i = R i i + (-(r : ℂ) * (R i j) ^ 2) / (1 + r * R j j) := by
+</span><span id="L189"><a href="#L189" aria-label="Line 189">189</a>  have he : S + R * Matrix.single j j (r : ℂ) * S = R := by
+</span><span id="L190"><a href="#L190" aria-label="Line 190">190</a>    calc
+</span><span id="L191"><a href="#L191" aria-label="Line 191">191</a>      _ = R * ((A + Matrix.single j j (r : ℂ)) * S) := by
+</span><span id="L192"><a href="#L192" aria-label="Line 192">192</a>        rw [← Matrix.mul_assoc, Matrix.mul_add, hR, Matrix.add_mul, Matrix.one_mul]
+</span><span id="L193"><a href="#L193" aria-label="Line 193">193</a>      _ = R := by rw [hS, Matrix.mul_one]
+</span><span id="L194"><a href="#L194" aria-label="Line 194">194</a>  have entry (k : ι) : S k i + R k j * (r : ℂ) * S j i = R k i := by
+</span><span id="L195"><a href="#L195" aria-label="Line 195">195</a>    have hr := congrArg (fun M : Matrix ι ι ℂ =&gt; M k i) he
+</span><span id="L196"><a href="#L196" aria-label="Line 196">196</a>    rw [Matrix.add_apply, Matrix.mul_apply, Finset.sum_eq_single j] at hr
+</span><span id="L197"><a href="#L197" aria-label="Line 197">197</a>    · simpa only [Matrix.mul_single_apply_same] using hr
+</span><span id="L198"><a href="#L198" aria-label="Line 198">198</a>    · intro l _ hl
+</span><span id="L199"><a href="#L199" aria-label="Line 199">199</a>      rw [Matrix.mul_single_apply_of_ne _ _ _ _ _ hl, zero_mul]
+</span><span id="L200"><a href="#L200" aria-label="Line 200">200</a>    · simp
+</span><span id="L201"><a href="#L201" aria-label="Line 201">201</a>  have hne : 1 + (r : ℂ) * R j j ≠ 0 := by
+</span><span id="L202"><a href="#L202" aria-label="Line 202">202</a>    intro heq
+</span><span id="L203"><a href="#L203" aria-label="Line 203">203</a>    have h := congrArg Complex.re heq
+</span><span id="L204"><a href="#L204" aria-label="Line 204">204</a>    simp [Complex.mul_re, hdiag] at h
+</span><span id="L205"><a href="#L205" aria-label="Line 205">205</a>  have hx := entry j
+</span><span id="L206"><a href="#L206" aria-label="Line 206">206</a>  rw [hsym] at hx
+</span><span id="L207"><a href="#L207" aria-label="Line 207">207</a>  rw [← sub_eq_iff_eq_add&#x27;, eq_div_iff hne]
+</span><span id="L208"><a href="#L208" aria-label="Line 208">208</a>  linear_combination (1 + (r : ℂ) * R j j) * entry i - (r : ℂ) * R i j * hx
+</span><span id="L209"><a href="#L209" aria-label="Line 209">209</a>
+</span><span id="L210"><a href="#L210" aria-label="Line 210">210</a>/-- Unperturbed Euclidean inverse problem for a real symmetric mass matrix. -/
+</span><span id="L211"><a href="#L211" aria-label="Line 211">211</a>def shifted (M : Matrix ι ι ℝ) (s : ℝ) : Matrix ι ι ℂ :=
+</span><span id="L212"><a href="#L212" aria-label="Line 212">212</a>  fun i j =&gt; (M i j : ℂ) + if i = j then Real.sqrt s * Complex.I else 0
+</span><span id="L213"><a href="#L213" aria-label="Line 213">213</a>
+</span><span id="L214"><a href="#L214" aria-label="Line 214">214</a>/-- Two sites in a real bipartite matrix, with one momentum witnessing communication. -/
+</span><span id="L215"><a href="#L215" aria-label="Line 215">215</a>structure Axis (ι : Type*) [Fintype ι] [DecidableEq ι] where
+</span><span id="L216"><a href="#L216" aria-label="Line 216">216</a>  M : Matrix ι ι ℝ
+</span><span id="L217"><a href="#L217" aria-label="Line 217">217</a>  R : ℝ → Matrix ι ι ℂ
+</span><span id="L218"><a href="#L218" aria-label="Line 218">218</a>  i : ι
+</span><span id="L219"><a href="#L219" aria-label="Line 219">219</a>  j : ι
+</span><span id="L220"><a href="#L220" aria-label="Line 220">220</a>  side : ι → Bool
+</span><span id="L221"><a href="#L221" aria-label="Line 221">221</a>  symm : ∀ i j, M j i = M i j
+</span><span id="L222"><a href="#L222" aria-label="Line 222">222</a>  bipartite : ∀ i j, side i = side j → M i j = 0
+</span><span id="L223"><a href="#L223" aria-label="Line 223">223</a>  inverse : ∀ s : ℝ, 0 &lt; s → R s * shifted M s = 1
+</span><span id="L224"><a href="#L224" aria-label="Line 224">224</a>  witness : ∃ s : ℝ, 0 &lt; s ∧ R s i j ≠ 0
+</span><span id="L225"><a href="#L225" aria-label="Line 225">225</a>
+</span><span id="L226"><a href="#L226" aria-label="Line 226">226</a>/-- Whether the insertion is on the same side as the active coordinate. -/
+</span><span id="L227"><a href="#L227" aria-label="Line 227">227</a>def same (a : Axis ι) : Bool := decide (a.side a.i = a.side a.j)
+</span><span id="L228"><a href="#L228" aria-label="Line 228">228</a>
+</span><span id="L229"><a href="#L229" aria-label="Line 229">229</a>private theorem inverse_symm (a : Axis ι) {s : ℝ} (hs : 0 &lt; s) :
+</span><span id="L230"><a href="#L230" aria-label="Line 230">230</a>    (a.R s).transpose = a.R s ∧ shifted a.M s * a.R s = 1 := by
+</span><span id="L231"><a href="#L231" aria-label="Line 231">231</a>  have hA : (shifted a.M s).transpose = shifted a.M s := by
+</span><span id="L232"><a href="#L232" aria-label="Line 232">232</a>    ext i j : 1
+</span><span id="L233"><a href="#L233" aria-label="Line 233">233</a>    change (a.M j i : ℂ) + _ = (a.M i j : ℂ) + _
+</span><span id="L234"><a href="#L234" aria-label="Line 234">234</a>    simp only [a.symm i j, eq_comm (a := j) (b := i)]
+</span><span id="L235"><a href="#L235" aria-label="Line 235">235</a>  have he := congrArg Matrix.transpose (a.inverse s hs)
+</span><span id="L236"><a href="#L236" aria-label="Line 236">236</a>  rw [Matrix.transpose_mul, Matrix.transpose_one, hA] at he
+</span><span id="L237"><a href="#L237" aria-label="Line 237">237</a>  have hR : (a.R s).transpose = a.R s := by
+</span><span id="L238"><a href="#L238" aria-label="Line 238">238</a>    calc
+</span><span id="L239"><a href="#L239" aria-label="Line 239">239</a>      _ = a.R s * (shifted a.M s * (a.R s).transpose) := by
+</span><span id="L240"><a href="#L240" aria-label="Line 240">240</a>        rw [← Matrix.mul_assoc, a.inverse s hs, Matrix.one_mul]
+</span><span id="L241"><a href="#L241" aria-label="Line 241">241</a>      _ = _ := by rw [he, Matrix.mul_one]
+</span><span id="L242"><a href="#L242" aria-label="Line 242">242</a>  rw [hR] at he
+</span><span id="L243"><a href="#L243" aria-label="Line 243">243</a>  exact ⟨hR, he⟩
+</span><span id="L244"><a href="#L244" aria-label="Line 244">244</a>
+</span><span id="L245"><a href="#L245" aria-label="Line 245">245</a>private theorem conjugate_inverse (a : Axis ι) {s : ℝ} (hs : 0 &lt; s) :
+</span><span id="L246"><a href="#L246" aria-label="Line 246">246</a>    (a.R s).map (starRingEnd ℂ) * (shifted a.M s).map (starRingEnd ℂ) = 1 := by
+</span><span id="L247"><a href="#L247" aria-label="Line 247">247</a>  rw [← Matrix.map_mul, a.inverse s hs, Matrix.map_one _ (map_zero _) (map_one _)]
+</span><span id="L248"><a href="#L248" aria-label="Line 248">248</a>
+</span><span id="L249"><a href="#L249" aria-label="Line 249">249</a>/-- The diagonal of the inverse is imaginary. Across the two sides the
+</span><span id="L250"><a href="#L250" aria-label="Line 250">250</a>entries are real, and within each side they are imaginary. -/
+</span><span id="L251"><a href="#L251" aria-label="Line 251">251</a>theorem inverse_parity (a : Axis ι) {s : ℝ} (hs : 0 &lt; s) (i j : ι) :
+</span><span id="L252"><a href="#L252" aria-label="Line 252">252</a>    if a.side i = a.side j then (a.R s i j).re = 0 else (a.R s i j).im = 0 := by
+</span><span id="L253"><a href="#L253" aria-label="Line 253">253</a>  let d : ι → ℂ := fun u =&gt; if a.side u then 1 else -1
+</span><span id="L254"><a href="#L254" aria-label="Line 254">254</a>  let J := Matrix.diagonal d
+</span><span id="L255"><a href="#L255" aria-label="Line 255">255</a>  let A := shifted a.M s
+</span><span id="L256"><a href="#L256" aria-label="Line 256">256</a>  let bar := starRingEnd ℂ
+</span><span id="L257"><a href="#L257" aria-label="Line 257">257</a>  have hJ : J * A = -(A.map bar * J) := by
+</span><span id="L258"><a href="#L258" aria-label="Line 258">258</a>    ext u v : 1
+</span><span id="L259"><a href="#L259" aria-label="Line 259">259</a>    rw [Matrix.diagonal_mul, Matrix.neg_apply, Matrix.mul_diagonal, Matrix.map_apply]
+</span><span id="L260"><a href="#L260" aria-label="Line 260">260</a>    by_cases h : a.side u = a.side v
+</span><span id="L261"><a href="#L261" aria-label="Line 261">261</a>    · by_cases huv : u = v
+</span><span id="L262"><a href="#L262" aria-label="Line 262">262</a>      · simp [A, shifted, bar, a.bipartite v v rfl, huv, mul_comm]
+</span><span id="L263"><a href="#L263" aria-label="Line 263">263</a>      · simp [A, shifted, bar, a.bipartite u v h, huv]
+</span><span id="L264"><a href="#L264" aria-label="Line 264">264</a>    · have huv : u ≠ v := fun h&#x27; =&gt; h (congrArg _ h&#x27;)
+</span><span id="L265"><a href="#L265" aria-label="Line 265">265</a>      have h&#x27; : d u = -d v := by
+</span><span id="L266"><a href="#L266" aria-label="Line 266">266</a>        unfold d
+</span><span id="L267"><a href="#L267" aria-label="Line 267">267</a>        cases hu : a.side u &lt;;&gt; cases hv : a.side v &lt;;&gt; simp_all
+</span><span id="L268"><a href="#L268" aria-label="Line 268">268</a>      simp [A, shifted, bar, huv, h&#x27;, mul_comm]
+</span><span id="L269"><a href="#L269" aria-label="Line 269">269</a>  have hR : (a.R s).map bar * J = -(J * a.R s) := by
+</span><span id="L270"><a href="#L270" aria-label="Line 270">270</a>    calc
+</span><span id="L271"><a href="#L271" aria-label="Line 271">271</a>      _ = (a.R s).map bar * ((J * A) * a.R s) := by
+</span><span id="L272"><a href="#L272" aria-label="Line 272">272</a>        rw [Matrix.mul_assoc, (inverse_symm a hs).2, Matrix.mul_one]
+</span><span id="L273"><a href="#L273" aria-label="Line 273">273</a>      _ = _ := by
+</span><span id="L274"><a href="#L274" aria-label="Line 274">274</a>        rw [hJ, neg_mul, mul_neg, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
+</span><span id="L275"><a href="#L275" aria-label="Line 275">275</a>          conjugate_inverse a hs, Matrix.one_mul]
+</span><span id="L276"><a href="#L276" aria-label="Line 276">276</a>  have hh := congrArg (fun U : Matrix ι ι ℂ =&gt; U i j) hR
+</span><span id="L277"><a href="#L277" aria-label="Line 277">277</a>  rw [Matrix.mul_diagonal, Matrix.neg_apply, Matrix.diagonal_mul, Matrix.map_apply] at hh
+</span><span id="L278"><a href="#L278" aria-label="Line 278">278</a>  have hre := congrArg Complex.re hh
+</span><span id="L279"><a href="#L279" aria-label="Line 279">279</a>  have him := congrArg Complex.im hh
+</span><span id="L280"><a href="#L280" aria-label="Line 280">280</a>  unfold d at hre him
+</span><span id="L281"><a href="#L281" aria-label="Line 281">281</a>  cases hi : a.side i &lt;;&gt; cases hj : a.side j &lt;;&gt;
+</span><span id="L282"><a href="#L282" aria-label="Line 282">282</a>    simp [hi, hj, bar] at hre him ⊢ &lt;;&gt; linarith
+</span><span id="L283"><a href="#L283" aria-label="Line 283">283</a>
+</span><span id="L284"><a href="#L284" aria-label="Line 284">284</a>private theorem diag_ne (a : Axis ι) {s : ℝ} (hs : 0 &lt; s) (hx : a.R s a.i a.j ≠ 0) :
+</span><span id="L285"><a href="#L285" aria-label="Line 285">285</a>    a.R s a.j a.j ≠ 0 := by
+</span><span id="L286"><a href="#L286" aria-label="Line 286">286</a>  let A := shifted a.M s
+</span><span id="L287"><a href="#L287" aria-label="Line 287">287</a>  let R := a.R s
+</span><span id="L288"><a href="#L288" aria-label="Line 288">288</a>  let bar := starRingEnd ℂ
+</span><span id="L289"><a href="#L289" aria-label="Line 289">289</a>  let k := (2 : ℂ) * Real.sqrt s * Complex.I
+</span><span id="L290"><a href="#L290" aria-label="Line 290">290</a>  have hk : k ≠ 0 := by unfold k; exact mul_ne_zero (mul_ne_zero (by norm_num)
+</span><span id="L291"><a href="#L291" aria-label="Line 291">291</a>    (Complex.ofReal_ne_zero.mpr (Real.sqrt_pos.mpr hs).ne&#x27;)) Complex.I_ne_zero
+</span><span id="L292"><a href="#L292" aria-label="Line 292">292</a>  have hA : A - A.map bar = k • (1 : Matrix ι ι ℂ) := by
+</span><span id="L293"><a href="#L293" aria-label="Line 293">293</a>    ext i j : 1
+</span><span id="L294"><a href="#L294" aria-label="Line 294">294</a>    by_cases hij : i = j &lt;;&gt; simp [A, shifted, bar, k, hij]
+</span><span id="L295"><a href="#L295" aria-label="Line 295">295</a>    ring
+</span><span id="L296"><a href="#L296" aria-label="Line 296">296</a>  have h : R.map bar - R = k • (R.map bar * R) := by
+</span><span id="L297"><a href="#L297" aria-label="Line 297">297</a>    calc
+</span><span id="L298"><a href="#L298" aria-label="Line 298">298</a>      _ = R.map bar * (A - A.map bar) * R := by
+</span><span id="L299"><a href="#L299" aria-label="Line 299">299</a>        rw [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_assoc, (inverse_symm a hs).2,
+</span><span id="L300"><a href="#L300" aria-label="Line 300">300</a>          Matrix.mul_one, conjugate_inverse a hs, Matrix.one_mul]
+</span><span id="L301"><a href="#L301" aria-label="Line 301">301</a>      _ = _ := by rw [hA, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul]
+</span><span id="L302"><a href="#L302" aria-label="Line 302">302</a>  have e := congrArg (fun U : Matrix ι ι ℂ =&gt; U a.j a.j) h
+</span><span id="L303"><a href="#L303" aria-label="Line 303">303</a>  intro hz
+</span><span id="L304"><a href="#L304" aria-label="Line 304">304</a>  change R a.j a.j = 0 at hz
+</span><span id="L305"><a href="#L305" aria-label="Line 305">305</a>  simp only [Matrix.sub_apply, Matrix.map_apply, hz, map_zero, sub_zero, Matrix.smul_apply,
+</span><span id="L306"><a href="#L306" aria-label="Line 306">306</a>    smul_eq_mul] at e
+</span><span id="L307"><a href="#L307" aria-label="Line 307">307</a>  have hzero := (mul_eq_zero.mp e.symm).resolve_left hk
+</span><span id="L308"><a href="#L308" aria-label="Line 308">308</a>  have hr := congrArg Complex.re hzero
+</span><span id="L309"><a href="#L309" aria-label="Line 309">309</a>  rw [Matrix.mul_apply, Complex.re_sum, Complex.zero_re] at hr
+</span><span id="L310"><a href="#L310" aria-label="Line 310">310</a>  have hsym (i j : ι) : R i j = R j i :=
+</span><span id="L311"><a href="#L311" aria-label="Line 311">311</a>    congrArg (fun U : Matrix ι ι ℂ =&gt; U j i) (inverse_symm a hs).1
+</span><span id="L312"><a href="#L312" aria-label="Line 312">312</a>  have hpos : 0 &lt; ∑ i, Complex.normSq (R i a.j) :=
+</span><span id="L313"><a href="#L313" aria-label="Line 313">313</a>    Finset.sum_pos&#x27; (fun _ _ =&gt; Complex.normSq_nonneg _)
+</span><span id="L314"><a href="#L314" aria-label="Line 314">314</a>      ⟨a.i, mem_univ _, Complex.normSq_pos.mpr hx⟩
+</span><span id="L315"><a href="#L315" aria-label="Line 315">315</a>  apply hpos.ne&#x27;
+</span><span id="L316"><a href="#L316" aria-label="Line 316">316</a>  refine Eq.trans (Finset.sum_congr rfl fun i _ =&gt; ?_) hr
+</span><span id="L317"><a href="#L317" aria-label="Line 317">317</a>  rw [Matrix.map_apply, hsym a.j i, Complex.mul_re, Complex.conj_re, Complex.conj_im,
+</span><span id="L318"><a href="#L318" aria-label="Line 318">318</a>    Complex.normSq_apply]
+</span><span id="L319"><a href="#L319" aria-label="Line 319">319</a>  ring
+</span><span id="L320"><a href="#L320" aria-label="Line 320">320</a>
+</span><span id="L321"><a href="#L321" aria-label="Line 321">321</a>/-- Connect a measured spectrum to the inverse after the insertion.
+</span><span id="L322"><a href="#L322" aria-label="Line 322">322</a>The update and its sign will follow from these inverse and readout equations. -/
+</span><span id="L323"><a href="#L323" aria-label="Line 323">323</a>def realizes (a : Axis ι) (p : Spectrum ι) (r : ℝ) : Prop :=
+</span><span id="L324"><a href="#L324" aria-label="Line 324">324</a>  ∀ s : ℝ, 0 &lt; s → ∃ S : Matrix ι ι ℂ,
+</span><span id="L325"><a href="#L325" aria-label="Line 325">325</a>    (shifted a.M s + Matrix.single a.j a.j (r : ℂ)) * S = 1 ∧ odd p s = (S a.i a.i).re
+</span><span id="L326"><a href="#L326" aria-label="Line 326">326</a>
+</span><span id="L327"><a href="#L327" aria-label="Line 327">327</a>/-- An orthogonal diagonalisation at distinct sites produces the required
+</span><span id="L328"><a href="#L328" aria-label="Line 328">328</a>first-moment cancellation, also for zero or repeated eigenvalues. -/
+</span><span id="L329"><a href="#L329" aria-label="Line 329">329</a>def eigenSpectrum (a : Axis ι) (r : ℝ) (U : Matrix ι ι ℝ) (m : ι → ℝ)
+</span><span id="L330"><a href="#L330" aria-label="Line 330">330</a>    (hne : a.i ≠ a.j) (hu : U * U.transpose = 1)
+</span><span id="L331"><a href="#L331" aria-label="Line 331">331</a>    (he : (a.M + Matrix.single a.j a.j r) * U = U * Matrix.diagonal m) :
+</span><span id="L332"><a href="#L332" aria-label="Line 332">332</a>    Spectrum ι where
+</span><span id="L333"><a href="#L333" aria-label="Line 333">333</a>  mass := m
+</span><span id="L334"><a href="#L334" aria-label="Line 334">334</a>  weight := fun k =&gt; U a.i k ^ 2
+</span><span id="L335"><a href="#L335" aria-label="Line 335">335</a>  balance := by
+</span><span id="L336"><a href="#L336" aria-label="Line 336">336</a>    have h := congrArg (fun W : Matrix ι ι ℝ =&gt; (W * U.transpose) a.i a.i) he
+</span><span id="L337"><a href="#L337" aria-label="Line 337">337</a>    rw [Matrix.mul_assoc, hu, Matrix.mul_one, Matrix.add_apply, a.bipartite _ _ rfl,
+</span><span id="L338"><a href="#L338" aria-label="Line 338">338</a>      Matrix.single_apply, ite_eq_right (fun h =&gt; hne h.1.symm), zero_add, Matrix.mul_apply] at h
+</span><span id="L339"><a href="#L339" aria-label="Line 339">339</a>    refine Eq.trans (Finset.sum_congr rfl fun k _ =&gt; ?_) h.symm
+</span><span id="L340"><a href="#L340" aria-label="Line 340">340</a>    rw [Matrix.mul_diagonal, Matrix.transpose_apply]
+</span><span id="L341"><a href="#L341" aria-label="Line 341">341</a>    ring
+</span><span id="L342"><a href="#L342" aria-label="Line 342">342</a>
+</span><span id="L343"><a href="#L343" aria-label="Line 343">343</a>/-- Spectral readout follows from the real eigenbasis without extra assumptions
+</span><span id="L344"><a href="#L344" aria-label="Line 344">344</a>on the resolvent of the perturbed matrix. -/
+</span><span id="L345"><a href="#L345" aria-label="Line 345">345</a>theorem realizes_eigen (a : Axis ι) (r : ℝ) (U : Matrix ι ι ℝ) (m : ι → ℝ)
+</span><span id="L346"><a href="#L346" aria-label="Line 346">346</a>    (hne : a.i ≠ a.j) (hu : U * U.transpose = 1)
+</span><span id="L347"><a href="#L347" aria-label="Line 347">347</a>    (he : (a.M + Matrix.single a.j a.j r) * U = U * Matrix.diagonal m) :
+</span><span id="L348"><a href="#L348" aria-label="Line 348">348</a>    realizes a (eigenSpectrum a r U m hne hu he) r := by
+</span><span id="L349"><a href="#L349" aria-label="Line 349">349</a>  intro s hs
+</span><span id="L350"><a href="#L350" aria-label="Line 350">350</a>  let V : Matrix ι ι ℂ := fun i j =&gt; U i j
+</span><span id="L351"><a href="#L351" aria-label="Line 351">351</a>  let W := a.M + Matrix.single a.j a.j r
+</span><span id="L352"><a href="#L352" aria-label="Line 352">352</a>  let B := shifted a.M s + Matrix.single a.j a.j (r : ℂ)
+</span><span id="L353"><a href="#L353" aria-label="Line 353">353</a>  let z : ι → ℂ := fun k =&gt; m k + Real.sqrt s * Complex.I
+</span><span id="L354"><a href="#L354" aria-label="Line 354">354</a>  let L := Matrix.diagonal fun k =&gt; (z k)⁻¹
+</span><span id="L355"><a href="#L355" aria-label="Line 355">355</a>  have hV : V * V.transpose = 1 := by
+</span><span id="L356"><a href="#L356" aria-label="Line 356">356</a>    ext i j : 1
+</span><span id="L357"><a href="#L357" aria-label="Line 357">357</a>    have e := congrArg (fun X : Matrix ι ι ℝ =&gt; (X i j : ℂ)) hu
+</span><span id="L358"><a href="#L358" aria-label="Line 358">358</a>    rw [Matrix.mul_apply]
+</span><span id="L359"><a href="#L359" aria-label="Line 359">359</a>    simp only [Matrix.transpose_apply]
+</span><span id="L360"><a href="#L360" aria-label="Line 360">360</a>    by_cases h : i = j &lt;;&gt; simpa [V, Matrix.mul_apply, Matrix.one_apply, h] using e
+</span><span id="L361"><a href="#L361" aria-label="Line 361">361</a>  have hB : B = W.map Complex.ofReal +
+</span><span id="L362"><a href="#L362" aria-label="Line 362">362</a>      Matrix.diagonal (fun _ =&gt; (Real.sqrt s : ℂ) * Complex.I) := by
+</span><span id="L363"><a href="#L363" aria-label="Line 363">363</a>    ext i j : 1
+</span><span id="L364"><a href="#L364" aria-label="Line 364">364</a>    simp [B, W, shifted, Matrix.single_apply, Matrix.diagonal_apply,
+</span><span id="L365"><a href="#L365" aria-label="Line 365">365</a>      add_right_comm, apply_ite Complex.ofReal]
+</span><span id="L366"><a href="#L366" aria-label="Line 366">366</a>  have hev : B * V = V * Matrix.diagonal z := by
+</span><span id="L367"><a href="#L367" aria-label="Line 367">367</a>    ext i j : 1
+</span><span id="L368"><a href="#L368" aria-label="Line 368">368</a>    rw [hB, Matrix.add_mul, Matrix.add_apply, Matrix.diagonal_mul, Matrix.mul_diagonal,
+</span><span id="L369"><a href="#L369" aria-label="Line 369">369</a>      Matrix.mul_apply]
+</span><span id="L370"><a href="#L370" aria-label="Line 370">370</a>    have e := congrArg (fun X : Matrix ι ι ℝ =&gt; (X i j : ℂ)) he
+</span><span id="L371"><a href="#L371" aria-label="Line 371">371</a>    rw [Matrix.mul_apply, Matrix.mul_diagonal] at e
+</span><span id="L372"><a href="#L372" aria-label="Line 372">372</a>    simp only [Complex.ofReal_sum, Complex.ofReal_mul] at e
+</span><span id="L373"><a href="#L373" aria-label="Line 373">373</a>    change (∑ k, (W i k : ℂ) * V k j) = V i j * m j at e
+</span><span id="L374"><a href="#L374" aria-label="Line 374">374</a>    simp only [Matrix.map_apply, e, z]
+</span><span id="L375"><a href="#L375" aria-label="Line 375">375</a>    ring
+</span><span id="L376"><a href="#L376" aria-label="Line 376">376</a>  have hL : Matrix.diagonal z * L = 1 := by
+</span><span id="L377"><a href="#L377" aria-label="Line 377">377</a>    have hz (k : ι) : z k ≠ 0 := by
+</span><span id="L378"><a href="#L378" aria-label="Line 378">378</a>      intro hk
+</span><span id="L379"><a href="#L379" aria-label="Line 379">379</a>      have hh := congrArg Complex.im hk
+</span><span id="L380"><a href="#L380" aria-label="Line 380">380</a>      simp [z, (Real.sqrt_pos.mpr hs).ne&#x27;] at hh
+</span><span id="L381"><a href="#L381" aria-label="Line 381">381</a>    unfold L
+</span><span id="L382"><a href="#L382" aria-label="Line 382">382</a>    rw [Matrix.diagonal_mul_diagonal]
+</span><span id="L383"><a href="#L383" aria-label="Line 383">383</a>    simp [hz]
+</span><span id="L384"><a href="#L384" aria-label="Line 384">384</a>  refine ⟨V * L * V.transpose, ?_, ?_⟩
+</span><span id="L385"><a href="#L385" aria-label="Line 385">385</a>  · change B * _ = _
+</span><span id="L386"><a href="#L386" aria-label="Line 386">386</a>    rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, hev, Matrix.mul_assoc V, hL, Matrix.mul_one, hV]
+</span><span id="L387"><a href="#L387" aria-label="Line 387">387</a>  · unfold odd
+</span><span id="L388"><a href="#L388" aria-label="Line 388">388</a>    rw [Matrix.mul_apply, Complex.re_sum]
+</span><span id="L389"><a href="#L389" aria-label="Line 389">389</a>    refine Finset.sum_congr rfl fun k _ =&gt; ?_
+</span><span id="L390"><a href="#L390" aria-label="Line 390">390</a>    unfold L
+</span><span id="L391"><a href="#L391" aria-label="Line 391">391</a>    rw [Matrix.mul_diagonal, Matrix.transpose_apply]
+</span><span id="L392"><a href="#L392" aria-label="Line 392">392</a>    simp [eigenSpectrum, z, V, Complex.mul_re, Complex.inv_re, Complex.normSq_apply,
+</span><span id="L393"><a href="#L393" aria-label="Line 393">393</a>      ← pow_two, Real.sq_sqrt hs.le, add_comm s]
+</span><span id="L394"><a href="#L394" aria-label="Line 394">394</a>    ring
+</span><span id="L395"><a href="#L395" aria-label="Line 395">395</a>
+</span><span id="L396"><a href="#L396" aria-label="Line 396">396</a>/-- Positive orientation on the active side, negative across the partition. -/
+</span><span id="L397"><a href="#L397" aria-label="Line 397">397</a>def orientation (same : Bool) : ℝ := if same then 1 else -1
+</span><span id="L398"><a href="#L398" aria-label="Line 398">398</a>
+</span><span id="L399"><a href="#L399" aria-label="Line 399">399</a>private theorem update_re {w x y : ℂ} {same : Bool} (r : ℝ)
+</span><span id="L400"><a href="#L400" aria-label="Line 400">400</a>    (hw : w.re = 0) (hy : y.re = 0) (hx : if same then x.re = 0 else x.im = 0) :
+</span><span id="L401"><a href="#L401" aria-label="Line 401">401</a>    orientation same * (w + (-(r : ℂ) * x ^ 2) / (1 + r * y)).re =
+</span><span id="L402"><a href="#L402" aria-label="Line 402">402</a>      r * Complex.normSq x / (1 + r ^ 2 * Complex.normSq y) := by
+</span><span id="L403"><a href="#L403" aria-label="Line 403">403</a>  cases same &lt;;&gt; simp only [Bool.false_eq_true, ite_false, ite_true] at hx
+</span><span id="L404"><a href="#L404" aria-label="Line 404">404</a>  all_goals
+</span><span id="L405"><a href="#L405" aria-label="Line 405">405</a>    simp [orientation, Complex.div_re, Complex.normSq_apply, pow_two, hw, hy, hx]
+</span><span id="L406"><a href="#L406" aria-label="Line 406">406</a>    ring
+</span><span id="L407"><a href="#L407" aria-label="Line 407">407</a>
+</span><span id="L408"><a href="#L408" aria-label="Line 408">408</a>variable {a : Axis ι} {r t s : ℝ}
+</span><span id="L409"><a href="#L409" aria-label="Line 409">409</a>
+</span><span id="L410"><a href="#L410" aria-label="Line 410">410</a>/-- The sign and the exact damping denominator are consequences of the update. -/
+</span><span id="L411"><a href="#L411" aria-label="Line 411">411</a>theorem axis_formula (hp : realizes a p r) (hs : 0 &lt; s) :
+</span><span id="L412"><a href="#L412" aria-label="Line 412">412</a>    orientation (same a) * odd p s =
+</span><span id="L413"><a href="#L413" aria-label="Line 413">413</a>      r * Complex.normSq (a.R s a.i a.j) / (1 + r ^ 2 * Complex.normSq (a.R s a.j a.j)) := by
+</span><span id="L414"><a href="#L414" aria-label="Line 414">414</a>  obtain ⟨S, hS, hread⟩ := hp s hs
+</span><span id="L415"><a href="#L415" aria-label="Line 415">415</a>  have sym : a.R s a.j a.i = a.R s a.i a.j :=
+</span><span id="L416"><a href="#L416" aria-label="Line 416">416</a>    congrArg (fun U : Matrix ι ι ℂ =&gt; U a.i a.j) (inverse_symm a hs).1
+</span><span id="L417"><a href="#L417" aria-label="Line 417">417</a>  have diag (i : ι) : (a.R s i i).re = 0 := by simpa using inverse_parity a hs i i
+</span><span id="L418"><a href="#L418" aria-label="Line 418">418</a>  rw [hread, rank_one (a.inverse s hs) hS sym (diag a.j)]
+</span><span id="L419"><a href="#L419" aria-label="Line 419">419</a>  apply update_re r (diag a.i) (diag a.j)
+</span><span id="L420"><a href="#L420" aria-label="Line 420">420</a>  simpa only [same, decide_eq_true_eq] using inverse_parity a hs a.i a.j
+</span><span id="L421"><a href="#L421" aria-label="Line 421">421</a>
+</span><span id="L422"><a href="#L422" aria-label="Line 422">422</a>private theorem unit_formula (hp : realizes a p r) (hr : 0 &lt; r) (hs : 0 &lt; s) :
+</span><span id="L423"><a href="#L423" aria-label="Line 423">423</a>    orientation (same a) / r * odd p s =
+</span><span id="L424"><a href="#L424" aria-label="Line 424">424</a>      Complex.normSq (a.R s a.i a.j) / (1 + r ^ 2 * Complex.normSq (a.R s a.j a.j)) := by
+</span><span id="L425"><a href="#L425" aria-label="Line 425">425</a>  rw [div_mul_eq_mul_div, axis_formula hp hs, div_right_comm, mul_div_cancel_left₀ _ hr.ne&#x27;]
+</span><span id="L426"><a href="#L426" aria-label="Line 426">426</a>
+</span><span id="L427"><a href="#L427" aria-label="Line 427">427</a>/-- The loop is strictly negative on the active side and strictly positive across it. -/
+</span><span id="L428" class="decl"><a href="#L428" aria-label="Line 428">428</a>theorem axis_sign (hp : realizes a p r) (hr : 0 &lt; r) (hh : 0 &lt; h) (hz : 0 &lt; z) (hv : 0 &lt; v) :
+</span><span id="L429"><a href="#L429" aria-label="Line 429">429</a>    orientation (same a) * correction p h z v &lt; 0 := by
+</span><span id="L430"><a href="#L430" aria-label="Line 430">430</a>  apply spectral_sign hh hz hv
+</span><span id="L431"><a href="#L431" aria-label="Line 431">431</a>  · intro s hs
+</span><span id="L432"><a href="#L432" aria-label="Line 432">432</a>    rw [axis_formula hp hs]
+</span><span id="L433"><a href="#L433" aria-label="Line 433">433</a>    have hn := Complex.normSq_nonneg (a.R s a.i a.j)
+</span><span id="L434"><a href="#L434" aria-label="Line 434">434</a>    have hd := Complex.normSq_nonneg (a.R s a.j a.j)
+</span><span id="L435"><a href="#L435" aria-label="Line 435">435</a>    positivity
+</span><span id="L436"><a href="#L436" aria-label="Line 436">436</a>  · obtain ⟨s, hs, hc⟩ := a.witness
+</span><span id="L437"><a href="#L437" aria-label="Line 437">437</a>    have hd := diag_ne a hs hc
+</span><span id="L438"><a href="#L438" aria-label="Line 438">438</a>    refine ⟨s, hs, ?_⟩
+</span><span id="L439"><a href="#L439" aria-label="Line 439">439</a>    rw [axis_formula hp hs]
+</span><span id="L440"><a href="#L440" aria-label="Line 440">440</a>    have hn := Complex.normSq_pos.mpr hc
+</span><span id="L441"><a href="#L441" aria-label="Line 441">441</a>    have hy := Complex.normSq_pos.mpr hd
+</span><span id="L442"><a href="#L442" aria-label="Line 442">442</a>    positivity
+</span><span id="L443"><a href="#L443" aria-label="Line 443">443</a>
+</span><span id="L444"><a href="#L444" aria-label="Line 444">444</a>private theorem unit_abs (hp : realizes a p r) (hr : 0 &lt; r)
+</span><span id="L445"><a href="#L445" aria-label="Line 445">445</a>    (hh : 0 &lt; h) (hz : 0 &lt; z) (hv : 0 &lt; v) :
+</span><span id="L446"><a href="#L446" aria-label="Line 446">446</a>    orientation (same a) / r * correction p h z v = -(|correction p h z v| / r) := by
+</span><span id="L447"><a href="#L447" aria-label="Line 447">447</a>  have hsgn := axis_sign hp hr hh hz hv
+</span><span id="L448"><a href="#L448" aria-label="Line 448">448</a>  have e : |orientation (same a)| = 1 := by unfold orientation; split &lt;;&gt; simp
+</span><span id="L449"><a href="#L449" aria-label="Line 449">449</a>  rw [div_mul_eq_mul_div, ← neg_div]
+</span><span id="L450"><a href="#L450" aria-label="Line 450">450</a>  have hmul := abs_of_neg hsgn
+</span><span id="L451"><a href="#L451" aria-label="Line 451">451</a>  rw [abs_mul, e, one_mul] at hmul
+</span><span id="L452"><a href="#L452" aria-label="Line 452">452</a>  rw [hmul, neg_neg]
+</span><span id="L453"><a href="#L453" aria-label="Line 453">453</a>
+</span><span id="L454"><a href="#L454" aria-label="Line 454">454</a>/-- Strict decrease of the absolute loop correction per unit insertion.
+</span><span id="L455"><a href="#L455" aria-label="Line 455">455</a>The two spectra may have different masses and active weights. -/
+</span><span id="L456" class="decl"><a href="#L456" aria-label="Line 456">456</a>theorem axis_drop (hp : realizes a p r) (hq : realizes a q t) (hr : 0 &lt; r) (hrt : r &lt; t)
+</span><span id="L457"><a href="#L457" aria-label="Line 457">457</a>    (hh : 0 &lt; h) (hz : 0 &lt; z) (hv : 0 &lt; v) :
+</span><span id="L458"><a href="#L458" aria-label="Line 458">458</a>    |correction q h z v| / t &lt; |correction p h z v| / r := by
+</span><span id="L459"><a href="#L459" aria-label="Line 459">459</a>  have ht := hr.trans hrt
+</span><span id="L460"><a href="#L460" aria-label="Line 460">460</a>  rw [← neg_lt_neg_iff, ← unit_abs hp hr hh hz hv, ← unit_abs hq ht hh hz hv]
+</span><span id="L461"><a href="#L461" aria-label="Line 461">461</a>  apply correction_compare hh hz hv
+</span><span id="L462"><a href="#L462" aria-label="Line 462">462</a>  · intro s hs
+</span><span id="L463"><a href="#L463" aria-label="Line 463">463</a>    rw [unit_formula hq ht hs, unit_formula hp hr hs]
+</span><span id="L464"><a href="#L464" aria-label="Line 464">464</a>    have hd := Complex.normSq_nonneg (a.R s a.j a.j)
+</span><span id="L465"><a href="#L465" aria-label="Line 465">465</a>    exact div_le_div_of_nonneg_left (Complex.normSq_nonneg _) (by positivity)
+</span><span id="L466"><a href="#L466" aria-label="Line 466">466</a>      (add_le_add_right (mul_le_mul_of_nonneg_right (by nlinarith : r ^ 2 ≤ t ^ 2) hd) _)
+</span><span id="L467"><a href="#L467" aria-label="Line 467">467</a>  · obtain ⟨s, hs, hc⟩ := a.witness
+</span><span id="L468"><a href="#L468" aria-label="Line 468">468</a>    have hd := diag_ne a hs hc
+</span><span id="L469"><a href="#L469" aria-label="Line 469">469</a>    refine ⟨s, hs, ?_⟩
+</span><span id="L470"><a href="#L470" aria-label="Line 470">470</a>    rw [unit_formula hq ht hs, unit_formula hp hr hs]
+</span><span id="L471"><a href="#L471" aria-label="Line 471">471</a>    have hy := Complex.normSq_pos.mpr hd
+</span><span id="L472"><a href="#L472" aria-label="Line 472">472</a>    exact div_lt_div_of_pos_left (Complex.normSq_pos.mpr hc) (by positivity)
+</span><span id="L473"><a href="#L473" aria-label="Line 473">473</a>      (add_lt_add_right (mul_lt_mul_of_pos_right (by nlinarith : r ^ 2 &lt; t ^ 2) hy) _)
+</span><span id="L474"><a href="#L474" aria-label="Line 474">474</a>
+</span><span id="L475"><a href="#L475" aria-label="Line 475">475</a>/-- Conditional interpretation of a rectangle certificate for the integral
+</span><span id="L476"><a href="#L476" aria-label="Line 476">476</a>before multiplication by the negative electroweak prefactor. The derivative
+</span><span id="L477"><a href="#L477" aria-label="Line 477">477</a>signs are required only on the interiors of the corresponding slices. -/
+</span><span id="L478" class="decl"><a href="#L478" aria-label="Line 478">478</a>theorem unique_curve {A B : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
+</span><span id="L479"><a href="#L479" aria-label="Line 479">479</a>    (F : ℝ → ℝ → ℝ) (ho : F 0 0 = 0) (he : 0 ≤ F A B)
+</span><span id="L480"><a href="#L480" aria-label="Line 480">480</a>    (ha : ∀ b ∈ Icc 0 B, ContinuousOn (fun a =&gt; F a b) (Icc 0 A) ∧
+</span><span id="L481"><a href="#L481" aria-label="Line 481">481</a>      ∀ a ∈ Ioo 0 A, 0 &lt; deriv (fun x =&gt; F x b) a)
+</span><span id="L482"><a href="#L482" aria-label="Line 482">482</a>    (hb : ∀ a ∈ Icc 0 A, ContinuousOn (F a) (Icc 0 B) ∧
+</span><span id="L483"><a href="#L483" aria-label="Line 483">483</a>      ∀ b ∈ Ioo 0 B, deriv (F a) b &lt; 0) :
+</span><span id="L484"><a href="#L484" aria-label="Line 484">484</a>    ∃ f : ℝ → ℝ, f 0 = 0 ∧ StrictMonoOn f (Icc 0 B) ∧ ContinuousOn f (Icc 0 B) ∧
+</span><span id="L485"><a href="#L485" aria-label="Line 485">485</a>      ∀ b ∈ Icc 0 B, f b ∈ Icc 0 A ∧ ∀ a ∈ Icc 0 A, F a b = 0 ↔ a = f b := by
+</span><span id="L486"><a href="#L486" aria-label="Line 486">486</a>  have up (b : ℝ) (h : b ∈ Icc 0 B) :
+</span><span id="L487"><a href="#L487" aria-label="Line 487">487</a>      StrictMonoOn (fun a =&gt; F a b) (Icc 0 A) :=
+</span><span id="L488"><a href="#L488" aria-label="Line 488">488</a>    strictMonoOn_of_deriv_pos (convex_Icc 0 A) (ha b h).1 (by
+</span><span id="L489"><a href="#L489" aria-label="Line 489">489</a>      rw [interior_Icc]
+</span><span id="L490"><a href="#L490" aria-label="Line 490">490</a>      exact (ha b h).2)
+</span><span id="L491"><a href="#L491" aria-label="Line 491">491</a>  have dn (a : ℝ) (h : a ∈ Icc 0 A) : StrictAntiOn (F a) (Icc 0 B) :=
+</span><span id="L492"><a href="#L492" aria-label="Line 492">492</a>    strictAntiOn_of_deriv_neg (convex_Icc 0 B) (hb a h).1 (by
+</span><span id="L493"><a href="#L493" aria-label="Line 493">493</a>      rw [interior_Icc]
+</span><span id="L494"><a href="#L494" aria-label="Line 494">494</a>      exact (hb a h).2)
+</span><span id="L495"><a href="#L495" aria-label="Line 495">495</a>  have hex (b : ℝ) (h : b ∈ Icc 0 B) : ∃ a ∈ Icc 0 A, F a b = 0 := by
+</span><span id="L496"><a href="#L496" aria-label="Line 496">496</a>    have hl := (dn 0 (left_mem_Icc.mpr hA)).antitoneOn (left_mem_Icc.mpr hB) h h.1
+</span><span id="L497"><a href="#L497" aria-label="Line 497">497</a>    have hr := (dn A (right_mem_Icc.mpr hA)).antitoneOn h (right_mem_Icc.mpr hB) h.2
+</span><span id="L498"><a href="#L498" aria-label="Line 498">498</a>    exact intermediate_value_Icc hA (ha b h).1 ⟨hl.trans_eq ho, he.trans hr⟩
+</span><span id="L499"><a href="#L499" aria-label="Line 499">499</a>  have hex&#x27; (b : ℝ) : ∃ a : ℝ, b ∈ Icc 0 B → a ∈ Icc 0 A ∧ F a b = 0 := by
+</span><span id="L500"><a href="#L500" aria-label="Line 500">500</a>    by_cases h : b ∈ Icc 0 B
+</span><span id="L501"><a href="#L501" aria-label="Line 501">501</a>    · obtain ⟨a, ha&#x27;, he&#x27;⟩ := hex b h
+</span><span id="L502"><a href="#L502" aria-label="Line 502">502</a>      exact ⟨a, fun _ =&gt; ⟨ha&#x27;, he&#x27;⟩⟩
+</span><span id="L503"><a href="#L503" aria-label="Line 503">503</a>    exact ⟨0, fun h&#x27; =&gt; (h h&#x27;).elim⟩
+</span><span id="L504"><a href="#L504" aria-label="Line 504">504</a>  choose f hf using hex&#x27;
+</span><span id="L505"><a href="#L505" aria-label="Line 505">505</a>  refine ⟨f, (up 0 (left_mem_Icc.mpr hB)).injOn (hf 0 (left_mem_Icc.mpr hB)).1
+</span><span id="L506"><a href="#L506" aria-label="Line 506">506</a>    (left_mem_Icc.mpr hA) ((hf 0 (left_mem_Icc.mpr hB)).2.trans ho.symm), ?_, ?_, ?_⟩
+</span><span id="L507"><a href="#L507" aria-label="Line 507">507</a>  · intro b hb&#x27; c hc&#x27; hbc
+</span><span id="L508"><a href="#L508" aria-label="Line 508">508</a>    have hlt := dn (f b) (hf b hb&#x27;).1 hb&#x27; hc&#x27; hbc
+</span><span id="L509"><a href="#L509" aria-label="Line 509">509</a>    by_contra! hle
+</span><span id="L510"><a href="#L510" aria-label="Line 510">510</a>    have hs := (up c hc&#x27;).monotoneOn (hf c hc&#x27;).1 (hf b hb&#x27;).1 hle
+</span><span id="L511"><a href="#L511" aria-label="Line 511">511</a>    change F (f c) c ≤ F (f b) c at hs
+</span><span id="L512"><a href="#L512" aria-label="Line 512">512</a>    rw [(hf b hb&#x27;).2] at hlt
+</span><span id="L513"><a href="#L513" aria-label="Line 513">513</a>    rw [(hf c hc&#x27;).2] at hs
+</span><span id="L514"><a href="#L514" aria-label="Line 514">514</a>    exact hlt.not_ge hs
+</span><span id="L515"><a href="#L515" aria-label="Line 515">515</a>  · intro b h
+</span><span id="L516"><a href="#L516" aria-label="Line 516">516</a>    apply tendsto_order.mpr
+</span><span id="L517"><a href="#L517" aria-label="Line 517">517</a>    constructor
+</span><span id="L518"><a href="#L518" aria-label="Line 518">518</a>    · intro x hx
+</span><span id="L519"><a href="#L519" aria-label="Line 519">519</a>      rcases lt_or_ge x 0 with hx0 | hx0
+</span><span id="L520"><a href="#L520" aria-label="Line 520">520</a>      · filter_upwards [self_mem_nhdsWithin] with y hy
+</span><span id="L521"><a href="#L521" aria-label="Line 521">521</a>        exact hx0.trans_le (hf y hy).1.1
+</span><span id="L522"><a href="#L522" aria-label="Line 522">522</a>      have hxA : x ∈ Icc 0 A := ⟨hx0, hx.le.trans (hf b h).1.2⟩
+</span><span id="L523"><a href="#L523" aria-label="Line 523">523</a>      have hxF : F x b &lt; 0 := (up b h hxA (hf b h).1 hx).trans_eq (hf b h).2
+</span><span id="L524"><a href="#L524" aria-label="Line 524">524</a>      filter_upwards [self_mem_nhdsWithin, ((hb x hxA).1 b h).eventually
+</span><span id="L525"><a href="#L525" aria-label="Line 525">525</a>        (gt_mem_nhds hxF)] with y hy hy&#x27;
+</span><span id="L526"><a href="#L526" aria-label="Line 526">526</a>      exact ((up y hy).lt_iff_lt hxA (hf y hy).1).mp (hy&#x27;.trans_eq (hf y hy).2.symm)
+</span><span id="L527"><a href="#L527" aria-label="Line 527">527</a>    · intro x hx
+</span><span id="L528"><a href="#L528" aria-label="Line 528">528</a>      rcases lt_or_ge A x with hxA | hxA
+</span><span id="L529"><a href="#L529" aria-label="Line 529">529</a>      · filter_upwards [self_mem_nhdsWithin] with y hy
+</span><span id="L530"><a href="#L530" aria-label="Line 530">530</a>        exact (hf y hy).1.2.trans_lt hxA
+</span><span id="L531"><a href="#L531" aria-label="Line 531">531</a>      have hx0 : x ∈ Icc 0 A := ⟨(hf b h).1.1.trans hx.le, hxA⟩
+</span><span id="L532"><a href="#L532" aria-label="Line 532">532</a>      have hxF : 0 &lt; F x b := (hf b h).2.symm.trans_lt (up b h (hf b h).1 hx0 hx)
+</span><span id="L533"><a href="#L533" aria-label="Line 533">533</a>      filter_upwards [self_mem_nhdsWithin, ((hb x hx0).1 b h).eventually
+</span><span id="L534"><a href="#L534" aria-label="Line 534">534</a>        (lt_mem_nhds hxF)] with y hy hy&#x27;
+</span><span id="L535"><a href="#L535" aria-label="Line 535">535</a>      exact ((up y hy).lt_iff_lt (hf y hy).1 hx0).mp ((hf y hy).2.trans_lt hy&#x27;)
+</span><span id="L536"><a href="#L536" aria-label="Line 536">536</a>  · intro b h
+</span><span id="L537"><a href="#L537" aria-label="Line 537">537</a>    refine ⟨(hf b h).1, fun a ha&#x27; =&gt; ⟨fun h&#x27; =&gt;
+</span><span id="L538"><a href="#L538" aria-label="Line 538">538</a>      (up b h).injOn ha&#x27; (hf b h).1 (h&#x27;.trans (hf b h).2.symm), ?_⟩⟩
+</span><span id="L539"><a href="#L539" aria-label="Line 539">539</a>    rintro rfl
+</span><span id="L540"><a href="#L540" aria-label="Line 540">540</a>    exact (hf b h).2
+</span><span id="L541"><a href="#L541" aria-label="Line 541">541</a>
+</span><span id="L542"><a href="#L542" aria-label="Line 542">542</a>end GHUX.Radiative
+</span></code></pre>
+</main><footer>© 2026 Carles Marín · With the help of an AI assistant. · <a href="../licencias.html">Credits and licences</a></footer></div></div></div><nav class="prev_up_next" aria-label="Reading"><button data-type="-1" aria-label="Smaller type">A−</button><button data-type="1" aria-label="Larger type">A+</button><a href="#main" aria-label="Back to top">↑</a></nav></body></html>

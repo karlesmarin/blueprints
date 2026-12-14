@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Secant.lean · GHU X · Blueprint</title><meta name="author" content="Carles Marín"><meta name="description" content="Five-site inverse seesaw. 54 results with proofs, a dependency map and formal verification scope."><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles/theme-blue.css"><link rel="stylesheet" href="../styles/classic.css"><link rel="stylesheet" href="../styles/ghu.css"><script defer src="../js/lector.js"></script></head>
+<body class="wide secondary" data-screen="codigo/Secant"><a href="#main" class="skip">Skip to content</a><header><button id="toc-toggle" aria-controls="contents" aria-expanded="false" aria-label="Show or hide contents">☰</button><h1 id="doc_title"><a href="../index.html"><span class="pc-emoji"><svg class="pc-bp" viewBox="0 0 32 32" width="1.15em" height="1.15em" role="img" aria-label="blueprint"><defs><linearGradient id="pc-bp-sheet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a7fd0"/><stop offset="1" stop-color="#123f7a"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="4" fill="url(#pc-bp-sheet)" stroke="#0d2f5c" stroke-width="1"/><path d="M4.5 2.2H27.5" stroke="#ffffff" stroke-opacity=".45" stroke-width="1" stroke-linecap="round"/><path d="M5 9H27M5 16H27M5 23H27M9 5V27M16 5V27M23 5V27" stroke="#ffffff" stroke-opacity=".16" stroke-width=".7"/><g transform="translate(2.5 1.1)" fill="none" stroke="#08264d" stroke-opacity=".75" stroke-width="1.5" stroke-linejoin="round"><path d="M16.00 15.91L16.78 17.30L15.86 18.11L14.57 17.18L13.41 17.73L13.30 19.32L12.10 19.51L11.51 18.03L10.24 17.86L9.29 19.15L8.17 18.65L8.48 17.09L7.50 16.26L6.01 16.83L5.34 15.81L6.44 14.66L6.07 13.43L4.50 13.10L4.49 11.88L6.04 11.51L6.39 10.27L5.25 9.15L5.90 8.12L7.40 8.65L8.36 7.79L8.02 6.24L9.12 5.72L10.10 6.97L11.37 6.77L11.92 5.28L13.13 5.44L13.27 7.02L14.45 7.54L15.72 6.58L16.65 7.37L15.91 8.78L16.62 9.85L18.21 9.73L18.57 10.90L17.18 11.69L17.20 12.97L18.61 13.73L18.28 14.90L16.68 14.82Z"/><path d="M17.31 16.96L16.07 15.97L16.77 14.85L18.21 15.53L19.21 15.00L19.45 13.43L20.77 13.47L20.90 15.06L21.86 15.66L23.34 15.08L23.96 16.25L22.65 17.15L22.61 18.29L23.86 19.28L23.15 20.40L21.72 19.72L20.71 20.25L20.48 21.82L19.15 21.78L19.03 20.19L18.07 19.59L16.58 20.17L15.96 19.00L17.27 18.10Z"/><circle cx="11.60" cy="12.40" r="1.90"/><circle cx="19.96" cy="17.63" r="1.10"/></g><g transform="translate(1.7 0)" fill="#ffffff" fill-opacity=".14" stroke="#ffffff" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"><path d="M16.00 15.91L16.78 17.30L15.86 18.11L14.57 17.18L13.41 17.73L13.30 19.32L12.10 19.51L11.51 18.03L10.24 17.86L9.29 19.15L8.17 18.65L8.48 17.09L7.50 16.26L6.01 16.83L5.34 15.81L6.44 14.66L6.07 13.43L4.50 13.10L4.49 11.88L6.04 11.51L6.39 10.27L5.25 9.15L5.90 8.12L7.40 8.65L8.36 7.79L8.02 6.24L9.12 5.72L10.10 6.97L11.37 6.77L11.92 5.28L13.13 5.44L13.27 7.02L14.45 7.54L15.72 6.58L16.65 7.37L15.91 8.78L16.62 9.85L18.21 9.73L18.57 10.90L17.18 11.69L17.20 12.97L18.61 13.73L18.28 14.90L16.68 14.82Z"/><path d="M17.31 16.96L16.07 15.97L16.77 14.85L18.21 15.53L19.21 15.00L19.45 13.43L20.77 13.47L20.90 15.06L21.86 15.66L23.34 15.08L23.96 16.25L22.65 17.15L22.61 18.29L23.86 19.28L23.15 20.40L21.72 19.72L20.71 20.25L20.48 21.82L19.15 21.78L19.03 20.19L18.07 19.59L16.58 20.17L15.96 19.00L17.27 18.10Z"/><circle cx="11.60" cy="12.40" r="1.90"/><circle cx="19.96" cy="17.63" r="1.10"/></g><path d="M8.6 27.2H23.4M8.6 25.9V28.5M23.4 25.9V28.5" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round"/></svg></span> Blueprint</a></h1><nav class="pc-opts" aria-label="Views"><a href="../index.html"><span aria-hidden="true">📘</span> Results</a><a href="../completo/index.html"><span aria-hidden="true">📖</span> Complete</a><a href="../tour.html"><span aria-hidden="true">🧭</span> Tour</a><a href="../guide.html"><span aria-hidden="true">▦</span> In 5</a><a href="../mapa.html"><span aria-hidden="true">🗺️</span> Map</a><a href="../pdf.html"><span aria-hidden="true">📕</span> PDF</a><a href="../dep_graph_document.html"><span aria-hidden="true">∿</span> Graph</a><a href="../referee.html"><span aria-hidden="true">🔎</span> Referee</a><a href="../lab/ghu-x-3d.html?lang=en" class="nav-lab"><span aria-hidden="true">◇</span> Lab 3D</a><a href="../como.html"><span aria-hidden="true">?</span> Help</a></nav></header>
+<div class="wrapper"><nav class="toc" id="contents" aria-label="Contents"><ul class="sub-toc-0"><li><a href="../index.html#top">At a glance</a></li><li><a href="../completo/1.html#sec:intro">1 What the spectrum leaves open</a></li><li><a href="../completo/2.html#sec:modelo">2 The ring, the two sites and the measured data</a></li><li><a href="../completo/3.html#sec:levi">3 A condition for a gauge–Higgs origin</a><button type="button" aria-expanded="false" aria-label="Results in section 3" aria-controls="toc-3">▶</button><ul id="toc-3" hidden><li><a href="../index.html#th:levi">Theorem 1 · The smallest SU(4) multiplet</a></li><li><a href="../index.html#pr:defecto">Proposition 1 · The cost of changing the couplings</a></li><li><a href="../index.html#cor:defectogeneral">Corollary 1 · A bound for mixed representations</a></li></ul></li><li><a href="../completo/4.html#sec:bordes">4 Which spectra and projections do the boundaries allow?</a><button type="button" aria-expanded="false" aria-label="Results in section 4" aria-controls="toc-4">▶</button><ul id="toc-4" hidden><li><a href="../index.html#th:triangulos">Theorem 2 · Triangle sums of weights</a></li><li><a href="../index.html#cor:socios">Corollary 2 · Partners required by the X charge</a></li><li><a href="../index.html#th:restoX">Theorem 3 · The residual order must divide six</a></li><li><a href="../index.html#pr:lineas">Proposition 2 · Allowed lines at the boundaries</a></li><li><a href="../index.html#th:pendientes">Theorem 4 · A discrete determinant law</a></li><li><a href="../index.html#th:tresramas">Theorem 5 · Local spectra of three families</a></li></ul></li><li><a href="../completo/5.html#sec:exacta">5 Inverting the thirteen masses</a><button type="button" aria-expanded="false" aria-label="Results in section 5" aria-controls="toc-5">▶</button><ul id="toc-5" hidden><li><a href="../index.html#th:exacto">Theorem 6 · Thirteen masses fix seven parameters</a></li><li><a href="../index.html#th:condicion">Theorem 7 · Cubic loss of stability</a></li><li><a href="../index.html#pr:positiva">Proposition 3 · Positive mixing and linear loss</a></li></ul></li><li><a href="../completo/6.html#sec:ondas">6 What an active current adds</a><button type="button" aria-expanded="false" aria-label="Results in section 6" aria-controls="toc-6">▶</button><ul id="toc-6" hidden><li><a href="../index.html#th:peso">Theorem 8 · What a residue adds</a></li><li><a href="../index.html#th:siete">Theorem 9 · Seven continuous data suffice</a></li><li><a href="../index.html#th:activa">Theorem 10 · Eight moments of one current</a></li><li><a href="../index.html#th:sonda">Theorem 11 · A readout at another site</a></li><li><a href="../index.html#co:seis">Corollary 3 · Six or seven moments on the faces</a></li><li><a href="../index.html#th:muestras">Theorem 12 · Eight high-transfer windows</a></li></ul></li><li><a href="../completo/7.html#sec:menores">7 Which zeros depend only on the conserving sector?</a><button type="button" aria-expanded="false" aria-label="Results in section 7" aria-controls="toc-7">▶</button><ul id="toc-7" hidden><li><a href="../index.html#th:menores">Theorem 13 · Rank at fixed transfer</a></li><li><a href="../index.html#co:puertos">Corollary 4 · The location of the channels</a></li><li><a href="../index.html#th:sector">Theorem 14 · The universal half-plane criterion</a></li><li><a href="../index.html#co:rango">Corollary 5 · Integrated rank and observability</a></li><li><a href="../index.html#lem:monotono">Lemma 1 · A response rising from zero to one</a></li><li><a href="../index.html#co:dosmodulos">Corollary 6 · Two moduli fix the coupling</a></li><li><a href="../index.html#th:relativa">Theorem 15 · Two windows without gain calibration</a></li></ul></li><li><a href="../completo/8.html#sec:interna">8 A Majorana phase visible in the masses</a><button type="button" aria-expanded="false" aria-label="Results in section 8" aria-controls="toc-8">▶</button><ul id="toc-8" hidden><li><a href="../index.html#pr:camino">Proposition 4 · First path sensitive to phase</a></li><li><a href="../index.html#co:tres">Corollary 7 · Three data with known geometry</a></li><li><a href="../index.html#th:direcciones">Theorem 16 · When orientation is recoverable</a></li><li><a href="../index.html#co:vuelta">Corollary 8 · Ring twist and internal phase</a></li><li><a href="../index.html#co:sondacompleja">Corollary 9 · Complex reconstruction from ten data</a></li><li><a href="../index.html#th:interno">Theorem 17 · One or three positive roots</a></li></ul></li><li><a href="../completo/9.html#sec:toro">9 Two phases and a torus</a><button type="button" aria-expanded="false" aria-label="Results in section 9" aria-controls="toc-9">▶</button><ul id="toc-9" hidden><li><a href="../index.html#th:disjuntos">Theorem 18 · Disjoint zeros in three families</a></li><li><a href="../index.html#th:toro">Theorem 19 · Four intensities determine two phases</a></li><li><a href="../index.html#pr:lazo">Proposition 5 · A winding jump orients a loop</a></li><li><a href="../index.html#th:doslazos">Theorem 20 · Two loops at the benchmark</a></li></ul></li><li><a href="../completo/10.html#sec:colision">10 A uniform energy bound for the effective model</a><button type="button" aria-expanded="false" aria-label="Results in section 10" aria-controls="toc-10">▶</button><ul id="toc-10" hidden><li><a href="../index.html#th:envolvente">Theorem 21 · A uniform propagator bound</a></li><li><a href="../index.html#th:tasa">Theorem 22 · A bound at every energy</a></li></ul></li><li><a href="../completo/11.html#sec:secantes">11 Two flavours in finite angular windows</a><button type="button" aria-expanded="false" aria-label="Results in section 11" aria-controls="toc-11">▶</button><ul id="toc-11" hidden><li><a href="../index.html#th:secantes">Theorem 23 · Secants of the phase torus</a></li><li><a href="../index.html#th:tres-triangulos">Theorem 24 · Three triangles count ambiguities</a></li><li><a href="../index.html#pr:triples">Proposition 6 · One triple or several pairs</a></li><li><a href="../index.html#pr:holder">Proposition 7 · Cubic stability at the boundary</a></li><li><a href="../index.html#co:nulos-ventanas">Corollary 10 · When a component vanishes</a></li><li><a href="../index.html#pr:minimo-secantes">Proposition 8 · The two-flavour minimum</a></li><li><a href="../index.html#pr:ventanas-secantes">Proposition 9 · Angular acceptance transitions</a></li></ul></li><li><a href="../completo/12.html#sec:datos">12 What reaches the experiments</a><button type="button" aria-expanded="false" aria-label="Results in section 12" aria-controls="toc-12">▶</button><ul id="toc-12" hidden><li><a href="../index.html#pr:triW">Proposition 10 · A triangle for the W and Z currents</a></li><li><a href="../index.html#pr:dipolo">Proposition 11 · When the dipole vanishes</a></li><li><a href="../index.html#pr:radiativa">Proposition 12 · The one-loop cancellation curve</a></li><li><a href="../index.html#pr:solapamiento">Proposition 13 · A second interference maximum</a></li></ul></li><li><a href="../completo/13.html#sec:conclusiones">13 Conclusions and scope</a></li><li><a href="../completo/14.html#sec:abiertas">14 Open questions</a></li><li><a href="../completo/A.html#sec:separacion">A Uniform separation and mass ordering</a><button type="button" aria-expanded="false" aria-label="Results in section A" aria-controls="toc-A">▶</button><ul id="toc-A" hidden><li><a href="../index.html#lem:separacion">Lemma 2 · A gap between the six pairs</a></li><li><a href="../index.html#cor:estricta">Corollary 11 · Strict splittings and the light mass</a></li></ul></li><li><a href="../completo/B.html#app:entradas">B Three-family inputs and rounding</a></li><li><a href="../completo/C.html#app:peso">C Stability from active weights</a><button type="button" aria-expanded="false" aria-label="Results in section C" aria-controls="toc-C">▶</button><ul id="toc-C" hidden><li><a href="../index.html#lem:peso">Lemma 3 · One residue removes degeneracy</a></li></ul></li><li><a href="../completo/D.html#app:activa">D Visibility of all thirteen modes and stability without signs</a><button type="button" aria-expanded="false" aria-label="Results in section D" aria-controls="toc-D">▶</button><ul id="toc-D" hidden><li><a href="../index.html#lem:ciclico">Lemma 4 · All thirteen modes are visible</a></li></ul></li><li><a href="../completo/E.html#sec:pares">E Mathematical supplement on coincidences and entanglement</a><button type="button" aria-expanded="false" aria-label="Results in section E" aria-controls="toc-E">▶</button><ul id="toc-E" hidden><li><a href="../index.html#prop:testpar">Proposition 14 · An absolute entanglement test</a></li><li><a href="../index.html#prop:visibilidadpar">Proposition 15 · A separable imitation of visibility</a></li></ul></li><li><a href="../figuras.html">Figures · 19</a></li><li><a href="../tablas.html">Tables · 11</a></li><li><a href="../completo/bibliografia.html#sec:biblio">References · 169</a></li><li><a href="../licencias.html">Credits and licences</a></li></ul></nav><div class="content" id="scroller"><div class="content-wrapper"><main class="main-text" id="main" tabindex="-1">
+<section class="card" id="top"><div class="mast"><h1>Secant.lean</h1></div><div class="actions"><a href="../referee.html#th:secantes">Theorem 23</a><a href="../licencias/lean.txt">Apache 2.0</a></div><p>Reading copy with original line numbers. Source comments retain their original language. The internal technical note is omitted. The digest covers the original UTF-8 file with LF line endings.</p><p><code>lean/GHUX/Secant.lean · leanprover/lean4:v4.35.0</code></p><p><code>SHA-256 · ad6e1fa48e8dc646dfe228f8b02a496c7fcb7887f089546aaec7e0034b3c58a2</code></p><div class="tab scroll"><table><thead><tr><th>Declaration</th><th>Line</th><th>Axioms</th></tr></thead><tbody><tr><td><a href="#L261"><code>GHUX.Secant.metric_all</code></a></td><td>L261</td><td><code>propext, Classical.choice, Quot.sound</code></td></tr><tr><td><a href="#L369"><code>GHUX.Secant.tangent_iff</code></a></td><td>L369</td><td><code>propext, Classical.choice, Quot.sound</code></td></tr><tr><td><a href="#L383"><code>GHUX.Secant.secant_iff</code></a></td><td>L383</td><td><code>propext, Classical.choice, Quot.sound</code></td></tr><tr><td><a href="#L420"><code>GHUX.Secant.unique_endpoints</code></a></td><td>L420</td><td><code>propext, Classical.choice, Quot.sound</code></td></tr></tbody></table></div></section><pre class="sourcecode"><code><span id="L1"><a href="#L1" aria-label="Line 1">1</a>/-
+</span><span id="L2"><a href="#L2" aria-label="Line 2">2</a>Copyright (c) 2026 Carles Marín. All rights reserved.
+</span><span id="L3"><a href="#L3" aria-label="Line 3">3</a>Released under Apache 2.0 license as described in the file LICENSE.
+</span><span id="L4"><a href="#L4" aria-label="Line 4">4</a>Authors: Carles Marín, (AI assistant)
+</span><span id="L5"><a href="#L5" aria-label="Line 5">5</a>-/
+</span><span id="L6"><a href="#L6" aria-label="Line 6">6</a>import Mathlib.Analysis.Complex.Norm
+</span><span id="L7"><a href="#L7" aria-label="Line 7">7</a>import Mathlib.Tactic.FieldSimp
+</span><span id="L8"><a href="#L8" aria-label="Line 8">8</a>import Mathlib.Tactic.Ring
+</span><span id="L9"><a href="#L9" aria-label="Line 9">9</a>import Mathlib.Tactic.Linarith
+</span><span id="L10"><a href="#L10" aria-label="Line 10">10</a>import Mathlib.Tactic.LinearCombination
+</span><span id="L11"><a href="#L11" aria-label="Line 11">11</a>import Mathlib.Tactic.Positivity
+</span><span id="L12"><a href="#L12" aria-label="Line 12">12</a>
+</span><span id="L13"><a href="#L13" aria-label="Line 13">13</a>/-!
+</span><span id="L14"><a href="#L14" aria-label="Line 14">14</a># Direcciones secantes y tangentes del toro de fases
+</span><span id="L15"><a href="#L15" aria-label="Line 15">15</a>
+</span><span id="L16"><a href="#L16" aria-label="Line 16">16</a>Formaliza `th:secantes` para el toro (u,v,u*v), con u y v de módulo uno.
+</span><span id="L17"><a href="#L17" aria-label="Line 17">17</a>La orientación de la recta elige el orden de los extremos de la cuerda.
+</span><span id="L18"><a href="#L18" aria-label="Line 18">18</a>La semilongitud escalar t es positiva para una cuerda y cero para un vector
+</span><span id="L19"><a href="#L19" aria-label="Line 19">19</a>tangente. El área de Herón fija t y determina los dos puntos medios si las
+</span><span id="L20"><a href="#L20" aria-label="Line 20">20</a>tres componentes de la dirección son no nulas. Las direcciones con ceros
+</span><span id="L21"><a href="#L21" aria-label="Line 21">21</a>se tratan también. El resultado es geométrico y no supone datos de un detector.
+</span><span id="L22"><a href="#L22" aria-label="Line 22">22</a>-/
+</span><span id="L23"><a href="#L23" aria-label="Line 23">23</a>
+</span><span id="L24"><a href="#L24" aria-label="Line 24">24</a>
+</span><span id="L25"><a href="#L25" aria-label="Line 25">25</a>
+</span><span id="L26"><a href="#L26" aria-label="Line 26">26</a>
+</span><span id="L27"><a href="#L27" aria-label="Line 27">27</a>
+</span><span id="L28"><a href="#L28" aria-label="Line 28">28</a>
+</span><span id="L29"><a href="#L29" aria-label="Line 29">29</a>open scoped ComplexConjugate
+</span><span id="L30"><a href="#L30" aria-label="Line 30">30</a>
+</span><span id="L31"><a href="#L31" aria-label="Line 31">31</a>namespace GHUX.Secant
+</span><span id="L32"><a href="#L32" aria-label="Line 32">32</a>
+</span><span id="L33"><a href="#L33" aria-label="Line 33">33</a>noncomputable section
+</span><span id="L34"><a href="#L34" aria-label="Line 34">34</a>
+</span><span id="L35"><a href="#L35" aria-label="Line 35">35</a>/-- El producto de Herón de los tres módulos. -/
+</span><span id="L36"><a href="#L36" aria-label="Line 36">36</a>def H (a b c : ℂ) : ℝ :=
+</span><span id="L37"><a href="#L37" aria-label="Line 37">37</a>  (‖a‖+‖b‖+‖c‖)*(‖b‖+‖c‖-‖a‖)*(‖c‖+‖a‖-‖b‖)*(‖a‖+‖b‖-‖c‖)
+</span><span id="L38"><a href="#L38" aria-label="Line 38">38</a>
+</span><span id="L39"><a href="#L39" aria-label="Line 39">39</a>/-- Obstrucción cúbica. -/
+</span><span id="L40"><a href="#L40" aria-label="Line 40">40</a>def P (a b c : ℂ) : ℝ := (a*b*conj c).re
+</span><span id="L41"><a href="#L41" aria-label="Line 41">41</a>
+</span><span id="L42"><a href="#L42" aria-label="Line 42">42</a>/-- Pares orientados de extremos. La dirección es no nula y t &gt; 0 al
+</span><span id="L43"><a href="#L43" aria-label="Line 43">43</a>hablar de una cuerda. -/
+</span><span id="L44"><a href="#L44" aria-label="Line 44">44</a>def Endpoints (a b c : ℂ) (t : ℝ) (u v u&#x27; v&#x27; : ℂ) : Prop :=
+</span><span id="L45"><a href="#L45" aria-label="Line 45">45</a>  Complex.normSq u = 1 ∧ Complex.normSq v = 1 ∧
+</span><span id="L46"><a href="#L46" aria-label="Line 46">46</a>  Complex.normSq u&#x27; = 1 ∧ Complex.normSq v&#x27; = 1 ∧
+</span><span id="L47"><a href="#L47" aria-label="Line 47">47</a>  u-u&#x27; = 2*(t : ℂ)*a ∧ v-v&#x27; = 2*(t : ℂ)*b ∧ u*v-u&#x27;*v&#x27; = 2*(t : ℂ)*c
+</span><span id="L48"><a href="#L48" aria-label="Line 48">48</a>
+</span><span id="L49"><a href="#L49" aria-label="Line 49">49</a>/-- Vectores tangentes en la parametrización por las fases. -/
+</span><span id="L50"><a href="#L50" aria-label="Line 50">50</a>def Tangent (a b c : ℂ) : Prop :=
+</span><span id="L51"><a href="#L51" aria-label="Line 51">51</a>  ∃ (u v : ℂ) (r s : ℝ), Complex.normSq u = 1 ∧ Complex.normSq v = 1 ∧
+</span><span id="L52"><a href="#L52" aria-label="Line 52">52</a>    a = Complex.I * r * u ∧ b = Complex.I * s * v ∧
+</span><span id="L53"><a href="#L53" aria-label="Line 53">53</a>    c = Complex.I * (↑(r+s : ℝ)) * u * v
+</span><span id="L54"><a href="#L54" aria-label="Line 54">54</a>
+</span><span id="L55"><a href="#L55" aria-label="Line 55">55</a>/-- Las condiciones del círculo en su punto medio. -/
+</span><span id="L56"><a href="#L56" aria-label="Line 56">56</a>def Mid (a u : ℂ) (t : ℝ) : Prop :=
+</span><span id="L57"><a href="#L57" aria-label="Line 57">57</a>  (u*conj a).re = 0 ∧ Complex.normSq u + t^2 * Complex.normSq a = 1
+</span><span id="L58"><a href="#L58" aria-label="Line 58">58</a>
+</span><span id="L59"><a href="#L59" aria-label="Line 59">59</a>/-- Compatibilidad de los dos puntos medios con la tercera coordenada. -/
+</span><span id="L60"><a href="#L60" aria-label="Line 60">60</a>def Fiber (a b c : ℂ) (t : ℝ) (u v : ℂ) : Prop :=
+</span><span id="L61"><a href="#L61" aria-label="Line 61">61</a>  Mid a u t ∧ Mid b v t ∧ a*v+b*u = c
+</span><span id="L62"><a href="#L62" aria-label="Line 62">62</a>
+</span><span id="L63"><a href="#L63" aria-label="Line 63">63</a>variable {a b c u v u&#x27; v&#x27; : ℂ} {t : ℝ}
+</span><span id="L64"><a href="#L64" aria-label="Line 64">64</a>
+</span><span id="L65"><a href="#L65" aria-label="Line 65">65</a>theorem heron_polynomial (a b c : ℂ) :
+</span><span id="L66"><a href="#L66" aria-label="Line 66">66</a>    H a b c = 4 * Complex.normSq b * Complex.normSq c -
+</span><span id="L67"><a href="#L67" aria-label="Line 67">67</a>      (Complex.normSq c + Complex.normSq b - Complex.normSq a)^2 := by
+</span><span id="L68"><a href="#L68" aria-label="Line 68">68</a>  unfold H
+</span><span id="L69"><a href="#L69" aria-label="Line 69">69</a>  rw [Complex.normSq_eq_norm_sq, Complex.normSq_eq_norm_sq, Complex.normSq_eq_norm_sq]
+</span><span id="L70"><a href="#L70" aria-label="Line 70">70</a>  ring
+</span><span id="L71"><a href="#L71" aria-label="Line 71">71</a>
+</span><span id="L72"><a href="#L72" aria-label="Line 72">72</a>private theorem mid_iff (ht : 0 &lt; t) :
+</span><span id="L73"><a href="#L73" aria-label="Line 73">73</a>    Mid a u t ↔ Complex.normSq (u+(t:ℂ)*a) = 1 ∧ Complex.normSq (u-(t:ℂ)*a) = 1 := by
+</span><span id="L74"><a href="#L74" aria-label="Line 74">74</a>  unfold Mid
+</span><span id="L75"><a href="#L75" aria-label="Line 75">75</a>  have hr : (u * conj ((t:ℂ) * a)).re = t * (u * conj a).re := by
+</span><span id="L76"><a href="#L76" aria-label="Line 76">76</a>    rw [map_mul, Complex.conj_ofReal, mul_left_comm, Complex.mul_re]
+</span><span id="L77"><a href="#L77" aria-label="Line 77">77</a>    simp
+</span><span id="L78"><a href="#L78" aria-label="Line 78">78</a>  rw [Complex.normSq_add, Complex.normSq_sub, Complex.normSq_mul, Complex.normSq_ofReal,hr]
+</span><span id="L79"><a href="#L79" aria-label="Line 79">79</a>  constructor
+</span><span id="L80"><a href="#L80" aria-label="Line 80">80</a>  · rintro ⟨hu,hn⟩
+</span><span id="L81"><a href="#L81" aria-label="Line 81">81</a>    rw [hu]
+</span><span id="L82"><a href="#L82" aria-label="Line 82">82</a>    constructor &lt;;&gt; linarith only [hn]
+</span><span id="L83"><a href="#L83" aria-label="Line 83">83</a>  · rintro ⟨h₁,h₂⟩
+</span><span id="L84"><a href="#L84" aria-label="Line 84">84</a>    refine ⟨?_,by linarith only [h₁,h₂]⟩
+</span><span id="L85"><a href="#L85" aria-label="Line 85">85</a>    apply mul_left_cancel₀ ht.ne&#x27;
+</span><span id="L86"><a href="#L86" aria-label="Line 86">86</a>    linarith only [h₁,h₂]
+</span><span id="L87"><a href="#L87" aria-label="Line 87">87</a>
+</span><span id="L88"><a href="#L88" aria-label="Line 88">88</a>private theorem from_mid (ht : 0 &lt; t) (h : Fiber a b c t u v) :
+</span><span id="L89"><a href="#L89" aria-label="Line 89">89</a>    Endpoints a b c t (u+(t:ℂ)*a) (v+(t:ℂ)*b) (u-(t:ℂ)*a) (v-(t:ℂ)*b) := by
+</span><span id="L90"><a href="#L90" aria-label="Line 90">90</a>  obtain ⟨hu,hv,he⟩ := h
+</span><span id="L91"><a href="#L91" aria-label="Line 91">91</a>  obtain ⟨h₁,h₂⟩ := (mid_iff ht).mp hu
+</span><span id="L92"><a href="#L92" aria-label="Line 92">92</a>  obtain ⟨h₃,h₄⟩ := (mid_iff ht).mp hv
+</span><span id="L93"><a href="#L93" aria-label="Line 93">93</a>  refine ⟨h₁,h₃,h₂,h₄,by ring,by ring,?_⟩
+</span><span id="L94"><a href="#L94" aria-label="Line 94">94</a>  rw [← he]; ring
+</span><span id="L95"><a href="#L95" aria-label="Line 95">95</a>
+</span><span id="L96"><a href="#L96" aria-label="Line 96">96</a>private theorem to_mid (ht : 0 &lt; t) (h : Endpoints a b c t u v u&#x27; v&#x27;) :
+</span><span id="L97"><a href="#L97" aria-label="Line 97">97</a>    ∃ x y, Fiber a b c t x y ∧
+</span><span id="L98"><a href="#L98" aria-label="Line 98">98</a>      u = x+(t:ℂ)*a ∧ v = y+(t:ℂ)*b ∧ u&#x27; = x-(t:ℂ)*a ∧ v&#x27; = y-(t:ℂ)*b := by
+</span><span id="L99"><a href="#L99" aria-label="Line 99">99</a>  obtain ⟨hu,hv,hu&#x27;,hv&#x27;,ha,hb,hc⟩ := h
+</span><span id="L100"><a href="#L100" aria-label="Line 100">100</a>  let x := u-(t:ℂ)*a
+</span><span id="L101"><a href="#L101" aria-label="Line 101">101</a>  let y := v-(t:ℂ)*b
+</span><span id="L102"><a href="#L102" aria-label="Line 102">102</a>  have h₁ : u = x+(t:ℂ)*a := by unfold x; ring
+</span><span id="L103"><a href="#L103" aria-label="Line 103">103</a>  have h₂ : v = y+(t:ℂ)*b := by unfold y; ring
+</span><span id="L104"><a href="#L104" aria-label="Line 104">104</a>  have h₃ : u&#x27; = x-(t:ℂ)*a := by unfold x; linear_combination -ha
+</span><span id="L105"><a href="#L105" aria-label="Line 105">105</a>  have h₄ : v&#x27; = y-(t:ℂ)*b := by unfold y; linear_combination -hb
+</span><span id="L106"><a href="#L106" aria-label="Line 106">106</a>  refine ⟨x,y,⟨(mid_iff ht).mpr ⟨h₁ ▸ hu,h₃ ▸ hu&#x27;⟩,
+</span><span id="L107"><a href="#L107" aria-label="Line 107">107</a>    (mid_iff ht).mpr ⟨h₂ ▸ hv,h₄ ▸ hv&#x27;⟩,?_⟩,h₁,h₂,h₃,h₄⟩
+</span><span id="L108"><a href="#L108" aria-label="Line 108">108</a>  rw [h₁,h₂,h₃,h₄] at hc
+</span><span id="L109"><a href="#L109" aria-label="Line 109">109</a>  apply mul_left_cancel₀ (show 2*(t:ℂ) ≠ 0 from
+</span><span id="L110"><a href="#L110" aria-label="Line 110">110</a>    mul_ne_zero two_ne_zero (Complex.ofReal_ne_zero.mpr ht.ne&#x27;))
+</span><span id="L111"><a href="#L111" aria-label="Line 111">111</a>  linear_combination hc
+</span><span id="L112"><a href="#L112" aria-label="Line 112">112</a>
+</span><span id="L113"><a href="#L113" aria-label="Line 113">113</a>private theorem pure_imag {x y : ℂ} (hy : y ≠ 0) :
+</span><span id="L114"><a href="#L114" aria-label="Line 114">114</a>    (x*conj y).re = 0 ↔ ∃ z : ℝ, x = Complex.I * z * y := by
+</span><span id="L115"><a href="#L115" aria-label="Line 115">115</a>  constructor
+</span><span id="L116"><a href="#L116" aria-label="Line 116">116</a>  · intro h
+</span><span id="L117"><a href="#L117" aria-label="Line 117">117</a>    have hz : (x/y).re = 0 := by
+</span><span id="L118"><a href="#L118" aria-label="Line 118">118</a>      rw [Complex.div_re, ← add_div]
+</span><span id="L119"><a href="#L119" aria-label="Line 119">119</a>      rw [Complex.mul_re, Complex.conj_re, Complex.conj_im, mul_neg, sub_neg_eq_add] at h
+</span><span id="L120"><a href="#L120" aria-label="Line 120">120</a>      rw [h,zero_div]
+</span><span id="L121"><a href="#L121" aria-label="Line 121">121</a>    refine ⟨(x/y).im,?_⟩
+</span><span id="L122"><a href="#L122" aria-label="Line 122">122</a>    have hh : x/y = Complex.I * ((x/y).im:ℂ) := by
+</span><span id="L123"><a href="#L123" aria-label="Line 123">123</a>      apply Complex.ext &lt;;&gt; simp [hz]
+</span><span id="L124"><a href="#L124" aria-label="Line 124">124</a>    exact (div_eq_iff hy).mp hh
+</span><span id="L125"><a href="#L125" aria-label="Line 125">125</a>  · rintro ⟨z,rfl⟩
+</span><span id="L126"><a href="#L126" aria-label="Line 126">126</a>    rw [mul_assoc,Complex.mul_conj]
+</span><span id="L127"><a href="#L127" aria-label="Line 127">127</a>    simp
+</span><span id="L128"><a href="#L128" aria-label="Line 128">128</a>
+</span><span id="L129"><a href="#L129" aria-label="Line 129">129</a>private theorem symmetric (x y : ℂ) : (x*conj y).re = (y*conj x).re := by
+</span><span id="L130"><a href="#L130" aria-label="Line 130">130</a>  rw [Complex.mul_re,Complex.mul_re,Complex.conj_re,Complex.conj_re,
+</span><span id="L131"><a href="#L131" aria-label="Line 131">131</a>    Complex.conj_im,Complex.conj_im]; ring
+</span><span id="L132"><a href="#L132" aria-label="Line 132">132</a>
+</span><span id="L133"><a href="#L133" aria-label="Line 133">133</a>private theorem mid_zero :
+</span><span id="L134"><a href="#L134" aria-label="Line 134">134</a>    Mid a u 0 ↔ Complex.normSq u = 1 ∧ ∃ r : ℝ, a = Complex.I * r * u := by
+</span><span id="L135"><a href="#L135" aria-label="Line 135">135</a>  simp only [Mid,zero_pow (by decide : 2 ≠ 0),zero_mul,add_zero,symmetric u a]
+</span><span id="L136"><a href="#L136" aria-label="Line 136">136</a>  constructor
+</span><span id="L137"><a href="#L137" aria-label="Line 137">137</a>  · rintro ⟨ha,hu⟩
+</span><span id="L138"><a href="#L138" aria-label="Line 138">138</a>    have hne : u ≠ 0 := fun h =&gt; by simp [h] at hu
+</span><span id="L139"><a href="#L139" aria-label="Line 139">139</a>    exact ⟨hu,(pure_imag hne).mp ha⟩
+</span><span id="L140"><a href="#L140" aria-label="Line 140">140</a>  · rintro ⟨hu,ha⟩
+</span><span id="L141"><a href="#L141" aria-label="Line 141">141</a>    have hne : u ≠ 0 := fun h =&gt; by simp [h] at hu
+</span><span id="L142"><a href="#L142" aria-label="Line 142">142</a>    exact ⟨(pure_imag hne).mpr ha,hu⟩
+</span><span id="L143"><a href="#L143" aria-label="Line 143">143</a>
+</span><span id="L144"><a href="#L144" aria-label="Line 144">144</a>private theorem tangent_iff_fiber :
+</span><span id="L145"><a href="#L145" aria-label="Line 145">145</a>    Tangent a b c ↔ ∃ u v, Fiber a b c 0 u v := by
+</span><span id="L146"><a href="#L146" aria-label="Line 146">146</a>  constructor
+</span><span id="L147"><a href="#L147" aria-label="Line 147">147</a>  · rintro ⟨x,y,r,s,hx,hy,ha,hb,hc⟩
+</span><span id="L148"><a href="#L148" aria-label="Line 148">148</a>    refine ⟨x,y,(mid_zero.mpr ⟨hx,r,ha⟩),(mid_zero.mpr ⟨hy,s,hb⟩),?_⟩
+</span><span id="L149"><a href="#L149" aria-label="Line 149">149</a>    rw [ha,hb,hc,Complex.ofReal_add]; ring
+</span><span id="L150"><a href="#L150" aria-label="Line 150">150</a>  · rintro ⟨x,y,hx,hy,he⟩
+</span><span id="L151"><a href="#L151" aria-label="Line 151">151</a>    obtain ⟨h₁,r,ha⟩ := mid_zero.mp hx
+</span><span id="L152"><a href="#L152" aria-label="Line 152">152</a>    obtain ⟨h₂,s,hb⟩ := mid_zero.mp hy
+</span><span id="L153"><a href="#L153" aria-label="Line 153">153</a>    refine ⟨x,y,r,s,h₁,h₂,ha,hb,?_⟩
+</span><span id="L154"><a href="#L154" aria-label="Line 154">154</a>    rw [← he,ha,hb,Complex.ofReal_add]; ring
+</span><span id="L155"><a href="#L155" aria-label="Line 155">155</a>
+</span><span id="L156"><a href="#L156" aria-label="Line 156">156</a>private theorem sq_rot (r : ℝ) (x : ℂ) :
+</span><span id="L157"><a href="#L157" aria-label="Line 157">157</a>    Complex.normSq (Complex.I * r * x) = Complex.normSq x * r^2 := by
+</span><span id="L158"><a href="#L158" aria-label="Line 158">158</a>  rw [Complex.normSq_mul,Complex.normSq_mul, Complex.normSq_I, Complex.normSq_ofReal]
+</span><span id="L159"><a href="#L159" aria-label="Line 159">159</a>  ring
+</span><span id="L160"><a href="#L160" aria-label="Line 160">160</a>
+</span><span id="L161"><a href="#L161" aria-label="Line 161">161</a>private theorem mid_nonzero (ha : a ≠ 0) :
+</span><span id="L162"><a href="#L162" aria-label="Line 162">162</a>    Mid a u t ↔ ∃ r : ℝ, u = Complex.I * r * a ∧ Complex.normSq a * (t^2 + r^2) = 1 := by
+</span><span id="L163"><a href="#L163" aria-label="Line 163">163</a>  rw [Mid,pure_imag ha]
+</span><span id="L164"><a href="#L164" aria-label="Line 164">164</a>  constructor
+</span><span id="L165"><a href="#L165" aria-label="Line 165">165</a>  · rintro ⟨⟨r,rfl⟩,hr⟩
+</span><span id="L166"><a href="#L166" aria-label="Line 166">166</a>    rw [sq_rot] at hr
+</span><span id="L167"><a href="#L167" aria-label="Line 167">167</a>    exact ⟨r,rfl,by linarith only [hr]⟩
+</span><span id="L168"><a href="#L168" aria-label="Line 168">168</a>  · rintro ⟨r,rfl,hr⟩
+</span><span id="L169"><a href="#L169" aria-label="Line 169">169</a>    refine ⟨⟨r,rfl⟩,?_⟩
+</span><span id="L170"><a href="#L170" aria-label="Line 170">170</a>    rw [sq_rot]
+</span><span id="L171"><a href="#L171" aria-label="Line 171">171</a>    linarith only [hr]
+</span><span id="L172"><a href="#L172" aria-label="Line 172">172</a>
+</span><span id="L173"><a href="#L173" aria-label="Line 173">173</a>private theorem fiber_nonzero (ha : a ≠ 0) (hb : b ≠ 0) :
+</span><span id="L174"><a href="#L174" aria-label="Line 174">174</a>    Fiber a b c t u v ↔ ∃ r s : ℝ,
+</span><span id="L175"><a href="#L175" aria-label="Line 175">175</a>      u = Complex.I * r * a ∧ v = Complex.I * s * b ∧
+</span><span id="L176"><a href="#L176" aria-label="Line 176">176</a>      Complex.normSq a * (t^2+r^2) = 1 ∧ Complex.normSq b * (t^2+s^2) = 1 ∧
+</span><span id="L177"><a href="#L177" aria-label="Line 177">177</a>      c = Complex.I * (↑(r+s : ℝ)) * (a*b) := by
+</span><span id="L178"><a href="#L178" aria-label="Line 178">178</a>  rw [Fiber,mid_nonzero ha,mid_nonzero hb]
+</span><span id="L179"><a href="#L179" aria-label="Line 179">179</a>  constructor
+</span><span id="L180"><a href="#L180" aria-label="Line 180">180</a>  · rintro ⟨⟨r,rfl,hr⟩,⟨s,rfl,hs⟩,he⟩
+</span><span id="L181"><a href="#L181" aria-label="Line 181">181</a>    refine ⟨r,s,rfl,rfl,hr,hs,?_⟩
+</span><span id="L182"><a href="#L182" aria-label="Line 182">182</a>    rw [← he,Complex.ofReal_add]; ring
+</span><span id="L183"><a href="#L183" aria-label="Line 183">183</a>  · rintro ⟨r,s,rfl,rfl,hr,hs,rfl⟩
+</span><span id="L184"><a href="#L184" aria-label="Line 184">184</a>    refine ⟨⟨r,rfl,hr⟩,⟨s,rfl,hs⟩,?_⟩
+</span><span id="L185"><a href="#L185" aria-label="Line 185">185</a>    rw [Complex.ofReal_add]; ring
+</span><span id="L186"><a href="#L186" aria-label="Line 186">186</a>
+</span><span id="L187"><a href="#L187" aria-label="Line 187">187</a>/-- El producto de Herón mide la longitud de la cuerda, también si es
+</span><span id="L188"><a href="#L188" aria-label="Line 188">188</a>tangente o si el tercer coeficiente de la dirección vale cero. -/
+</span><span id="L189"><a href="#L189" aria-label="Line 189">189</a>private theorem metric {A B C d r s : ℝ} (hd : C = A*B*d^2) (hrs : d = r+s)
+</span><span id="L190"><a href="#L190" aria-label="Line 190">190</a>    (hr : A*(t^2+r^2)=1) (hs : B*(t^2+s^2)=1) :
+</span><span id="L191"><a href="#L191" aria-label="Line 191">191</a>    C+B-A = 2*A*B*d*r ∧ 4*B*C - (C+B-A)^2 = 4*A*B*C*t^2 := by
+</span><span id="L192"><a href="#L192" aria-label="Line 192">192</a>  have h : C+B-A = 2*A*B*d*r := by
+</span><span id="L193"><a href="#L193" aria-label="Line 193">193</a>    rw [hd,hrs]
+</span><span id="L194"><a href="#L194" aria-label="Line 194">194</a>    linear_combination -B*hr + A*hs
+</span><span id="L195"><a href="#L195" aria-label="Line 195">195</a>  refine ⟨h,?_⟩
+</span><span id="L196"><a href="#L196" aria-label="Line 196">196</a>  rw [h,hd]
+</span><span id="L197"><a href="#L197" aria-label="Line 197">197</a>  linear_combination -4*A*B^2*d^2 * hr
+</span><span id="L198"><a href="#L198" aria-label="Line 198">198</a>
+</span><span id="L199"><a href="#L199" aria-label="Line 199">199</a>private theorem metric_exists {A B C d : ℝ} (hA : 0 &lt; A) (hB : 0 &lt; B) (hC : 0 &lt; C)
+</span><span id="L200"><a href="#L200" aria-label="Line 200">200</a>    (hd : C = A*B*d^2)
+</span><span id="L201"><a href="#L201" aria-label="Line 201">201</a>    (hH : 4*B*C - (C+B-A)^2 = 4*A*B*C*t^2) :
+</span><span id="L202"><a href="#L202" aria-label="Line 202">202</a>    ∃ r s : ℝ, d = r+s ∧ A*(t^2+r^2)=1 ∧ B*(t^2+s^2)=1 := by
+</span><span id="L203"><a href="#L203" aria-label="Line 203">203</a>  have hd0 : d ≠ 0 := by intro h; rw [h] at hd; simp at hd; exact hC.ne&#x27; hd
+</span><span id="L204"><a href="#L204" aria-label="Line 204">204</a>  let r := (C+B-A)/(2*A*B*d)
+</span><span id="L205"><a href="#L205" aria-label="Line 205">205</a>  have he : C+B-A = 2*A*B*d*r := by
+</span><span id="L206"><a href="#L206" aria-label="Line 206">206</a>    unfold r
+</span><span id="L207"><a href="#L207" aria-label="Line 207">207</a>    rw [mul_div_cancel₀ _ (by positivity)]
+</span><span id="L208"><a href="#L208" aria-label="Line 208">208</a>  have he&#x27; : (C+B-A)^2 = 4*A*B*C*r^2 := by rw [he,hd]; ring
+</span><span id="L209"><a href="#L209" aria-label="Line 209">209</a>  have hr : A*(t^2+r^2)=1 := by
+</span><span id="L210"><a href="#L210" aria-label="Line 210">210</a>    apply mul_left_cancel₀ (show 4*B*C ≠ 0 by positivity)
+</span><span id="L211"><a href="#L211" aria-label="Line 211">211</a>    linear_combination -hH - he&#x27;
+</span><span id="L212"><a href="#L212" aria-label="Line 212">212</a>  have hs : B*(t^2+(d-r)^2)=1 := by
+</span><span id="L213"><a href="#L213" aria-label="Line 213">213</a>    apply mul_left_cancel₀ hA.ne&#x27;
+</span><span id="L214"><a href="#L214" aria-label="Line 214">214</a>    linear_combination B*hr + he - hd
+</span><span id="L215"><a href="#L215" aria-label="Line 215">215</a>  exact ⟨r,d-r,by ring,hr,hs⟩
+</span><span id="L216"><a href="#L216" aria-label="Line 216">216</a>
+</span><span id="L217"><a href="#L217" aria-label="Line 217">217</a>private theorem determine_d {d d&#x27; : ℝ} (hab : a*b ≠ 0)
+</span><span id="L218"><a href="#L218" aria-label="Line 218">218</a>    (hd : c = Complex.I * d * (a*b)) (hd&#x27; : c = Complex.I * d&#x27; * (a*b)) :
+</span><span id="L219"><a href="#L219" aria-label="Line 219">219</a>    d = d&#x27; :=
+</span><span id="L220"><a href="#L220" aria-label="Line 220">220</a>  Complex.ofReal_injective (mul_left_cancel₀ Complex.I_ne_zero
+</span><span id="L221"><a href="#L221" aria-label="Line 221">221</a>    (mul_right_cancel₀ hab (hd.symm.trans hd&#x27;)))
+</span><span id="L222"><a href="#L222" aria-label="Line 222">222</a>
+</span><span id="L223"><a href="#L223" aria-label="Line 223">223</a>/-- Sentido directo del criterio métrico cuando a y b son no nulos. -/
+</span><span id="L224"><a href="#L224" aria-label="Line 224">224</a>theorem metric_from_fiber (ha : a ≠ 0) (hb : b ≠ 0) (h : Fiber a b c t u v) :
+</span><span id="L225"><a href="#L225" aria-label="Line 225">225</a>    P a b c = 0 ∧ H a b c = 4*Complex.normSq a*Complex.normSq b*Complex.normSq c*t^2 := by
+</span><span id="L226"><a href="#L226" aria-label="Line 226">226</a>  obtain ⟨r,s,_,_,hr,hs,he⟩ := (fiber_nonzero ha hb).mp h
+</span><span id="L227"><a href="#L227" aria-label="Line 227">227</a>  have hd : Complex.normSq c = Complex.normSq a * Complex.normSq b * (r+s)^2 := by
+</span><span id="L228"><a href="#L228" aria-label="Line 228">228</a>    rw [he,sq_rot,Complex.normSq_mul]
+</span><span id="L229"><a href="#L229" aria-label="Line 229">229</a>  rw [P,symmetric,heron_polynomial]
+</span><span id="L230"><a href="#L230" aria-label="Line 230">230</a>  exact ⟨(pure_imag (mul_ne_zero ha hb)).mpr ⟨r+s,he⟩,(metric hd rfl hr hs).2⟩
+</span><span id="L231"><a href="#L231" aria-label="Line 231">231</a>
+</span><span id="L232"><a href="#L232" aria-label="Line 232">232</a>private theorem reverse_metric (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0)
+</span><span id="L233"><a href="#L233" aria-label="Line 233">233</a>    (hp : P a b c = 0)
+</span><span id="L234"><a href="#L234" aria-label="Line 234">234</a>    (hH : H a b c = 4*Complex.normSq a*Complex.normSq b*Complex.normSq c*t^2) :
+</span><span id="L235"><a href="#L235" aria-label="Line 235">235</a>    ∃ u v, Fiber a b c t u v := by
+</span><span id="L236"><a href="#L236" aria-label="Line 236">236</a>  rw [P,symmetric,pure_imag (mul_ne_zero ha hb)] at hp
+</span><span id="L237"><a href="#L237" aria-label="Line 237">237</a>  obtain ⟨d,hd⟩ := hp
+</span><span id="L238"><a href="#L238" aria-label="Line 238">238</a>  have he : Complex.normSq c = Complex.normSq a * Complex.normSq b * d^2 := by
+</span><span id="L239"><a href="#L239" aria-label="Line 239">239</a>    rw [hd,sq_rot,Complex.normSq_mul]
+</span><span id="L240"><a href="#L240" aria-label="Line 240">240</a>  rw [heron_polynomial] at hH
+</span><span id="L241"><a href="#L241" aria-label="Line 241">241</a>  obtain ⟨r,s,h,hr,hs⟩ := metric_exists (Complex.normSq_pos.mpr ha)
+</span><span id="L242"><a href="#L242" aria-label="Line 242">242</a>    (Complex.normSq_pos.mpr hb) (Complex.normSq_pos.mpr hc) he hH
+</span><span id="L243"><a href="#L243" aria-label="Line 243">243</a>  rw [h] at hd
+</span><span id="L244"><a href="#L244" aria-label="Line 244">244</a>  exact ⟨_,_,(fiber_nonzero ha hb).mpr ⟨r,s,rfl,rfl,hr,hs,hd⟩⟩
+</span><span id="L245"><a href="#L245" aria-label="Line 245">245</a>
+</span><span id="L246"><a href="#L246" aria-label="Line 246">246</a>private theorem fiber_swap (h : Fiber a b c t u v) : Fiber b a c t v u :=
+</span><span id="L247"><a href="#L247" aria-label="Line 247">247</a>  ⟨h.2.1,h.1,(add_comm _ _).trans h.2.2⟩
+</span><span id="L248"><a href="#L248" aria-label="Line 248">248</a>
+</span><span id="L249"><a href="#L249" aria-label="Line 249">249</a>private theorem swap_H (a b c : ℂ) : H b a c = H a b c := by unfold H; ring
+</span><span id="L250"><a href="#L250" aria-label="Line 250">250</a>
+</span><span id="L251"><a href="#L251" aria-label="Line 251">251</a>private theorem fiber_at_zero (h : Fiber 0 b c t u v) :
+</span><span id="L252"><a href="#L252" aria-label="Line 252">252</a>    P 0 b c = 0 ∧ H 0 b c = 0 := by
+</span><span id="L253"><a href="#L253" aria-label="Line 253">253</a>  obtain ⟨⟨_,hu⟩,_,he⟩ := h
+</span><span id="L254"><a href="#L254" aria-label="Line 254">254</a>  simp at hu he
+</span><span id="L255"><a href="#L255" aria-label="Line 255">255</a>  rw [P,heron_polynomial,← he,Complex.normSq_mul,hu]
+</span><span id="L256"><a href="#L256" aria-label="Line 256">256</a>  simp
+</span><span id="L257"><a href="#L257" aria-label="Line 257">257</a>  ring
+</span><span id="L258"><a href="#L258" aria-label="Line 258">258</a>
+</span><span id="L259"><a href="#L259" aria-label="Line 259">259</a>/-- El caso cúbico y la fórmula de Herón son comunes a las tres formas
+</span><span id="L260"><a href="#L260" aria-label="Line 260">260</a>degeneradas y a las cuerdas de tres componentes no nulas. -/
+</span><span id="L261" class="decl"><a href="#L261" aria-label="Line 261">261</a>theorem metric_all (h : Fiber a b c t u v) :
+</span><span id="L262"><a href="#L262" aria-label="Line 262">262</a>    P a b c = 0 ∧ H a b c = 4*Complex.normSq a*Complex.normSq b*Complex.normSq c*t^2 := by
+</span><span id="L263"><a href="#L263" aria-label="Line 263">263</a>  by_cases ha : a = 0
+</span><span id="L264"><a href="#L264" aria-label="Line 264">264</a>  · subst a
+</span><span id="L265"><a href="#L265" aria-label="Line 265">265</a>    simpa using fiber_at_zero h
+</span><span id="L266"><a href="#L266" aria-label="Line 266">266</a>  by_cases hb : b = 0
+</span><span id="L267"><a href="#L267" aria-label="Line 267">267</a>  · subst b
+</span><span id="L268"><a href="#L268" aria-label="Line 268">268</a>    have hh := (fiber_at_zero (fiber_swap h)).2
+</span><span id="L269"><a href="#L269" aria-label="Line 269">269</a>    rw [swap_H] at hh
+</span><span id="L270"><a href="#L270" aria-label="Line 270">270</a>    simp [P,hh]
+</span><span id="L271"><a href="#L271" aria-label="Line 271">271</a>  exact metric_from_fiber ha hb h
+</span><span id="L272"><a href="#L272" aria-label="Line 272">272</a>
+</span><span id="L273"><a href="#L273" aria-label="Line 273">273</a>private theorem circle_solutions (ha : a ≠ 0) :
+</span><span id="L274"><a href="#L274" aria-label="Line 274">274</a>    (∃ r : ℝ, Complex.normSq a * ((0:ℝ)^2+r^2) = 1) ∧
+</span><span id="L275"><a href="#L275" aria-label="Line 275">275</a>    ∃ t : ℝ, 0 &lt; t ∧ Complex.normSq a*(t^2+(0:ℝ)^2) = 1 := by
+</span><span id="L276"><a href="#L276" aria-label="Line 276">276</a>  have hn := Complex.normSq_pos.mpr ha
+</span><span id="L277"><a href="#L277" aria-label="Line 277">277</a>  have hs : Complex.normSq a * (Real.sqrt ((Complex.normSq a)⁻¹))^2 = 1 := by
+</span><span id="L278"><a href="#L278" aria-label="Line 278">278</a>    rw [Real.sq_sqrt (by positivity),mul_inv_cancel₀ hn.ne&#x27;]
+</span><span id="L279"><a href="#L279" aria-label="Line 279">279</a>  exact ⟨⟨Real.sqrt ((Complex.normSq a)⁻¹),by simpa only [zero_pow (by decide : 2 ≠ 0),zero_add] using hs⟩,
+</span><span id="L280"><a href="#L280" aria-label="Line 280">280</a>    ⟨Real.sqrt ((Complex.normSq a)⁻¹),by positivity,by simpa using hs⟩⟩
+</span><span id="L281"><a href="#L281" aria-label="Line 281">281</a>
+</span><span id="L282"><a href="#L282" aria-label="Line 282">282</a>private theorem null_a (hb : b ≠ 0) (hh : H 0 b c = 0) :
+</span><span id="L283"><a href="#L283" aria-label="Line 283">283</a>    (∃ u v, Fiber 0 b c 0 u v) ∧ (∃ t : ℝ, 0 &lt; t ∧ ∃ u v, Fiber 0 b c t u v) := by
+</span><span id="L284"><a href="#L284" aria-label="Line 284">284</a>  rw [heron_polynomial,map_zero] at hh
+</span><span id="L285"><a href="#L285" aria-label="Line 285">285</a>  have hnorm : Complex.normSq c = Complex.normSq b := by
+</span><span id="L286"><a href="#L286" aria-label="Line 286">286</a>    apply sub_eq_zero.mp
+</span><span id="L287"><a href="#L287" aria-label="Line 287">287</a>    apply sq_eq_zero_iff.mp
+</span><span id="L288"><a href="#L288" aria-label="Line 288">288</a>    linarith only [hh]
+</span><span id="L289"><a href="#L289" aria-label="Line 289">289</a>  have aux (t s : ℝ) (he : Complex.normSq b*(t^2+s^2)=1) :
+</span><span id="L290"><a href="#L290" aria-label="Line 290">290</a>      ∃ u v, Fiber 0 b c t u v := by
+</span><span id="L291"><a href="#L291" aria-label="Line 291">291</a>    refine ⟨c/b,Complex.I * s * b,?_,(mid_nonzero hb).mpr ⟨s,rfl,he⟩,?_⟩
+</span><span id="L292"><a href="#L292" aria-label="Line 292">292</a>    · simp [Mid,hnorm,(Complex.normSq_pos.mpr hb).ne&#x27;]
+</span><span id="L293"><a href="#L293" aria-label="Line 293">293</a>    · rw [zero_mul,zero_add,mul_div_cancel₀ _ hb]
+</span><span id="L294"><a href="#L294" aria-label="Line 294">294</a>  obtain ⟨⟨s,hs⟩,t,ht,ht&#x27;⟩ := circle_solutions hb
+</span><span id="L295"><a href="#L295" aria-label="Line 295">295</a>  exact ⟨aux 0 s hs,t,ht,aux t 0 ht&#x27;⟩
+</span><span id="L296"><a href="#L296" aria-label="Line 296">296</a>
+</span><span id="L297"><a href="#L297" aria-label="Line 297">297</a>private theorem null_c (ha : a ≠ 0) (hb : b ≠ 0) (hh : H a b 0 = 0) :
+</span><span id="L298"><a href="#L298" aria-label="Line 298">298</a>    (∃ u v, Fiber a b 0 0 u v) ∧ (∃ t : ℝ, 0 &lt; t ∧ ∃ u v, Fiber a b 0 t u v) := by
+</span><span id="L299"><a href="#L299" aria-label="Line 299">299</a>  rw [heron_polynomial,map_zero] at hh
+</span><span id="L300"><a href="#L300" aria-label="Line 300">300</a>  have hnorm : Complex.normSq b = Complex.normSq a := by
+</span><span id="L301"><a href="#L301" aria-label="Line 301">301</a>    apply sub_eq_zero.mp
+</span><span id="L302"><a href="#L302" aria-label="Line 302">302</a>    apply sq_eq_zero_iff.mp
+</span><span id="L303"><a href="#L303" aria-label="Line 303">303</a>    linarith only [hh]
+</span><span id="L304"><a href="#L304" aria-label="Line 304">304</a>  have aux (t s : ℝ) (he : Complex.normSq a*(t^2+s^2)=1) :
+</span><span id="L305"><a href="#L305" aria-label="Line 305">305</a>      ∃ u v, Fiber a b 0 t u v := by
+</span><span id="L306"><a href="#L306" aria-label="Line 306">306</a>    exact ⟨_,_,(fiber_nonzero ha hb).mpr
+</span><span id="L307"><a href="#L307" aria-label="Line 307">307</a>      ⟨s,-s,rfl,rfl,he,by rwa [hnorm,neg_sq],by simp⟩⟩
+</span><span id="L308"><a href="#L308" aria-label="Line 308">308</a>  obtain ⟨⟨s,hs⟩,t,ht,ht&#x27;⟩ := circle_solutions ha
+</span><span id="L309"><a href="#L309" aria-label="Line 309">309</a>  exact ⟨aux 0 s hs,t,ht,aux t 0 ht&#x27;⟩
+</span><span id="L310"><a href="#L310" aria-label="Line 310">310</a>
+</span><span id="L311"><a href="#L311" aria-label="Line 311">311</a>private theorem degenerate (hn : a ≠ 0 ∨ b ≠ 0 ∨ c ≠ 0) (hz : a*b*c = 0)
+</span><span id="L312"><a href="#L312" aria-label="Line 312">312</a>    (hh : H a b c = 0) :
+</span><span id="L313"><a href="#L313" aria-label="Line 313">313</a>    (∃ u v, Fiber a b c 0 u v) ∧ (∃ t : ℝ, 0 &lt; t ∧ ∃ u v, Fiber a b c t u v) := by
+</span><span id="L314"><a href="#L314" aria-label="Line 314">314</a>  by_cases ha : a = 0
+</span><span id="L315"><a href="#L315" aria-label="Line 315">315</a>  · subst a
+</span><span id="L316"><a href="#L316" aria-label="Line 316">316</a>    by_cases hb : b = 0
+</span><span id="L317"><a href="#L317" aria-label="Line 317">317</a>    · subst b
+</span><span id="L318"><a href="#L318" aria-label="Line 318">318</a>      have hc : c ≠ 0 := by simpa using hn
+</span><span id="L319"><a href="#L319" aria-label="Line 319">319</a>      rw [heron_polynomial, map_zero, mul_zero, zero_mul, zero_sub, add_zero, sub_zero] at hh
+</span><span id="L320"><a href="#L320" aria-label="Line 320">320</a>      exact False.elim ((sq_pos_of_pos (Complex.normSq_pos.mpr hc)).ne&#x27;
+</span><span id="L321"><a href="#L321" aria-label="Line 321">321</a>        (neg_eq_zero.mp hh))
+</span><span id="L322"><a href="#L322" aria-label="Line 322">322</a>    exact null_a hb hh
+</span><span id="L323"><a href="#L323" aria-label="Line 323">323</a>  by_cases hb : b = 0
+</span><span id="L324"><a href="#L324" aria-label="Line 324">324</a>  · subst b
+</span><span id="L325"><a href="#L325" aria-label="Line 325">325</a>    rw [← swap_H] at hh
+</span><span id="L326"><a href="#L326" aria-label="Line 326">326</a>    obtain ⟨⟨x,y,h⟩,t,ht,x&#x27;,y&#x27;,h&#x27;⟩ := null_a ha hh
+</span><span id="L327"><a href="#L327" aria-label="Line 327">327</a>    exact ⟨⟨y,x,fiber_swap h⟩,t,ht,y&#x27;,x&#x27;,fiber_swap h&#x27;⟩
+</span><span id="L328"><a href="#L328" aria-label="Line 328">328</a>  have hc := (mul_eq_zero.mp hz).resolve_left (mul_ne_zero ha hb)
+</span><span id="L329"><a href="#L329" aria-label="Line 329">329</a>  subst c
+</span><span id="L330"><a href="#L330" aria-label="Line 330">330</a>  exact null_c ha hb hh
+</span><span id="L331"><a href="#L331" aria-label="Line 331">331</a>
+</span><span id="L332"><a href="#L332" aria-label="Line 332">332</a>private theorem nondegenerate (ha : a*b*c ≠ 0) : a ≠ 0 ∧ b ≠ 0 ∧ c ≠ 0 := by
+</span><span id="L333"><a href="#L333" aria-label="Line 333">333</a>  simpa only [ne_eq,mul_eq_zero,not_or,and_assoc] using ha
+</span><span id="L334"><a href="#L334" aria-label="Line 334">334</a>
+</span><span id="L335"><a href="#L335" aria-label="Line 335">335</a>private theorem recover_mid {t&#x27; : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0)
+</span><span id="L336"><a href="#L336" aria-label="Line 336">336</a>    (h : Fiber a b c t u v) (h&#x27; : Fiber a b c t&#x27; u&#x27; v&#x27;) : u = u&#x27; ∧ v = v&#x27; := by
+</span><span id="L337"><a href="#L337" aria-label="Line 337">337</a>  obtain ⟨r,s,rfl,rfl,hr,hs,he⟩ := (fiber_nonzero ha hb).mp h
+</span><span id="L338"><a href="#L338" aria-label="Line 338">338</a>  obtain ⟨r&#x27;,s&#x27;,rfl,rfl,hr&#x27;,hs&#x27;,he&#x27;⟩ := (fiber_nonzero ha hb).mp h&#x27;
+</span><span id="L339"><a href="#L339" aria-label="Line 339">339</a>  have eq := determine_d (mul_ne_zero ha hb) he he&#x27;
+</span><span id="L340"><a href="#L340" aria-label="Line 340">340</a>  have hn : r+s ≠ 0 := by intro hf; rw [hf] at he; simp at he; exact hc he
+</span><span id="L341"><a href="#L341" aria-label="Line 341">341</a>  have hd : Complex.normSq c = Complex.normSq a * Complex.normSq b * (r+s)^2 := by
+</span><span id="L342"><a href="#L342" aria-label="Line 342">342</a>    rw [he,sq_rot,Complex.normSq_mul]
+</span><span id="L343"><a href="#L343" aria-label="Line 343">343</a>  have h₁ := (metric hd rfl hr hs).1
+</span><span id="L344"><a href="#L344" aria-label="Line 344">344</a>  have h₂ := (metric hd eq hr&#x27; hs&#x27;).1
+</span><span id="L345"><a href="#L345" aria-label="Line 345">345</a>  have hx : r = r&#x27; := mul_left_cancel₀ (by
+</span><span id="L346"><a href="#L346" aria-label="Line 346">346</a>    have hA := Complex.normSq_pos.mpr ha
+</span><span id="L347"><a href="#L347" aria-label="Line 347">347</a>    have hB := Complex.normSq_pos.mpr hb
+</span><span id="L348"><a href="#L348" aria-label="Line 348">348</a>    positivity) (h₁.symm.trans h₂)
+</span><span id="L349"><a href="#L349" aria-label="Line 349">349</a>  have hy : s = s&#x27; := by linarith only [eq,hx]
+</span><span id="L350"><a href="#L350" aria-label="Line 350">350</a>  rw [hx,hy]
+</span><span id="L351"><a href="#L351" aria-label="Line 351">351</a>  exact ⟨rfl,rfl⟩
+</span><span id="L352"><a href="#L352" aria-label="Line 352">352</a>
+</span><span id="L353"><a href="#L353" aria-label="Line 353">353</a>private theorem strict_nonzero (hh : 0 &lt; H a b c) : a*b*c ≠ 0 := by
+</span><span id="L354"><a href="#L354" aria-label="Line 354">354</a>  intro h
+</span><span id="L355"><a href="#L355" aria-label="Line 355">355</a>  rw [heron_polynomial] at hh
+</span><span id="L356"><a href="#L356" aria-label="Line 356">356</a>  rcases mul_eq_zero.mp h with h|h
+</span><span id="L357"><a href="#L357" aria-label="Line 357">357</a>  · rcases mul_eq_zero.mp h with ha|hb
+</span><span id="L358"><a href="#L358" aria-label="Line 358">358</a>    · subst a
+</span><span id="L359"><a href="#L359" aria-label="Line 359">359</a>      rw [map_zero] at hh
+</span><span id="L360"><a href="#L360" aria-label="Line 360">360</a>      nlinarith only [hh,sq_nonneg (Complex.normSq b - Complex.normSq c)]
+</span><span id="L361"><a href="#L361" aria-label="Line 361">361</a>    · subst b
+</span><span id="L362"><a href="#L362" aria-label="Line 362">362</a>      rw [map_zero] at hh
+</span><span id="L363"><a href="#L363" aria-label="Line 363">363</a>      nlinarith only [hh,sq_nonneg (Complex.normSq c - Complex.normSq a)]
+</span><span id="L364"><a href="#L364" aria-label="Line 364">364</a>  · subst c
+</span><span id="L365"><a href="#L365" aria-label="Line 365">365</a>    rw [map_zero] at hh
+</span><span id="L366"><a href="#L366" aria-label="Line 366">366</a>    nlinarith only [hh,sq_nonneg (Complex.normSq b - Complex.normSq a)]
+</span><span id="L367"><a href="#L367" aria-label="Line 367">367</a>
+</span><span id="L368"><a href="#L368" aria-label="Line 368">368</a>/-- T23, caso tangente. La dirección se da en las coordenadas del toro. -/
+</span><span id="L369" class="decl"><a href="#L369" aria-label="Line 369">369</a>theorem tangent_iff (hn : a ≠ 0 ∨ b ≠ 0 ∨ c ≠ 0) :
+</span><span id="L370"><a href="#L370" aria-label="Line 370">370</a>    Tangent a b c ↔ P a b c = 0 ∧ H a b c = 0 := by
+</span><span id="L371"><a href="#L371" aria-label="Line 371">371</a>  rw [tangent_iff_fiber]
+</span><span id="L372"><a href="#L372" aria-label="Line 372">372</a>  constructor
+</span><span id="L373"><a href="#L373" aria-label="Line 373">373</a>  · rintro ⟨x,y,h⟩
+</span><span id="L374"><a href="#L374" aria-label="Line 374">374</a>    simpa using metric_all h
+</span><span id="L375"><a href="#L375" aria-label="Line 375">375</a>  · rintro ⟨hp,hh⟩
+</span><span id="L376"><a href="#L376" aria-label="Line 376">376</a>    by_cases hz : a*b*c = 0
+</span><span id="L377"><a href="#L377" aria-label="Line 377">377</a>    · exact (degenerate hn hz hh).1
+</span><span id="L378"><a href="#L378" aria-label="Line 378">378</a>    obtain ⟨ha,hb,hc⟩ := nondegenerate hz
+</span><span id="L379"><a href="#L379" aria-label="Line 379">379</a>    exact reverse_metric ha hb hc hp (by simp [hh])
+</span><span id="L380"><a href="#L380" aria-label="Line 380">380</a>
+</span><span id="L381"><a href="#L381" aria-label="Line 381">381</a>/-- T23, caso secante. La última condición equivale a que el producto
+</span><span id="L382"><a href="#L382" aria-label="Line 382">382</a>de los tres módulos sea cero, pues el módulo es multiplicativo. -/
+</span><span id="L383" class="decl"><a href="#L383" aria-label="Line 383">383</a>theorem secant_iff (hn : a ≠ 0 ∨ b ≠ 0 ∨ c ≠ 0) :
+</span><span id="L384"><a href="#L384" aria-label="Line 384">384</a>    (∃ (t : ℝ), 0 &lt; t ∧ ∃ x y x&#x27; y&#x27;, Endpoints a b c t x y x&#x27; y&#x27;) ↔
+</span><span id="L385"><a href="#L385" aria-label="Line 385">385</a>      (P a b c = 0 ∧ 0 &lt; H a b c) ∨ (P a b c = 0 ∧ H a b c = 0 ∧ a*b*c = 0) := by
+</span><span id="L386"><a href="#L386" aria-label="Line 386">386</a>  constructor
+</span><span id="L387"><a href="#L387" aria-label="Line 387">387</a>  · rintro ⟨s,hs,x,y,x&#x27;,y&#x27;,he⟩
+</span><span id="L388"><a href="#L388" aria-label="Line 388">388</a>    obtain ⟨z,w,hf,_⟩ := to_mid hs he
+</span><span id="L389"><a href="#L389" aria-label="Line 389">389</a>    obtain ⟨hp,hh⟩ := metric_all hf
+</span><span id="L390"><a href="#L390" aria-label="Line 390">390</a>    by_cases hz : a*b*c = 0
+</span><span id="L391"><a href="#L391" aria-label="Line 391">391</a>    · right
+</span><span id="L392"><a href="#L392" aria-label="Line 392">392</a>      refine ⟨hp,?_,hz⟩
+</span><span id="L393"><a href="#L393" aria-label="Line 393">393</a>      rw [show 4*Complex.normSq a*Complex.normSq b*Complex.normSq c =
+</span><span id="L394"><a href="#L394" aria-label="Line 394">394</a>          4*Complex.normSq (a*b*c) by rw [map_mul,map_mul]; ring,hz,map_zero] at hh
+</span><span id="L395"><a href="#L395" aria-label="Line 395">395</a>      simpa using hh
+</span><span id="L396"><a href="#L396" aria-label="Line 396">396</a>    obtain ⟨ha,hb,hc⟩ := nondegenerate hz
+</span><span id="L397"><a href="#L397" aria-label="Line 397">397</a>    have h₁ := Complex.normSq_pos.mpr ha
+</span><span id="L398"><a href="#L398" aria-label="Line 398">398</a>    have h₂ := Complex.normSq_pos.mpr hb
+</span><span id="L399"><a href="#L399" aria-label="Line 399">399</a>    have h₃ := Complex.normSq_pos.mpr hc
+</span><span id="L400"><a href="#L400" aria-label="Line 400">400</a>    exact Or.inl ⟨hp,by rw [hh]; positivity⟩
+</span><span id="L401"><a href="#L401" aria-label="Line 401">401</a>  · intro h
+</span><span id="L402"><a href="#L402" aria-label="Line 402">402</a>    suffices E : ∃ t : ℝ, 0 &lt; t ∧ ∃ x y, Fiber a b c t x y by
+</span><span id="L403"><a href="#L403" aria-label="Line 403">403</a>      obtain ⟨s,hs,x,y,he⟩ := E
+</span><span id="L404"><a href="#L404" aria-label="Line 404">404</a>      exact ⟨s,hs,_,_,_,_,from_mid hs he⟩
+</span><span id="L405"><a href="#L405" aria-label="Line 405">405</a>    rcases h with ⟨hp,hh⟩|⟨_,hh,hz⟩
+</span><span id="L406"><a href="#L406" aria-label="Line 406">406</a>    · obtain ⟨ha,hb,hc⟩ := nondegenerate (strict_nonzero hh)
+</span><span id="L407"><a href="#L407" aria-label="Line 407">407</a>      let D := 4 * Complex.normSq a * Complex.normSq b * Complex.normSq c
+</span><span id="L408"><a href="#L408" aria-label="Line 408">408</a>      have hD : 0 &lt; D := by
+</span><span id="L409"><a href="#L409" aria-label="Line 409">409</a>        have h₁ := Complex.normSq_pos.mpr ha
+</span><span id="L410"><a href="#L410" aria-label="Line 410">410</a>        have h₂ := Complex.normSq_pos.mpr hb
+</span><span id="L411"><a href="#L411" aria-label="Line 411">411</a>        have h₃ := Complex.normSq_pos.mpr hc
+</span><span id="L412"><a href="#L412" aria-label="Line 412">412</a>        unfold D; positivity
+</span><span id="L413"><a href="#L413" aria-label="Line 413">413</a>      exact ⟨Real.sqrt (H a b c / D),by positivity,reverse_metric ha hb hc hp (by
+</span><span id="L414"><a href="#L414" aria-label="Line 414">414</a>        rw [Real.sq_sqrt (by positivity)]
+</span><span id="L415"><a href="#L415" aria-label="Line 415">415</a>        exact (mul_div_cancel₀ _ hD.ne&#x27;).symm)⟩
+</span><span id="L416"><a href="#L416" aria-label="Line 416">416</a>    exact (degenerate hn hz hh).2
+</span><span id="L417"><a href="#L417" aria-label="Line 417">417</a>
+</span><span id="L418"><a href="#L418" aria-label="Line 418">418</a>/-- T23, unicidad del par ordenado al fijar el sentido de la recta.
+</span><span id="L419"><a href="#L419" aria-label="Line 419">419</a>El cambio de orientación solo intercambia los extremos. -/
+</span><span id="L420" class="decl"><a href="#L420" aria-label="Line 420">420</a>theorem unique_endpoints {x y x&#x27; y&#x27; : ℂ} {s : ℝ} (hh : 0 &lt; H a b c)
+</span><span id="L421"><a href="#L421" aria-label="Line 421">421</a>    (ht : 0 &lt; t) (hs : 0 &lt; s) (h : Endpoints a b c t u v u&#x27; v&#x27;)
+</span><span id="L422"><a href="#L422" aria-label="Line 422">422</a>    (h&#x27; : Endpoints a b c s x y x&#x27; y&#x27;) :
+</span><span id="L423"><a href="#L423" aria-label="Line 423">423</a>    t = s ∧ u = x ∧ v = y ∧ u&#x27; = x&#x27; ∧ v&#x27; = y&#x27; := by
+</span><span id="L424"><a href="#L424" aria-label="Line 424">424</a>  obtain ⟨ha,hb,hc⟩ := nondegenerate (strict_nonzero hh)
+</span><span id="L425"><a href="#L425" aria-label="Line 425">425</a>  obtain ⟨z,w,hf,rfl,rfl,rfl,rfl⟩ := to_mid ht h
+</span><span id="L426"><a href="#L426" aria-label="Line 426">426</a>  obtain ⟨z&#x27;,w&#x27;,hf&#x27;,rfl,rfl,rfl,rfl⟩ := to_mid hs h&#x27;
+</span><span id="L427"><a href="#L427" aria-label="Line 427">427</a>  obtain ⟨rfl,rfl⟩ := recover_mid ha hb hc hf hf&#x27;
+</span><span id="L428"><a href="#L428" aria-label="Line 428">428</a>  have h₁ := Complex.normSq_pos.mpr ha
+</span><span id="L429"><a href="#L429" aria-label="Line 429">429</a>  have h₂ := Complex.normSq_pos.mpr hb
+</span><span id="L430"><a href="#L430" aria-label="Line 430">430</a>  have h₃ := Complex.normSq_pos.mpr hc
+</span><span id="L431"><a href="#L431" aria-label="Line 431">431</a>  have hsq : t^2 = s^2 := mul_left_cancel₀ (by positivity)
+</span><span id="L432"><a href="#L432" aria-label="Line 432">432</a>    ((metric_all hf).2.symm.trans (metric_all hf&#x27;).2)
+</span><span id="L433"><a href="#L433" aria-label="Line 433">433</a>  have he : t = s := by nlinarith only [ht,hs,hsq]
+</span><span id="L434"><a href="#L434" aria-label="Line 434">434</a>  subst s
+</span><span id="L435"><a href="#L435" aria-label="Line 435">435</a>  exact ⟨rfl,rfl,rfl,rfl,rfl⟩
+</span><span id="L436"><a href="#L436" aria-label="Line 436">436</a>
+</span><span id="L437"><a href="#L437" aria-label="Line 437">437</a>end
+</span><span id="L438"><a href="#L438" aria-label="Line 438">438</a>end GHUX.Secant
+</span></code></pre>
+</main><footer>© 2026 Carles Marín · With the help of an AI assistant. · <a href="../licencias.html">Credits and licences</a></footer></div></div></div><nav class="prev_up_next" aria-label="Reading"><button data-type="-1" aria-label="Smaller type">A−</button><button data-type="1" aria-label="Larger type">A+</button><a href="#main" aria-label="Back to top">↑</a></nav></body></html>
