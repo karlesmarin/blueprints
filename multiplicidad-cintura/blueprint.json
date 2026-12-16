@@ -1,0 +1,789 @@
+{
+  "title": "Exact minimum order for two Hamilton walks at given girth, settling a case of Bollobás and Thomason",
+  "author": "Carles Marín",
+  "year": "2026",
+  "languages": [
+    "en",
+    "es"
+  ],
+  "pages": [
+    "index.html",
+    "completo/index.html",
+    "figuras.html",
+    "tablas.html",
+    "mapa.html",
+    "dep_graph_document.html",
+    "referee.html",
+    "tour.html",
+    "guide.html",
+    "como.html",
+    "licencias.html",
+    "ia.html",
+    "ia_es.html"
+  ],
+  "editions": {
+    "en": {
+      "title": "Exact minimum order for two Hamilton walks at given girth, settling a case of Bollobás and Thomason",
+      "pages": 20,
+      "results": {
+        "thm:main": {
+          "name": "Theorem 2",
+          "title": "Minimum order for two paths or two cycles",
+          "page": 3,
+          "proof_page": 6
+        },
+        "cor:bt": {
+          "name": "Corollary 3",
+          "title": "The remaining case of the Bollobás–Thomason bound",
+          "page": 3,
+          "proof_page": 3
+        },
+        "prop:betti": {
+          "name": "Proposition 5",
+          "title": "Counting walks by the cycle rank",
+          "page": 5,
+          "proof_page": 5
+        },
+        "prop:sys": {
+          "name": "Proposition 6",
+          "title": "The systolic price of an extra independent cycle",
+          "page": 6,
+          "proof_page": 6
+        },
+        "prop:planar": {
+          "name": "Proposition 7",
+          "title": "A sharper cost for planar graphs",
+          "page": 11,
+          "proof_page": 11
+        },
+        "thm:eighteen": {
+          "name": "Theorem 9",
+          "title": "Eighteen paths on one common part",
+          "page": 13,
+          "proof_page": 11
+        },
+        "thm:codes": {
+          "name": "Proposition 10",
+          "title": "An explicit period for the excess length",
+          "page": 16,
+          "proof_page": 16
+        }
+      },
+      "figures": [
+        "fig:puntomedio",
+        "fig:variable",
+        "fig:toro",
+        "fig:paridad",
+        "fig:escalera",
+        "fig:margen"
+      ],
+      "tables": [
+        "tab:valores",
+        "tab:checks"
+      ],
+      "sha256": "7b56fad3d1ece938451955a593032fe903551492df105f42cd479023223c80b6"
+    },
+    "es": {
+      "title": "Orden mínimo exacto para dos recorridos de Hamilton con cintura dada, resolviendo un caso de Bollobás y Thomason",
+      "pages": 21,
+      "results": {
+        "thm:main": {
+          "name": "Theorem 2",
+          "title": "Minimum order for two paths or two cycles",
+          "page": 3,
+          "proof_page": 6
+        },
+        "cor:bt": {
+          "name": "Corollary 3",
+          "title": "The remaining case of the Bollobás–Thomason bound",
+          "page": 3,
+          "proof_page": 3
+        },
+        "prop:betti": {
+          "name": "Proposition 5",
+          "title": "Counting walks by the cycle rank",
+          "page": 5,
+          "proof_page": 5
+        },
+        "prop:sys": {
+          "name": "Proposition 6",
+          "title": "The systolic price of an extra independent cycle",
+          "page": 6,
+          "proof_page": 6
+        },
+        "prop:planar": {
+          "name": "Proposition 7",
+          "title": "A sharper cost for planar graphs",
+          "page": 12,
+          "proof_page": 12
+        },
+        "thm:eighteen": {
+          "name": "Theorem 9",
+          "title": "Eighteen paths on one common part",
+          "page": 13,
+          "proof_page": 12
+        },
+        "thm:codes": {
+          "name": "Proposition 10",
+          "title": "An explicit period for the excess length",
+          "page": 17,
+          "proof_page": 17
+        }
+      },
+      "figures": [
+        "fig:puntomedio",
+        "fig:variable",
+        "fig:toro",
+        "fig:paridad",
+        "fig:escalera",
+        "fig:margen"
+      ],
+      "tables": [
+        "tab:valores",
+        "tab:checks"
+      ],
+      "sha256": "90a81287e5dac97e19951904876078523c1bdaf35fcfe8a31d799be567423c90"
+    }
+  },
+  "statements": [
+    {
+      "id": "thm:main",
+      "title": "Minimum order for two paths or two cycles",
+      "status": "formal",
+      "scope": "Lean proves the two least orders for exact unions of Hamilton paths or cycles for every girth g ≥ 3. It proves all four formulas for h ≥ 2, including the girth of the witnesses. Paths share endpoints and distinctness is by edge sets.",
+      "uses": [],
+      "lean": [
+        "Multiplicidad.Pareja.pair_main",
+        "Multiplicidad.Pareja.union_minima",
+        "Multiplicidad.Pareja.path_lower",
+        "Multiplicidad.Pareja.cycle_lower",
+        "Multiplicidad.Pareja.witness_girth",
+        "Multiplicidad.Pareja.construction_order",
+        "Multiplicidad.Pareja.order_lower",
+        "Multiplicidad.Pareja.row_chain",
+        "Multiplicidad.Pareja.row_perm",
+        "Multiplicidad.Pareja.path_case",
+        "Multiplicidad.Pareja.cycle_case",
+        "Multiplicidad.Moore.moore_pair"
+      ],
+      "isabelle": []
+    },
+    {
+      "id": "cor:bt",
+      "title": "The remaining case of the Bollobás–Thomason bound",
+      "status": "formal",
+      "scope": "Lean derives the bound, the equality criterion including the exception at g = 3, and the excess from the minimum for cycles. A separate Isabelle/HOL check verifies the arithmetic given the closed formulas.",
+      "uses": [
+        "thm:main"
+      ],
+      "lean": [
+        "Multiplicidad.Pareja.bollobas_thomason",
+        "Multiplicidad.Pareja.midpoint"
+      ],
+      "isabelle": [
+        "C_ge_BT",
+        "cor_bt_attained",
+        "cor_bt_excess",
+        "cor_bt_excess_is_parity_term"
+      ]
+    },
+    {
+      "id": "prop:betti",
+      "title": "Counting walks by the cycle rank",
+      "status": "formal",
+      "scope": "Lean proves both bounds for nonempty families distinguished by undirected edge sets. Paths have common endpoints. Cycles may have different starting vertices. The rank uses the support of the variable graph.",
+      "uses": [],
+      "lean": [
+        "Multiplicidad.Betti.hamilton_paths",
+        "Multiplicidad.Betti.hamilton_cycles"
+      ],
+      "isabelle": []
+    },
+    {
+      "id": "prop:sys",
+      "title": "The systolic price of an extra independent cycle",
+      "status": "part",
+      "scope": "Lean proves the bound m ≥ c_b g, monotonicity of c_b, and attainment of the systolic maximum and its reciprocal minimum for positive rank. The sharp table of Kennard, Wiemeler and Wilking remains a cited input.",
+      "uses": [],
+      "lean": [
+        "Multiplicidad.Sistole.systolic",
+        "Multiplicidad.Sistole.c_mono",
+        "Multiplicidad.Sistole.systole_antitone",
+        "Multiplicidad.Sistole.price_inf",
+        "Multiplicidad.Sistole.systole_max",
+        "Multiplicidad.Sistole.price_min"
+      ],
+      "isabelle": []
+    },
+    {
+      "id": "prop:planar",
+      "title": "A sharper cost for planar graphs",
+      "status": "part",
+      "scope": "Lean proves the inequalities given a combinatorial drawing with facial circuits and Euler counts. Equal-length theta graphs attain the metric cost at every positive rank and the edge bound for even girth at least four. Lean also checks the fixed-graph minimum and the strict gap witnessed by the complete bipartite graph K₃,₃. The passage from a topological embedding to this drawing is outside the check.",
+      "uses": [],
+      "lean": [
+        "Multiplicidad.Planar.Theta.has_drawing",
+        "Multiplicidad.Planar.Theta.exact_even",
+        "Multiplicidad.Planar.Theta.exact_cost",
+        "Multiplicidad.Planar.cost_minimum",
+        "Multiplicidad.Planar.Comparison.compare",
+        "Multiplicidad.Planar.Comparison.no_drawing",
+        "Multiplicidad.Sistole.strict_planar_gap",
+        "Multiplicidad.Planar.planar_cost",
+        "Multiplicidad.Planar.planar_girth",
+        "Multiplicidad.Planar.variable_girth",
+        "Multiplicidad.Planar.theta_optimum",
+        "Multiplicidad.Planar.theta_even"
+      ],
+      "isabelle": []
+    },
+    {
+      "id": "thm:eighteen",
+      "title": "Eighteen paths on one common part",
+      "status": "part",
+      "scope": "Lean proves the construction, girth, packing, sparsity, rank-five exclusion and the reduction to rank six. The final asymptotic result for 16 to 18 paths only assumes the scalar inequality s(6) ≤ 1/3 from Kennard, Wiemeler and Wilking. The order 94 is an upper bound.",
+      "uses": [
+        "prop:betti",
+        "prop:sys",
+        "prop:planar"
+      ],
+      "lean": [
+        "Multiplicidad.Sistole.asymptotic_scalar",
+        "Multiplicidad.Sistole.error_scalar",
+        "Multiplicidad.Montaje.upper_eighteen",
+        "Multiplicidad.Montaje.girth_net_eq",
+        "Multiplicidad.Montaje.upper_two",
+        "Multiplicidad.Mascaras.cover_six",
+        "Multiplicidad.Inferior.min_edges_connected",
+        "Multiplicidad.Inferior.error_one_input",
+        "Multiplicidad.Inferior.asymptotic_one_input",
+        "Multiplicidad.FilasGrafo.rank_five"
+      ],
+      "isabelle": []
+    },
+    {
+      "id": "thm:codes",
+      "title": "An explicit period for the excess length",
+      "status": "formal",
+      "scope": "For every positive rank and distance d ≥ 3, Lean proves the minimum length formula, the rounded bounds, equality at multiples of a period and eventual periodicity of the excess. This includes the passage from integer lengths back to simple graphs. The result concerns binary cycle codes.",
+      "uses": [
+        "prop:sys"
+      ],
+      "lean": [
+        "Multiplicidad.Ciclos.codes",
+        "Multiplicidad.Subdivision.catalog_eq_length",
+        "Multiplicidad.Nucleos.catalog_minimum",
+        "Multiplicidad.Subdivision.integer_length",
+        "Multiplicidad.Ciclos.parameters",
+        "Multiplicidad.Ciclos.code_extremal_formula",
+        "Multiplicidad.Longitudes.one_length",
+        "Multiplicidad.Sistole.ceiling_lower",
+        "Multiplicidad.Nucleos.real_minimum",
+        "Multiplicidad.Nucleos.rational_to_optimal",
+        "Multiplicidad.Sistole.one_c",
+        "Multiplicidad.Ciclos.bridgeless_optimum",
+        "Multiplicidad.Ciclos.chain_count",
+        "Multiplicidad.Nucleos.catalog_finite",
+        "Multiplicidad.Nucleos.reduced_lower",
+        "Multiplicidad.Nucleos.rational_minimum",
+        "Multiplicidad.Nucleos.finite_period",
+        "Multiplicidad.Nucleos.finite_price",
+        "Multiplicidad.Nucleos.attains_capped",
+        "Multiplicidad.Nucleos.periodic",
+        "Multiplicidad.Nucleos.period_of_optimal",
+        "Multiplicidad.Longitudes.four_three"
+      ],
+      "isabelle": []
+    }
+  ],
+  "lab": {
+    "name": "multiplicidad-cintura",
+    "file": "lab/multiplicidad-cintura.html",
+    "revision": "a13a3aea0a72fa865facfb0a329c30053e27f8c13a5be1b3f5118ce5d8522ead",
+    "scenes": 11
+  },
+  "formal": {
+    "thm:main": [
+      {
+        "name": "Multiplicidad.Pareja.pair_main",
+        "line": 43,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/MinimosPareja.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/MinimosPareja.lean#L43"
+      },
+      {
+        "name": "Multiplicidad.Pareja.union_minima",
+        "line": 109,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/UnionPareja.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/UnionPareja.lean#L109"
+      },
+      {
+        "name": "Multiplicidad.Pareja.path_lower",
+        "line": 50,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/InferiorPareja.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/InferiorPareja.lean#L50"
+      },
+      {
+        "name": "Multiplicidad.Pareja.cycle_lower",
+        "line": 56,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/InferiorPareja.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/InferiorPareja.lean#L56"
+      },
+      {
+        "name": "Multiplicidad.Pareja.witness_girth",
+        "line": 90,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CinturaPareja.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CinturaPareja.lean#L90"
+      },
+      {
+        "name": "Multiplicidad.Pareja.construction_order",
+        "line": 95,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/OrdenPareja.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/OrdenPareja.lean#L95"
+      },
+      {
+        "name": "Multiplicidad.Pareja.order_lower",
+        "line": 78,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/MuchasDiferencias.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/MuchasDiferencias.lean#L78"
+      },
+      {
+        "name": "Multiplicidad.Pareja.row_chain",
+        "line": 44,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/RecorridoAntipodas.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/RecorridoAntipodas.lean#L44"
+      },
+      {
+        "name": "Multiplicidad.Pareja.row_perm",
+        "line": 91,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/BloquesAntipodas.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/BloquesAntipodas.lean#L91"
+      },
+      {
+        "name": "Multiplicidad.Pareja.path_case",
+        "line": 54,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/OrdenesPareja.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/OrdenesPareja.lean#L54"
+      },
+      {
+        "name": "Multiplicidad.Pareja.cycle_case",
+        "line": 67,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/OrdenesPareja.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/OrdenesPareja.lean#L67"
+      },
+      {
+        "name": "Multiplicidad.Moore.moore_pair",
+        "line": 76,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CotaMoore.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CotaMoore.lean#L76"
+      }
+    ],
+    "cor:bt": [
+      {
+        "name": "Multiplicidad.Pareja.bollobas_thomason",
+        "line": 56,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CorolarioBT.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CorolarioBT.lean#L56"
+      },
+      {
+        "name": "Multiplicidad.Pareja.midpoint",
+        "line": 65,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CorolarioBT.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CorolarioBT.lean#L65"
+      },
+      {
+        "name": "C_ge_BT",
+        "line": 59,
+        "file": "Isabelle/MultiplicityGirth/Cor_BT.thy",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Isabelle/MultiplicityGirth/Cor_BT.thy#L59"
+      },
+      {
+        "name": "cor_bt_attained",
+        "line": 71,
+        "file": "Isabelle/MultiplicityGirth/Cor_BT.thy",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Isabelle/MultiplicityGirth/Cor_BT.thy#L71"
+      },
+      {
+        "name": "cor_bt_excess",
+        "line": 111,
+        "file": "Isabelle/MultiplicityGirth/Cor_BT.thy",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Isabelle/MultiplicityGirth/Cor_BT.thy#L111"
+      },
+      {
+        "name": "cor_bt_excess_is_parity_term",
+        "line": 126,
+        "file": "Isabelle/MultiplicityGirth/Cor_BT.thy",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Isabelle/MultiplicityGirth/Cor_BT.thy#L126"
+      }
+    ],
+    "prop:betti": [
+      {
+        "name": "Multiplicidad.Betti.hamilton_paths",
+        "line": 107,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/BettiVariable.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/BettiVariable.lean#L107"
+      },
+      {
+        "name": "Multiplicidad.Betti.hamilton_cycles",
+        "line": 118,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/BettiVariable.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/BettiVariable.lean#L118"
+      }
+    ],
+    "prop:sys": [
+      {
+        "name": "Multiplicidad.Sistole.systolic",
+        "line": 72,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/MasaUnitaria.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/MasaUnitaria.lean#L72"
+      },
+      {
+        "name": "Multiplicidad.Sistole.c_mono",
+        "line": 89,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/RecorteSistole.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/RecorteSistole.lean#L89"
+      },
+      {
+        "name": "Multiplicidad.Sistole.systole_antitone",
+        "line": 85,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/RecorteSistole.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/RecorteSistole.lean#L85"
+      },
+      {
+        "name": "Multiplicidad.Sistole.price_inf",
+        "line": 78,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/PrecioSistolico.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/PrecioSistolico.lean#L78"
+      },
+      {
+        "name": "Multiplicidad.Sistole.systole_max",
+        "line": 39,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/MaximoSistole.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/MaximoSistole.lean#L39"
+      },
+      {
+        "name": "Multiplicidad.Sistole.price_min",
+        "line": 61,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/MaximoSistole.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/MaximoSistole.lean#L61"
+      }
+    ],
+    "prop:planar": [
+      {
+        "name": "Multiplicidad.Planar.Theta.has_drawing",
+        "line": 93,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CarasTheta.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CarasTheta.lean#L93"
+      },
+      {
+        "name": "Multiplicidad.Planar.Theta.exact_even",
+        "line": 46,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CinturaTheta.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CinturaTheta.lean#L46"
+      },
+      {
+        "name": "Multiplicidad.Planar.Theta.exact_cost",
+        "line": 71,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/OptimoTheta.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/OptimoTheta.lean#L71"
+      },
+      {
+        "name": "Multiplicidad.Planar.cost_minimum",
+        "line": 66,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/MinimoCoste.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/MinimoCoste.lean#L66"
+      },
+      {
+        "name": "Multiplicidad.Planar.Comparison.compare",
+        "line": 56,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CosteComparacion.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CosteComparacion.lean#L56"
+      },
+      {
+        "name": "Multiplicidad.Planar.Comparison.no_drawing",
+        "line": 64,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CosteComparacion.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CosteComparacion.lean#L64"
+      },
+      {
+        "name": "Multiplicidad.Sistole.strict_planar_gap",
+        "line": 66,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/TechoCodigo.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/TechoCodigo.lean#L66"
+      },
+      {
+        "name": "Multiplicidad.Planar.planar_cost",
+        "line": 153,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CostePlanar.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CostePlanar.lean#L153"
+      },
+      {
+        "name": "Multiplicidad.Planar.planar_girth",
+        "line": 163,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CostePlanar.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CostePlanar.lean#L163"
+      },
+      {
+        "name": "Multiplicidad.Planar.variable_girth",
+        "line": 173,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CostePlanar.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CostePlanar.lean#L173"
+      },
+      {
+        "name": "Multiplicidad.Planar.theta_optimum",
+        "line": 61,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/BrazosTheta.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/BrazosTheta.lean#L61"
+      },
+      {
+        "name": "Multiplicidad.Planar.theta_even",
+        "line": 71,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/BrazosTheta.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/BrazosTheta.lean#L71"
+      }
+    ],
+    "thm:eighteen": [
+      {
+        "name": "Multiplicidad.Sistole.asymptotic_scalar",
+        "line": 55,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/SistoleDieciocho.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/SistoleDieciocho.lean#L55"
+      },
+      {
+        "name": "Multiplicidad.Sistole.error_scalar",
+        "line": 51,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/SistoleDieciocho.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/SistoleDieciocho.lean#L51"
+      },
+      {
+        "name": "Multiplicidad.Montaje.upper_eighteen",
+        "line": 72,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/Cintura18.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/Cintura18.lean#L72"
+      },
+      {
+        "name": "Multiplicidad.Montaje.girth_net_eq",
+        "line": 121,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CicloTapa18.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CicloTapa18.lean#L121"
+      },
+      {
+        "name": "Multiplicidad.Montaje.upper_two",
+        "line": 94,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/Margen18.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/Margen18.lean#L94"
+      },
+      {
+        "name": "Multiplicidad.Mascaras.cover_six",
+        "line": 56,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CoberturaDoble.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CoberturaDoble.lean#L56"
+      },
+      {
+        "name": "Multiplicidad.Inferior.min_edges_connected",
+        "line": 45,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/UnaEntrada18.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/UnaEntrada18.lean#L45"
+      },
+      {
+        "name": "Multiplicidad.Inferior.error_one_input",
+        "line": 69,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/UnaEntrada18.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/UnaEntrada18.lean#L69"
+      },
+      {
+        "name": "Multiplicidad.Inferior.asymptotic_one_input",
+        "line": 98,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/UnaEntrada18.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/UnaEntrada18.lean#L98"
+      },
+      {
+        "name": "Multiplicidad.FilasGrafo.rank_five",
+        "line": 100,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CosteCinco.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CosteCinco.lean#L100"
+      }
+    ],
+    "thm:codes": [
+      {
+        "name": "Multiplicidad.Ciclos.codes",
+        "line": 51,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/PeriodicidadCodigo.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/PeriodicidadCodigo.lean#L51"
+      },
+      {
+        "name": "Multiplicidad.Subdivision.catalog_eq_length",
+        "line": 69,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/RealizarLongitud.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/RealizarLongitud.lean#L69"
+      },
+      {
+        "name": "Multiplicidad.Nucleos.catalog_minimum",
+        "line": 63,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/PrecioCatalogo.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/PrecioCatalogo.lean#L63"
+      },
+      {
+        "name": "Multiplicidad.Subdivision.integer_length",
+        "line": 51,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/RealizarLongitud.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/RealizarLongitud.lean#L51"
+      },
+      {
+        "name": "Multiplicidad.Ciclos.parameters",
+        "line": 63,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/DistanciaCodigo.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/DistanciaCodigo.lean#L63"
+      },
+      {
+        "name": "Multiplicidad.Ciclos.code_extremal_formula",
+        "line": 52,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/LongitudCodigo.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/LongitudCodigo.lean#L52"
+      },
+      {
+        "name": "Multiplicidad.Longitudes.one_length",
+        "line": 80,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/LongitudUno.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/LongitudUno.lean#L80"
+      },
+      {
+        "name": "Multiplicidad.Sistole.ceiling_lower",
+        "line": 39,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/TechoCodigo.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/TechoCodigo.lean#L39"
+      },
+      {
+        "name": "Multiplicidad.Nucleos.real_minimum",
+        "line": 77,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/NucleoReal.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/NucleoReal.lean#L77"
+      },
+      {
+        "name": "Multiplicidad.Nucleos.rational_to_optimal",
+        "line": 59,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/LimpiarPesos.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/LimpiarPesos.lean#L59"
+      },
+      {
+        "name": "Multiplicidad.Sistole.one_c",
+        "line": 42,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/TechoCodigo.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/TechoCodigo.lean#L42"
+      },
+      {
+        "name": "Multiplicidad.Ciclos.bridgeless_optimum",
+        "line": 67,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/MinimoSinPuentes.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/MinimoSinPuentes.lean#L67"
+      },
+      {
+        "name": "Multiplicidad.Ciclos.chain_count",
+        "line": 92,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/NumeroCadenas.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/NumeroCadenas.lean#L92"
+      },
+      {
+        "name": "Multiplicidad.Nucleos.catalog_finite",
+        "line": 60,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CatalogoNucleos.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/CatalogoNucleos.lean#L60"
+      },
+      {
+        "name": "Multiplicidad.Nucleos.reduced_lower",
+        "line": 64,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/LongitudReducida.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/LongitudReducida.lean#L64"
+      },
+      {
+        "name": "Multiplicidad.Nucleos.rational_minimum",
+        "line": 37,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/OptimoRacional.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/OptimoRacional.lean#L37"
+      },
+      {
+        "name": "Multiplicidad.Nucleos.finite_period",
+        "line": 65,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/OptimoRacional.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/OptimoRacional.lean#L65"
+      },
+      {
+        "name": "Multiplicidad.Nucleos.finite_price",
+        "line": 50,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/PendienteMinima.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/PendienteMinima.lean#L50"
+      },
+      {
+        "name": "Multiplicidad.Nucleos.attains_capped",
+        "line": 57,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/MinimoNucleos.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/MinimoNucleos.lean#L57"
+      },
+      {
+        "name": "Multiplicidad.Nucleos.periodic",
+        "line": 47,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/PeriodoNucleos.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/PeriodoNucleos.lean#L47"
+      },
+      {
+        "name": "Multiplicidad.Nucleos.period_of_optimal",
+        "line": 81,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/DenominadorNucleos.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/DenominadorNucleos.lean#L81"
+      },
+      {
+        "name": "Multiplicidad.Longitudes.four_three",
+        "line": 71,
+        "file": "Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/LongitudCuatro.lean",
+        "github": "https://github.com/karlesmarin/formalizations/blob/0aa817bb1102dbd6ca6d08df3c58506493528674/Formalizations/Combinatorics/SimpleGraph/MultiplicityGirth/LongitudCuatro.lean#L71"
+      }
+    ]
+  },
+  "viewers": {
+    "en": {
+      "file": "pdf.html",
+      "source": "paper.pdf",
+      "pages": 20,
+      "sha256": "7b56fad3d1ece938451955a593032fe903551492df105f42cd479023223c80b6",
+      "cards": 7,
+      "links": 277,
+      "width": 1400,
+      "palette": 48
+    },
+    "es": {
+      "file": "pdf_es.html",
+      "source": "paper_es.pdf",
+      "pages": 21,
+      "sha256": "90a81287e5dac97e19951904876078523c1bdaf35fcfe8a31d799be567423c90",
+      "cards": 7,
+      "links": 276,
+      "width": 1400,
+      "palette": 48
+    }
+  },
+  "prints": {
+    "blueprint.pdf": {
+      "pages": 12,
+      "links": 30,
+      "sha256": "6fb7c6da87495066df2d3e70bb93b870000622a2608f6245199a8a4bb79bac87",
+      "input": "b2408dc4f24c97bf805b134f3143eb0eb07c9fb09068c245e46617ab0b1533dc"
+    },
+    "mapa.pdf": {
+      "pages": 1,
+      "links": 0,
+      "sha256": "6eae1b656010a12a6fb4ed826c6e464df38b843833cb4aad564d39fa51c086cf",
+      "input": "9754f04d7e81deb5fbb1f39a08040e09fca648cb55c7508ec8d53b673acfd533"
+    }
+  },
+  "print_viewers": {
+    "blueprint.pdf": {
+      "file": "pdf_blueprint.html",
+      "pages": 12,
+      "sha256": "6fb7c6da87495066df2d3e70bb93b870000622a2608f6245199a8a4bb79bac87"
+    },
+    "mapa.pdf": {
+      "file": "pdf_mapa.html",
+      "pages": 1,
+      "sha256": "6eae1b656010a12a6fb4ed826c6e464df38b843833cb4aad564d39fa51c086cf"
+    }
+  }
+}

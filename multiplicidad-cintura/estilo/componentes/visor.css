@@ -1,0 +1,174 @@
+/* encaje: componente VISOR DE PDF (con visor.js; sin bibliotecas: datos de excovery.visor.preparar): barra con página, zoom, búsqueda y
+   descarga; panel lateral con índice y miniaturas; las páginas como hojas blancas con sombra sobre un fondo gris, en
+   scroll continuo. El marco sigue los tokens (claro/oscuro); la hoja es siempre blanca, como el papel.
+   Capa de texto propia (una línea por span) para seleccionar y buscar; libro con giro de hoja en CSS 3D. */
+.visor {
+  --visor-alto: calc(100vh - var(--cabecera-alto));
+  display: flex; flex-direction: column;
+  height: var(--visor-alto);
+  background: var(--superficie-2);
+  border-top: 1px solid var(--linea);
+}
+.visor-barra {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2) var(--e-3);
+  padding: var(--e-2) var(--margen-lateral);
+  background: var(--fondo);
+  border-bottom: 1px solid var(--linea);
+  box-shadow: var(--sombra-1);
+  font-size: var(--t-s);
+  position: relative; z-index: 2;
+}
+.visor-barra .v-titulo { font-weight: 650; margin-right: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.visor-barra .grupo { display: inline-flex; align-items: center; gap: var(--e-1); }
+.visor-barra button, .visor-barra .v-bajar {
+  display: inline-grid; place-items: center; min-width: 2.1em; height: 2.1em; padding: 0 .6em;
+  font: 600 var(--t-xs) var(--letra); color: var(--tinta);
+  background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio-s);
+  cursor: pointer; text-decoration: none; transition: background var(--rapido), border-color var(--rapido);
+}
+.visor-barra button:hover, .visor-barra .v-bajar:hover { background: var(--superficie-2); border-color: var(--linea-2); }
+.visor-barra button.on { background: var(--acento-fondo); border-color: var(--acento); color: var(--acento); }
+.visor-barra .v-bajar { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
+.visor-barra input {
+  font: var(--t-xs) var(--letra); color: var(--tinta); background: var(--fondo);
+  border: 1px solid var(--linea-2); border-radius: var(--radio-s); height: 2.1em; padding: 0 .5em;
+}
+.visor-barra .v-n { width: 3.6em; text-align: right; font-family: var(--letra-mono); }
+.visor-barra .v-buscar { width: 12em; }
+.visor-barra .v-zoom, .visor-barra .v-res { min-width: 3.4em; text-align: center; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+
+.visor-cuerpo { flex: 1; display: flex; min-height: 0; }
+.visor-lado {
+  width: 230px; flex: none; overflow: auto;
+  padding: var(--e-3);
+  background: var(--fondo); border-right: 1px solid var(--linea);
+  font-size: var(--t-xs);
+}
+.visor-lado[hidden] { display: none; }
+.v-indice ul { list-style: none; margin: 0 0 var(--e-3); padding: 0; }
+.v-indice ul ul { padding-left: var(--e-3); }
+.v-indice button {
+  display: block; width: 100%; text-align: left; padding: .35em .5em; border: 0; border-radius: var(--radio-s);
+  background: none; color: var(--tinta-2); font: inherit; cursor: pointer; line-height: 1.35;
+}
+.v-indice button:hover { background: var(--superficie); color: var(--tinta); }
+.v-minis { display: grid; gap: var(--e-3); justify-items: center; }
+.v-mini { display: grid; gap: var(--e-1); justify-items: center; background: none; border: 0; padding: 0; cursor: pointer; color: var(--tinta-3); font: inherit; }
+.v-mini canvas, .v-mini .hueco { display: block; width: 120px; background: #fff; box-shadow: var(--sombra-1); border: 2px solid transparent; border-radius: 2px; }
+.v-mini.actual canvas, .v-mini.actual .hueco { border-color: var(--acento); }
+.v-mini.actual { color: var(--acento); font-weight: 650; }
+
+.visor-hojas {
+  flex: 1; overflow: auto; outline: none;
+  padding: var(--e-5) var(--e-4) var(--e-7);
+  display: flex; flex-direction: column; align-items: center; gap: var(--e-5);
+  scroll-behavior: smooth;
+}
+.hoja {
+  position: relative; flex: none;
+  width: var(--ancho-hoja, 800px);
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .12), 0 8px 24px -6px rgba(16, 24, 40, .22);
+  border-radius: 2px;
+  color-scheme: only light;
+}
+.hoja > img { display: block; width: 100%; height: 100%; border-radius: 2px; user-select: none; -webkit-user-drag: none; }
+.hoja .enlaces a { position: absolute; z-index: 3; border-radius: 2px; }
+.hoja .enlaces a:hover { background: rgba(33, 86, 196, .12); box-shadow: inset 0 0 0 1px rgba(33, 86, 196, .45); }
+.hoja .capa-texto { position: absolute; inset: 0; z-index: 2; overflow: hidden; line-height: 1; }
+.hoja .capa-texto span { position: absolute; white-space: pre; color: transparent; transform-origin: 0 0; font-family: sans-serif; cursor: text; }
+.hoja .capa-texto ::selection { background: rgba(33, 86, 196, .28); }
+.hoja .capa-texto .hl { background: rgba(255, 196, 0, .42); border-radius: 2px; }
+
+/* modo libro: doble página; el giro es nuestro (CSS 3D): la hoja gira sobre el lomo con su sombra */
+.visor-hojas.modo-libro { justify-content: flex-start; align-items: flex-start; overflow: auto; padding: var(--e-4);
+  scroll-behavior: auto; }
+.libro {
+  margin: auto; flex: none;  /* centrado si cabe; ampliado, se desplaza sin recortar el borde izquierdo */
+  position: relative; display: grid; grid-template-columns: var(--pw) var(--pw); height: var(--ph);
+  perspective: 2600px; cursor: pointer; user-select: none;
+  filter: drop-shadow(0 18px 30px rgba(16, 24, 40, .30));
+}
+.libro .cara { position: relative; width: var(--pw); height: var(--ph); }
+.libro .cara .hoja, .hoja-gira .hoja { width: 100%; height: 100%; box-shadow: none; border-radius: 0; }
+/* lomo: sombra en el borde interior de cada página */
+.libro .cara.izq .hoja::after, .libro .cara.der .hoja::after { content: ""; position: absolute; top: 0; bottom: 0; width: 7%; pointer-events: none; z-index: 4; }
+.libro .cara.izq .hoja::after { right: 0; background: linear-gradient(90deg, transparent, rgba(0, 0, 0, .13)); }
+.libro .cara.der .hoja::after { left: 0; background: linear-gradient(270deg, transparent, rgba(0, 0, 0, .13)); }
+.libro .cara.izq .hoja { border-radius: 3px 0 0 3px; }
+.libro .cara.der .hoja { border-radius: 0 3px 3px 0; }
+
+.hoja-gira {
+  position: absolute; top: 0; width: var(--pw); height: var(--ph); z-index: 10;
+  transform-style: preserve-3d;
+  transition: transform .75s cubic-bezier(.45, .05, .25, 1);
+}
+.hoja-gira.a-izq { left: var(--pw); transform-origin: left center; }
+.hoja-gira.a-der { left: 0; transform-origin: right center; }
+.hoja-gira.a-izq.gira { transform: rotateY(-180deg); }
+.hoja-gira.a-der.gira { transform: rotateY(180deg); }
+.cara-g { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #fff; overflow: hidden; }
+.cara-g.dorso { transform: rotateY(180deg); }
+/* luz y sombra durante el giro: la cara que se levanta se oscurece hacia el lomo y aclara al caer */
+.cara-g::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .75s ease; }
+.a-izq .frente::after { background: linear-gradient(90deg, rgba(0, 0, 0, .28), transparent 60%); }
+.a-izq .dorso::after  { background: linear-gradient(270deg, rgba(0, 0, 0, .28), transparent 60%); opacity: .9; }
+.a-der .frente::after { background: linear-gradient(270deg, rgba(0, 0, 0, .28), transparent 60%); }
+.a-der .dorso::after  { background: linear-gradient(90deg, rgba(0, 0, 0, .28), transparent 60%); opacity: .9; }
+.gira .frente::after { opacity: .9; }
+.gira .dorso::after { opacity: 0; }
+/* 4-dic: el zoom también en el libro (ampliado: se arrastra para moverse; se pasa hoja con flechas y botones) */
+.libro.ampliado { cursor: grab; }
+.libro.ampliado.arrastra { cursor: grabbing; }
+
+/* sin datos: el visor del navegador */
+.visor.nativo .visor-barra > :not(.v-titulo):not(:last-child) { display: none; }
+.v-nativo { flex: 1; width: 100%; height: 100%; border: 0; }
+.v-aviso { padding: var(--e-5); }
+
+/* panel de traducción, a la derecha */
+.visor-trad {
+  width: 340px; flex: none; overflow: auto; display: flex; flex-direction: column;
+  background: var(--fondo); border-left: 1px solid var(--linea); font-size: var(--t-s);
+}
+.visor-trad[hidden] { display: none; }
+.vt-cab { display: flex; align-items: center; gap: var(--e-2); padding: var(--e-2) var(--e-3); border-bottom: 1px solid var(--linea); position: sticky; top: 0; background: var(--fondo); }
+.vt-titulo { font: 600 var(--t-2xs) / 1.3 var(--letra); text-transform: uppercase; letter-spacing: .07em; color: var(--tinta-3); margin-right: auto; }
+.vt-cerrar { border: 0; background: none; color: var(--tinta-3); font-size: var(--t-m); cursor: pointer; }
+.vt-texto { padding: var(--e-2) var(--e-4) var(--e-4); line-height: 1.6; font-family: var(--letra-lectura); }
+.vt-nota { margin: 0; padding: var(--e-2) var(--e-4); font-size: var(--t-2xs); color: var(--tinta-3); border-top: 1px solid var(--linea); }
+
+@media (max-width: 700px) {
+  .visor-trad { position: absolute; right: 0; z-index: 3; width: min(340px, 92vw); height: calc(var(--visor-alto) - 3em); box-shadow: var(--sombra-3); }
+  .visor-lado { position: absolute; z-index: 3; height: calc(var(--visor-alto) - 3em); box-shadow: var(--sombra-3); }
+  .visor-barra .v-titulo { flex-basis: 100%; }
+  .visor-barra .v-buscar { width: 8em; }
+  .visor-hojas { padding: var(--e-3) var(--e-2) var(--e-6); gap: var(--e-3); }
+}
+@media print { .visor-barra, .visor-lado { display: none; } }
+
+/* 4-dic: presentar (pantalla completa, sin barra) e imprimir (las imágenes, cuando el PDF no es de este sitio) */
+.visor.presentando { background: var(--presentar-fondo); }
+.visor.presentando .visor-barra, .visor.presentando .visor-lado, .visor.presentando .visor-trad { display: none !important; }
+.visor.presentando .visor-hojas { background: var(--presentar-fondo); }
+.visor-impresion { display: none; }
+@media print {
+  body.imprimiendo-visor { display: block !important; height: auto !important; overflow: visible !important; background: #fff; }
+  body.imprimiendo-visor > :not(.visor-impresion) { display: none !important; }
+  body.imprimiendo-visor .visor-impresion { display: block; }
+  .visor-impresion img { display: block; width: 100%; height: auto; break-after: page; page-break-after: always; }
+  .visor-impresion img:last-child { break-after: auto; page-break-after: auto; }
+  @page { margin: 0; }
+}
+
+/* 4-dic: vista previa del destino de un enlace interno (la 2) y enunciado → su ficha del blueprint (la 3) */
+.visor { position: relative; }
+.v-previa { position: absolute; z-index: 40; overflow: hidden; background: #fff; border: 1px solid var(--linea);
+  border-radius: var(--radio-s); box-shadow: 0 8px 28px rgba(0, 0, 0, .22); pointer-events: none; }
+.v-previa img { display: block; }
+.v-previa span { position: absolute; right: 6px; bottom: 4px; font: var(--t-xs) / 1 var(--letra); color: var(--tinta);
+  background: rgba(255, 255, 255, .9); padding: 2px 6px; border-radius: var(--radio-s); }
+.hoja .enlaces a.v-ficha { box-shadow: inset 0 -2px 0 rgba(33, 86, 196, .55); background: rgba(33, 86, 196, .06); }
+.hoja .enlaces a.v-ficha::before { content: "📘"; position: absolute; right: 100%; top: 50%; transform: translate(-3px, -50%);
+  font-size: 11px; line-height: 1; opacity: .85; }
+.hoja .enlaces a.v-ficha:hover { background: rgba(33, 86, 196, .16); }
