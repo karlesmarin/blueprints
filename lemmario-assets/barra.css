@@ -1,0 +1,82 @@
+/* La FORMA de los botones de la barra, en un solo sitio (Carles, 22-dic: «tocas una forma del boton y se modifica en
+   todos»). El orden y los botones que hay están en barra.js; lo que existe en cada paper, en su barra.json.
+   «:not(#_)» da peso de sobra para ganar a los estilos antiguos de cada plantilla mientras se van quitando. */
+.lm-barra:not(#_) { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; }
+.lm-barra:not(#_) > a, .lm-barra:not(#_) > button, .lm-barra:not(#_) .lm-vista > * {
+  display: inline-block; margin: 0; padding: 5px 13px; font: 16px/1.3 system-ui, sans-serif; text-decoration: none;
+  color: #fff; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .55); border-radius: 999px;
+  cursor: pointer; white-space: nowrap; text-shadow: 1px 2px 0 rgba(0, 0, 0, .8); box-shadow: none; }
+.lm-barra:not(#_) .lm-vista { display: inline-flex; margin: 0; padding: 0; border: 0; background: none; }
+.lm-barra:not(#_) > a:hover, .lm-barra:not(#_) > button:hover, .lm-barra:not(#_) .lm-vista > *:hover { background: rgba(255, 255, 255, .24); }
+.lm-barra:not(#_) > a.on, .lm-barra:not(#_) > button.on, .lm-barra:not(#_) .lm-vista > .on, .lm-barra:not(#_) .lm-vista > [aria-pressed=true], .lm-barra:not(#_) .lm-vista > [aria-current] { background: #fff; color: #17548c; border-color: #fff; text-shadow: none; }
+.lm-barra:not(#_) :focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+/* la columna izquierda de la portada, escondida mientras el panel derecho está abierto */
+html.lm-sin-izq nav.toc { display: none !important; }
+/* la franja que repetía Lab 3D y Help dentro de la portada: ya están en la barra única */
+[id$="-embed-bar"] { display: none !important; }
+/* Paper / Explore, con la misma forma que los demás botones */
+.lm-barra:not(#_) .lm-vista { gap: 6px !important; border: 0 !important; background: none !important; padding: 0 !important; box-shadow: none !important; overflow: visible !important; }
+.lm-barra:not(#_) .lm-vista > * { border-radius: 999px !important; border: 1px solid rgba(255, 255, 255, .55) !important; padding: 5px 13px !important; font-size: 16px !important; line-height: 1.3 !important; }
+/* móvil: una sola fila que se desliza con el dedo; en varias filas la cabecera se comía el 40 % de la pantalla */
+@media (max-width: 700px) {
+  .lm-barra:not(#_) { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; max-width: 100%; min-width: 0;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .lm-barra:not(#_) > * { flex: 0 0 auto; }
+}
+/* título de la cabecera y título del paper, algo más grandes (Carles, 22-dic) */
+body > header h1:not(#_), body > header h1:not(#_) a { font-size: 29px; }
+body > header a.titulo:not(#_) { font-size: 26px; }
+@media (max-width: 700px) { body > header h1:not(#_), body > header h1:not(#_) a { font-size: 23px; } }
+/* relieve (Carles, 22-dic: «botones sombreados, que tengan relieve»): luz arriba, canto y sombra debajo */
+.lm-barra:not(#_) > a, .lm-barra:not(#_) > button, .lm-barra:not(#_) .lm-vista > * {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .30), rgba(255, 255, 255, .06) 55%, rgba(0, 0, 0, .12)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 2px 0 rgba(0, 0, 0, .30), 0 3px 7px rgba(0, 0, 0, .30) !important; }
+.lm-barra:not(#_) > a.on, .lm-barra:not(#_) > button.on, .lm-barra:not(#_) .lm-vista > .on, .lm-barra:not(#_) .lm-vista > [aria-pressed=true], .lm-barra:not(#_) .lm-vista > [aria-current] {
+  background: linear-gradient(180deg, #fff, #dbe7f3) !important; }
+.lm-barra:not(#_) > a:hover, .lm-barra:not(#_) > button:hover, .lm-barra:not(#_) .lm-vista > *:hover { filter: brightness(1.12); }
+.lm-barra:not(#_) > a:active, .lm-barra:not(#_) > button:active, .lm-barra:not(#_) .lm-vista > *:active {
+  transform: translateY(2px); box-shadow: inset 0 2px 4px rgba(0, 0, 0, .35) !important; }
+/* SOLO el título principal del paper va grande y en relieve (Carles, 22-dic); plantilla plasTeX y ghu-x */
+.content h1:not([id]):not(#_), .main-text h1:not([id]):not(#_), .mast h1:not(#_) { font-size: 34px; line-height: 1.25; font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif !important; font-weight: 700; text-wrap: balance;
+  text-shadow: 0 1px 0 #fff, 0 2px 0 #c3ced9, 0 3px 0 #adbac8, 0 5px 9px rgba(20, 45, 75, .28); }
+/* los demás títulos, su tamaño y una sombra suave */
+h1[id]:not(#doc_title):not(#_), .content h2:not(#_) { text-shadow: 1px 2px 3px rgba(20, 45, 75, .25); }
+/* jerarquía (Carles, 22-dic): una sección pesa menos que el título del paper */
+.content h1[id]:not(#doc_title):not(#_), .content section > h2:not(#_), .content .card > h2:not(#_) { font-size: 24px !important; line-height: 1.3; color: #17548c !important; }
+.content h2[id]:not(#_), .content .lm-catalogo h2:not(#_) { font-size: 22px !important; }
+.content h3[id]:not(#_) { font-size: 20px !important; }
+@media (max-width: 700px) { .content h1:not([id]):not(#_), .main-text h1:not([id]):not(#_), .mast h1:not(#_) { font-size: 27px; } }
+/* donde estás: el botón se queda presionado (Carles, 22-dic) */
+.lm-barra:not(#_) > a.on, .lm-barra:not(#_) > button.on, .lm-barra:not(#_) > [aria-pressed=true], .lm-barra:not(#_) .lm-vista > .on {
+  background: linear-gradient(180deg, #c3d8ec, #eef5fc) !important; color: #0f3d66 !important; border-color: #0f3d66 !important;
+  text-shadow: none; transform: translateY(2px);
+  box-shadow: inset 0 3px 6px rgba(10, 40, 70, .55), inset 0 0 0 1px rgba(255, 255, 255, .35) !important; }
+/* Paper / Explore es un modo, no un sitio: se ve como cualquier botón (Carles, 22-dic: «el amarillo confunde»);
+   en Explore ya lo dice el aviso de encima del texto. Encendido hay UNO: la vista en la que estás. */
+.lm-barra:not(#_) > button[data-v].on, .lm-barra:not(#_) .lm-vista > .on {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .30), rgba(255, 255, 255, .06) 55%, rgba(0, 0, 0, .12)) !important;
+  color: #fff !important; text-shadow: 1px 2px 0 rgba(0, 0, 0, .8); transform: none; border-color: rgba(255, 255, 255, .55) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 2px 0 rgba(0, 0, 0, .30), 0 3px 7px rgba(0, 0, 0, .30) !important; }
+/* LA cabecera, una para todas las vistas (Carles, 22-dic: «la maquetación de los botones es para todos») */
+body > header.lm-cab:not(#_) { display: grid !important; grid-template-columns: 215px minmax(0, 1fr); align-content: center;
+  align-items: center; column-gap: 12px; row-gap: 3px; height: auto !important; min-height: 108px; padding: 8px 14px !important;
+  margin: 0; box-sizing: border-box; text-align: left; flex: 0 0 auto !important; }
+body > header.lm-cab > :not(.lm-marca):not(.lm-barra):not(.lm-version) { display: none !important; }
+header.lm-cab > .lm-marca { grid-column: 1; grid-row: 1 / 3; display: flex; align-items: center; gap: 10px; }
+header.lm-cab > .lm-marca > .lm-hueco { width: 34px; }
+header.lm-cab > .lm-marca > button { width: 34px; margin: 0; padding: 0; position: static; font-size: 22px; }
+header.lm-cab .lm-nombre:not(#_) { font: 400 29px/1.2 system-ui, sans-serif; color: #fff; text-decoration: none; white-space: nowrap; }
+header.lm-cab .lm-nombre svg { width: 1.1em; height: 1.1em; vertical-align: -.2em; }
+header.lm-cab > nav.lm-barra:not(#_) { grid-column: 2; grid-row: 1; width: 100%; margin: 0; padding: 0; position: static; }
+header.lm-cab > .lm-version { grid-column: 2; grid-row: 2; min-height: 17px; text-align: center; font: 12px/1.4 system-ui, sans-serif; }
+@media (max-width: 700px) { body > header.lm-cab:not(#_) { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  header.lm-cab > .lm-marca { grid-row: 1; } header.lm-cab > nav.lm-barra:not(#_) { grid-column: 1; grid-row: 2; }
+  header.lm-cab > .lm-version { display: none; } header.lm-cab .lm-nombre:not(#_) { font-size: 22px; } }
+/* marcos de las cajas, en el azul intenso del modelo (Carles, 22-dic) */
+details.lm-res:not(#_), article.result:not(#_) { border: 1px solid #729cc0 !important;
+  box-shadow: inset 0 1px 0 #fff, 0 2px 0 #a9c3de, 0 5px 12px rgba(22, 54, 87, .12) !important; }
+details.lm-res[open]:not(#_) > summary { border-bottom-color: #729cc0; }
+@media print { .lm-barra:not(#_) { display: none; } }
+
+/* dentro de un marco (portada, panel) la página no repite la cabecera */
+html.lm-enmarcada body > header:not(#_) { display: none !important; }

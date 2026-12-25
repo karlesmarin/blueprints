@@ -1,0 +1,177 @@
+WEBVTT
+
+00:00:00.583 --> 00:00:04.083
+Think of a torus as a square whose opposite
+edges are joined.
+
+00:00:04.083 --> 00:00:06.792
+A point leaving through one edge returns
+through the other.
+
+00:00:07.708 --> 00:00:12.542
+Now unfold that square into a tiled plane. A
+closed route on the torus can finish at a
+
+00:00:12.542 --> 00:00:13.750
+different tile in the plane.
+
+00:00:14.667 --> 00:00:19.000
+Those two integer displacements record
+horizontal and vertical winding.
+
+00:00:19.000 --> 00:00:22.583
+The lift reveals information a single
+projected endpoint hides.
+
+00:00:24.417 --> 00:00:29.875
+José Caballero suggested a precise contract:
+take a loop based at one torus point,
+
+00:00:29.875 --> 00:00:33.458
+return a pair of integers, and make
+concatenation become addition.
+
+00:00:34.375 --> 00:00:40.042
+A horizontal turn contributes one, zero. A
+vertical turn contributes zero,
+
+00:00:40.042 --> 00:00:42.667
+one. Reversing a turn changes its sign.
+
+00:00:43.583 --> 00:00:49.125
+Follow horizontal, vertical, reverse
+horizontal, vertical, horizontal.
+
+00:00:49.125 --> 00:00:54.042
+The sum is one, two. The detour cancels in
+the result, even though the route traverses
+
+00:00:54.042 --> 00:00:54.208
+it.
+
+00:00:56.042 --> 00:01:00.958
+This is more than an animated example.
+Isabelle proves that the symbolic evaluation
+
+00:01:00.958 --> 00:01:04.917
+agrees with the endpoint of the lift for
+every word built from these operations.
+
+00:01:05.833 --> 00:01:10.417
+It also proves that two such words are
+homotopic precisely when their winding pairs
+
+00:01:10.417 --> 00:01:16.000
+agree. The torus classification and lift
+laws come from the Archive of Formal Proofs;
+
+00:01:16.000 --> 00:01:18.500
+our layer supplies the finite-word
+interface.
+
+00:01:19.417 --> 00:01:24.208
+The interface reaches beyond generator
+words. A polygon through four rational
+
+00:01:24.208 --> 00:01:29.125
+vertices ends at two, minus one, and
+Isabelle certifies the winding and its
+
+00:01:29.125 --> 00:01:30.167
+homotopy class.
+
+00:01:31.958 --> 00:01:36.167
+Here are two routes with identical initial
+and final samples on the torus.
+
+00:01:36.167 --> 00:01:40.875
+One stays still. The other makes a complete
+horizontal turn between the samples.
+
+00:01:41.792 --> 00:01:46.917
+Their lifted endpoints are different: zero,
+zero and one, zero.
+
+00:01:46.917 --> 00:01:50.333
+So projected samples alone cannot certify
+winding.
+
+00:01:50.333 --> 00:01:52.208
+Isabelle proves this counterexample.
+
+00:01:53.083 --> 00:01:57.167
+A strict bound below half a turn per
+coordinate makes two candidate lifts of the
+
+00:01:57.167 --> 00:02:02.167
+same samples unique when their starts agree.
+It does not control an unknown curve between
+
+00:02:02.167 --> 00:02:02.792
+samples.
+
+00:02:04.625 --> 00:02:10.208
+Cubical Agda's library already defines
+winding T torus and identifies torus loops
+
+00:02:10.208 --> 00:02:14.750
+with pairs of integers. We build on those
+results, rather than claiming them as new.
+
+00:02:15.667 --> 00:02:20.458
+Our additional lemma applies the circle
+winding homomorphism to each projection.
+
+00:02:20.458 --> 00:02:25.250
+Agda accepted the general composition law,
+computed the one, two route,
+
+00:02:25.250 --> 00:02:28.125
+and rejected the deliberately wrong one, one
+answer.
+
+00:02:29.042 --> 00:02:33.875
+José pointed to another door: univalence and
+the structure identity principle.
+
+00:02:33.875 --> 00:02:38.583
+Transporting group theorems would require an
+operation-preserving isomorphism.
+
+00:02:38.583 --> 00:02:40.708
+That proof remains for a later episode.
+
+00:02:42.500 --> 00:02:47.375
+A useful mathematical component has a
+defined input, a guaranteed output,
+
+00:02:47.375 --> 00:02:51.708
+a composition law and clear failure
+conditions. For torus loops,
+
+00:02:51.708 --> 00:02:53.875
+that component can compare route classes.
+
+00:02:54.792 --> 00:03:00.125
+Reusable jewels show the same engineering
+pattern elsewhere. R0011 turns
+
+00:03:00.125 --> 00:03:05.792
+sign alternation into a root bound; R zero
+zero one three counts roots by Sturm;
+
+00:03:05.792 --> 00:03:10.208
+R zero zero six eight relates a forest's
+matching polynomial to its spectrum.
+
+00:03:11.125 --> 00:03:13.833
+Those Lean jewels belong to a different
+machine.
+
+00:03:13.833 --> 00:03:18.375
+Open the interactive simulation, change the
+route, inspect the proof,
+
+00:03:18.375 --> 00:03:21.750
+and ask which certified component your own
+question needs next.

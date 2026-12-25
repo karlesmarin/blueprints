@@ -1,0 +1,36 @@
+/* encaje: componente TARJETA: rejilla de tarjetas enlazadas con relieve (sombra en capas, borde de luz, se eleva al
+   pasar el ratón; quieta si el sistema pide menos movimiento) y baldosa de icono abombada. */
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--e-4); }
+.tarjeta {
+  display: flex; flex-direction: column; gap: var(--e-2);
+  min-width: 0;
+  padding: var(--e-4) var(--e-4) var(--e-3);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-l);
+  background: var(--fondo);
+  color: var(--tinta);
+  text-decoration: none;
+  box-shadow: var(--luz-borde), var(--sombra-2);
+  transition: transform var(--medio) ease, box-shadow var(--medio) ease, border-color var(--medio) ease;
+}
+.tarjeta:hover, .tarjeta:focus-visible {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--acento) 55%, var(--linea));
+  box-shadow: var(--luz-borde), var(--sombra-3), var(--sombra-acento);
+}
+.tarjeta h3 { margin: 0; font-size: var(--t-m); font-weight: 650; color: var(--acento); line-height: var(--interlinea-justa); }
+.tarjeta p { margin: 0; font-size: var(--t-s); color: var(--tinta-2); line-height: 1.55; }
+.tarjeta .nombre {
+  margin-top: auto; padding: 0; border: 0; background: none;
+  font-size: var(--t-2xs); color: var(--tinta-3); overflow-wrap: anywhere;
+}
+.t-top { display: flex; align-items: center; gap: var(--e-2); flex-wrap: wrap; }
+.t-top > .emo {
+  display: inline-grid; place-items: center;
+  width: 2em; height: 2em;
+  border-radius: var(--radio-m);
+  font-size: 1.05rem;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--fondo) 70%, transparent), transparent), var(--aviso-fondo);
+  border: 1px solid var(--linea);
+  box-shadow: var(--luz-borde), var(--sombra-1);
+}

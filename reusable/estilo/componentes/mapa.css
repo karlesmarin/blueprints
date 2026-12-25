@@ -1,0 +1,96 @@
+/* encaje: componente MAPA DE LA PRUEBA (con mapa.js y mapa_panel.js): sección, mapa SVG por capas a tamaño natural
+   en una caja que se desplaza, panel de la caja elegida, leyenda, esbozo numerado enlazado a las cajas, tabla de
+   hipótesis, «Shares with». Sirve a la vitrina y a los labs. */
+.prueba { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--e-4); align-items: start; margin-top: var(--e-3); }
+.fila .mapa-barra { margin-top: 0; }
+.fila .mapa-barra + .prueba, .fila p.mut + .mapa-barra { margin-top: var(--e-2); }
+.fila p.mut:first-child { margin: 0; }
+.mapa-caja {
+  min-width: 0; overflow-x: auto;
+  padding: var(--e-4) var(--e-4) var(--e-2);
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--linea-2) 55%, transparent) 1px, transparent 1.2px) 0 0 / 18px 18px,
+    var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-l);
+}
+.mapa { width: 100%; max-width: none; height: auto; display: block; overflow: visible; }
+.mapa-arista { fill: none; stroke: var(--linea-2); stroke-width: 1.6; transition: stroke var(--medio); }
+.mapa-arista.indirecta { stroke-dasharray: 5 4; }
+.mapa-arista.on { stroke: var(--acento); stroke-width: 2.4; }
+.mapa-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2) var(--e-4); margin-top: var(--e-4); }
+.mapa-barra .leyenda { margin: 0; }
+.mapa-punta { fill: var(--tinta-3); }
+.mapa-nodo { cursor: pointer; outline: none; transition: opacity var(--medio); }
+.mapa-nodo .mapa-caja { fill: var(--fondo); stroke: var(--linea-2); stroke-width: 1.2; filter: drop-shadow(0 2px 3px rgba(16, 24, 40, .14)); }
+.mapa-nodo.propio .mapa-caja { stroke: var(--ok); fill: color-mix(in srgb, var(--ok) 8%, var(--fondo)); }
+.mapa-nodo.def .mapa-caja { stroke: var(--aviso); fill: color-mix(in srgb, var(--aviso) 9%, var(--fondo)); }
+.mapa-nodo.teorema .mapa-caja { stroke: var(--acento); stroke-width: 2.2; fill: var(--acento-fondo); }
+.mapa-nodo.mathlib .mapa-caja { stroke-dasharray: 4 3; fill: var(--superficie-2); }
+.mapa-nodo:hover .mapa-caja, .mapa-nodo:focus-visible .mapa-caja { stroke: var(--acento); }
+.mapa-nodo.elegido .mapa-caja { stroke: var(--acento); stroke-width: 2.6; fill: color-mix(in srgb, var(--acento) 16%, var(--fondo)); }
+.mapa.foco .mapa-nodo:not(.vecino) { opacity: .3; }
+.mapa-et { font: 600 13px var(--letra); fill: var(--tinta); pointer-events: none; }
+.mapa-sub { font: 10.5px var(--letra-mono); fill: var(--tinta-3); pointer-events: none; }
+.mapa-nodo.mathlib .mapa-et { font-weight: 500; fill: var(--tinta-2); }
+.mapa-ins { font: 700 13px var(--letra); fill: var(--ok); pointer-events: none; }
+
+.leyenda { display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-4); font-size: var(--t-xs); color: var(--tinta-3); margin: var(--e-2) 0 0; }
+.leyenda i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; border: 1.5px solid var(--linea-2); }
+.leyenda .lg-teorema { border: 2.2px solid var(--acento); background: var(--acento-fondo); }
+.leyenda .lg-propio { border-color: var(--ok); }
+.leyenda .lg-def { border-color: var(--aviso); }
+.leyenda .lg-mathlib { border-style: dashed; }
+.leyenda .lg-indirecta { width: 18px; height: 0; border: 0; border-top: 2px dashed var(--linea-2); border-radius: 0; vertical-align: 3px; }
+
+.panel {
+  position: sticky; top: calc(var(--cabecera-alto) + var(--e-3));
+  min-width: 0;
+  padding: var(--e-3) var(--e-4) var(--e-4);
+  font-size: var(--t-s);
+  background: var(--fondo);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-l);
+  box-shadow: var(--sombra-2);
+}
+.panel h3 { margin: var(--e-1) 0; font-size: var(--t-m); overflow-wrap: anywhere; }
+.panel p { margin: var(--e-2) 0; }
+.pn-clase { font: 600 var(--t-2xs) / 1.3 var(--letra); text-transform: uppercase; letter-spacing: .07em; color: var(--tinta-3); margin: 0; }
+.pn-lean { display: block; font-size: var(--t-2xs); color: var(--tinta-3); overflow-wrap: anywhere; margin-bottom: var(--e-2); }
+.pn-rel, .comparte { display: flex; flex-wrap: wrap; gap: var(--e-1); align-items: center; margin: var(--e-2) 0; }
+.pn-rel > span, .comparte > span { font: 600 var(--t-2xs) / 1.3 var(--letra); text-transform: uppercase; letter-spacing: .07em; color: var(--tinta-3); margin-right: var(--e-1); }
+
+/* esbozo: lista numerada sobria, del mismo tipo que el resto de valores de la ficha; el paso activo se marca */
+.esbozo { margin: 0; padding: 0; list-style: none; counter-reset: paso; }
+.esbozo li {
+  counter-increment: paso; position: relative;
+  padding: var(--e-1) var(--e-2) var(--e-1) 2.2rem;
+  margin: 0 0 var(--e-1);
+  border-left: 2px solid transparent;
+  border-radius: var(--radio-s);
+  line-height: 1.55;
+  cursor: pointer;
+  transition: background var(--rapido), border-color var(--rapido);
+}
+.esbozo li::before {
+  content: counter(paso);
+  position: absolute; left: var(--e-2); top: .45em;
+  display: grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%;
+  background: var(--superficie-2); color: var(--tinta-2);
+  font: 700 var(--t-2xs) / 1 var(--letra);
+}
+.esbozo li:hover, .esbozo li:focus-visible { background: var(--superficie); outline: none; }
+.esbozo li.activo { background: var(--acento-fondo); border-left-color: var(--acento); }
+.esbozo li.activo::before { background: var(--acento); color: var(--sobre-acento); }
+
+.tabla { overflow-x: auto; }
+.tabla table { width: 100%; font-size: var(--t-s); }
+.tabla th { font: 600 var(--t-2xs) / 1.3 var(--letra); text-transform: uppercase; letter-spacing: .07em; color: var(--tinta-3); }
+.tabla th, .tabla td { border-bottom: 1px solid var(--linea); padding: var(--e-1) var(--e-3) var(--e-2) 0; text-align: left; vertical-align: top; }
+.tabla tr:last-child td { border-bottom: 0; }
+.tabla td.cert { white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .prueba { grid-template-columns: minmax(0, 1fr); }
+  .panel { position: static; }
+}

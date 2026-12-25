@@ -1,0 +1,67 @@
+/* encaje: lo PROPIO de la vitrina Reusable sobre el sistema de diseño común (excovery/estilo: tokens, base,
+   cabecera, código, insignia, tarjeta, ficha, mapa): solo la portada (presentación, acciones, pasos de uso,
+   buscador fijo, secciones por área). Sin colores ni letras literales: variables de estilo/tokens.css.
+   # sobrescribir: 3-dic, lo común pasó a excovery/estilo/componentes (Carles: «el estilo igual para todos, se importa») */
+.intro { padding: var(--e-3) 0 var(--e-2); }
+.intro h1 { font-size: clamp(var(--t-xl), 3.2vw, 2.4rem); margin: var(--e-5) 0 var(--e-2); }
+.intro .ver { font-size: var(--t-m); color: var(--tinta-3); font-weight: 500; vertical-align: middle; }
+.intro p { max-width: var(--ancho-lectura); color: var(--tinta-2); }
+.intro .guia { color: var(--tinta); }
+.estado { font-size: var(--t-s); color: var(--tinta-2); margin: var(--e-1) 0 var(--e-3); }
+
+.acciones { display: flex; flex-wrap: wrap; gap: var(--e-3); margin: var(--e-4) 0; }
+.accion {
+  display: flex; align-items: center; gap: var(--e-3);
+  min-width: min(100%, 280px); max-width: 380px;
+  padding: var(--e-3) var(--e-4);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-l);
+  background: var(--fondo);
+  color: var(--tinta);
+  text-decoration: none;
+  font-size: var(--t-s); line-height: 1.35;
+  box-shadow: var(--luz-borde), var(--sombra-2);
+  transition: transform var(--medio), box-shadow var(--medio), border-color var(--medio);
+}
+.accion:hover, .accion:focus-visible { transform: translateY(-2px); border-color: var(--acento); box-shadow: var(--luz-borde), var(--sombra-3); }
+.accion.video { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
+.accion-icon { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--acento-fondo); color: var(--acento); font-size: 1.25rem; }
+.accion.video .accion-icon { background: var(--sobre-acento); }
+.accion strong, .accion small { display: block; }
+.accion strong { font-size: var(--t-m); }
+.accion small { font-size: var(--t-xs); opacity: .85; margin-top: 2px; }
+
+.uso { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: var(--e-4); margin: var(--e-5) 0 var(--e-6); }
+.paso { min-width: 0; padding: var(--e-2) var(--e-4) var(--e-3); background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio-l); }
+.paso .codigo { background: var(--fondo); }
+.paso h2 { display: flex; align-items: center; gap: var(--e-2); font-size: var(--t-s); margin: var(--e-3) 0 var(--e-2); }
+.paso h2 span { display: inline-grid; place-items: center; flex: none; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--acento); color: var(--sobre-acento); font-size: var(--t-2xs); }
+
+.buscar {
+  position: sticky; top: var(--cabecera-alto); z-index: 5;
+  padding: var(--e-3) 0 var(--e-2);
+  background: color-mix(in srgb, var(--fondo) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--linea);
+}
+#q {
+  width: 100%;
+  font: var(--t-m) var(--letra);
+  padding: .65em 1.1em;
+  border: 1px solid var(--linea-2);
+  border-radius: var(--radio-pildora);
+  background: var(--fondo);
+  color: var(--tinta);
+  box-shadow: var(--sombra-1);
+}
+#q:focus { outline: 2px solid var(--acento); outline-offset: 1px; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--e-2); margin: var(--e-3) 0 var(--e-1); }
+#cuenta { margin: var(--e-1) 0; }
+.area h2 { display: flex; align-items: center; gap: var(--e-2); margin-top: var(--e-6); padding-bottom: var(--e-2); border-bottom: 1px solid var(--linea); }
+.area h2 .emo { font-size: 1.2em; }
+
+@media (max-width: 900px) {
+  .uso { grid-template-columns: 1fr; }
+  .buscar { top: 40px; }
+}
+@media (max-width: 600px) { .accion { max-width: none; flex: 1 1 100%; } }

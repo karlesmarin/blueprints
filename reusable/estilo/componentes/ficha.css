@@ -1,0 +1,59 @@
+/* encaje: componente FICHA: la página de una pieza. Título con id y papel; enunciado en palabras (serif de lectura,
+   destacado); pliegue en dos columnas (enunciado y firma | metadatos en filas rótulo/valor); bloque «Use this theorem»
+   con pasos numerados; secciones de abajo en dos columnas. Se apila en una columna por debajo de 900 px. */
+.joya .titulo { display: flex; align-items: center; gap: var(--e-2) var(--e-3); flex-wrap: wrap; margin: var(--e-5) 0 var(--e-3); }
+.joya .titulo h1 { margin: 0; font-size: var(--t-2xl); }
+.volver { font-size: var(--t-s); text-decoration: none; color: var(--tinta-3); }
+.volver:hover { color: var(--acento); }
+.joya h2 { font-size: var(--t-l); margin: var(--e-6) 0 var(--e-3); }
+.joya .col > h2:first-child, .joya .debajo h2 { margin-top: var(--e-4); }
+
+.palabras {
+  font: var(--t-l) / 1.55 var(--letra-lectura);
+  color: var(--tinta);
+  margin: 0 0 var(--e-4);
+  padding: var(--e-4) var(--e-5);
+  background: var(--acento-fondo);
+  border-left: 4px solid var(--acento);
+  border-radius: 0 var(--radio-m) var(--radio-m) 0;
+}
+.pliegue { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0 var(--e-6); align-items: start; }
+.col { min-width: 0; }
+
+dl.meta { margin: var(--e-2) 0 0; display: grid; }
+.fila { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: var(--e-3); padding: var(--e-2) 0; border-top: 1px solid var(--linea); font-size: var(--t-s); }
+.fila dt { font: 600 var(--t-2xs) / 1.3 var(--letra); text-transform: uppercase; letter-spacing: .07em; color: var(--tinta-3); padding-top: .35em; }
+.fila dd { margin: 0; min-width: 0; }
+.fila .emo { margin-right: .35em; }
+.versiones { display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-4); font-size: var(--t-s); margin: var(--e-2) 0; }
+
+/* «Use this theorem» */
+/* sección como las demás (.bloque de explicacion.css): mismo título y misma línea, sin caja propia */
+.usar .usar-t { font-size: var(--t-l); }
+.usar .alt { margin: var(--e-2) 0 0; }
+.pasos { list-style: none; counter-reset: paso; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 0 var(--e-5); }
+.pasos li { counter-increment: paso; min-width: 0; }
+.pasos li:nth-child(3) { grid-column: 2; grid-row: 1 / span 3; }
+.pasos h3 { display: flex; align-items: center; gap: var(--e-2); font-size: var(--t-s); margin: var(--e-3) 0 var(--e-1); }
+.pasos h3::before {
+  content: counter(paso);
+  display: inline-grid; place-items: center; flex: none;
+  width: 1.6em; height: 1.6em; border-radius: 50%;
+  background: var(--acento); color: var(--sobre-acento);
+  font-size: var(--t-2xs); font-weight: 700;
+}
+.pasos p { margin: var(--e-1) 0 var(--e-2); }
+
+/* debajo */
+.debajo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--e-6); margin-top: var(--e-6); border-top: 1px solid var(--linea); }
+.enlaces { padding-left: 1.1em; margin: var(--e-1) 0; }
+.enlaces li { margin: var(--e-1) 0; }
+.docstring { font-size: var(--t-s); }
+.docstring p { margin: var(--e-1) 0; }
+.docstring ul { padding-left: 1.1em; margin: var(--e-1) 0; }
+
+@media (max-width: 900px) {
+  .pliegue, .debajo, .pasos { grid-template-columns: minmax(0, 1fr); }
+  .pasos li:nth-child(3) { grid-column: auto; grid-row: auto; }
+  .fila { grid-template-columns: minmax(0, 1fr); gap: var(--e-1); }
+}
