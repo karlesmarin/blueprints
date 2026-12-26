@@ -1,0 +1,1838 @@
+{
+ "slug": "ducci-v",
+ "titulo": "El último giro de Ducci. Qué revelan los divisores de 90",
+ "autores": "Carles Marín",
+ "temas": [
+  "Teoría de números · dinámica aritmética",
+  "Ducci · V",
+  "MSC 11B83"
+ ],
+ "vistas": [
+  "mapa",
+  "pdf",
+  "grafo",
+  "referee",
+  "completo",
+  "pantallas",
+  "investigacion",
+  "historia"
+ ],
+ "laboratorio": "lab.html?p=ducci-v",
+ "secciones": [
+  {
+   "id": "sec:inicio",
+   "num": "1",
+   "titulo": "El problema y la respuesta",
+   "resultados": [
+    {
+     "id": "thm:main",
+     "tipo": "theorem",
+     "num": "1.1",
+     "titulo": "Qué listas son perfiles de Ducci",
+     "comprobado": [
+      {
+       "sistema": "lean",
+       "alcance": "parcial"
+      },
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "usa": [
+      "lem:filas",
+      "prop:local",
+      "prop:real"
+     ],
+     "usado": [
+      "cor:ultimo"
+     ],
+     "escrito": false,
+     "enlaces": [
+      {
+       "texto": "Dependencias",
+       "destino": "pagina:dep_graph_document#thm:main"
+      },
+      {
+       "texto": "Fig. 1",
+       "destino": "pagina:figuras#fig-1"
+      },
+      {
+       "texto": "Fig. 4",
+       "destino": "pagina:figuras#fig-4"
+      }
+     ],
+     "pagina": 3,
+     "lab": "lab.html?p=ducci-v&lab=thm:main",
+     "y": 0.4316
+    }
+   ],
+   "pagina": 3,
+   "cuerpo": [
+    {
+     "t": "plegable",
+     "clase": "set",
+     "x": [
+      "📐 Marco (copiado del artículo: §1)"
+     ],
+     "c": [
+      {
+       "t": "h",
+       "n": 4,
+       "id": "",
+       "x": [
+        "Ducci IV, pregunta 1. ¿Qué perfiles pueden coexistir en varias longitudes pares?"
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "Para un mismo primo, ¿qué listas de índices son posibles en todos los divisores de 90? ¿Cuánta libertad queda al conocer los nueve índices propios?"
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "Tomemos los primos \\(24337\\) y \\(36217\\). Los dos son congruentes con \\(217\\) módulo 360. En las longitudes \\(3,5,6,9,10,15,18,30,45\\) dan la misma lista"
+       ]
+      },
+      {
+       "t": "formula",
+       "x": [
+        "\\[(3,1,6,3,1,15,6,30,15).\\]"
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "Al pasar a 90, un desplazamiento de 30 posiciones se obtiene iterando Ducci para el segundo primo y resulta imposible para el primero. La portada muestra los dos subgrupos. La sección ",
+        [
+         "a",
+         "7",
+         "#sec:ejemplos"
+        ],
+        " verifica el ejemplo sin recurrir a la clasificación."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "Trabajaremos con un primo \\(p\\nmid90\\). En \\(\\F_p^n\\), \\(H\\) desplaza las coordenadas una posición y \\(D=1+H\\). Sea \\(V_n\\) la imagen estable de \\(D\\). Como \\(D\\) conmuta con \\(H\\), ambas aplicaciones actúan por permutaciones en \\(V_n\\). Definimos"
+       ]
+      },
+      {
+       "t": "formula",
+       "x": [
+        "\\[B_n=\\{j\\in\\Z/n\\Z:\\ H^j|_{V_n}\\in\\langle D|_{V_n}\\rangle\\}, \\qquad I_n=[\\Z/n\\Z:B_n].\\]"
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "Los divisores 1 y 2 tienen índice uno. Nos referiremos a los otros diez. Escribimos \\(u_n=v_3(I_n)\\) y \\(w_n=v_5(I_n)\\)."
+       ]
+      }
+     ]
+    }
+   ],
+   "leer": "sec:inicio"
+  },
+  {
+   "id": "sec:orden",
+   "num": "2",
+   "titulo": "De los giros a los órdenes",
+   "resultados": [],
+   "pagina": 3,
+   "cuerpo": [
+    {
+     "t": "h",
+     "n": 4,
+     "id": "sec:orden-sin",
+     "x": [
+      "Esta sección no tiene enunciados numerados."
+     ]
+    },
+    {
+     "t": "plegable",
+     "clase": "set",
+     "x": [
+      "📐 Marco (copiado del artículo: §2)"
+     ],
+     "c": [
+      {
+       "t": "p",
+       "x": [
+        "Representemos \\(H\\) por \\(X\\) en \\(\\F_p[X]/(X^n-1)\\). Puesto que \\(p\\nmid n\\), las raíces son simples. La imagen estable de \\(D\\) se obtiene suprimiendo la raíz \\(-1\\) cuando aparece. En particular \\(V_n=\\operatorname{im}D\\). Cada potencia que da un giro en \\(V_n\\) da el mismo giro módulo \\(d\\) en \\(V_d\\) para \\(d\\mid n\\), pues sus raíces son un subconjunto. De aquí \\(I_d\\mid I_n\\). La figura muestra las inclusiones que hay que comparar."
+       ]
+      },
+      {
+       "t": "figura",
+       "c": [
+        {
+         "t": "img",
+         "src": "https://karlesmarin.github.io/blueprints/ducci-v/figuras/en-1.webp",
+         "alt": "Ampliar figura 1",
+         "zoom": "https://karlesmarin.github.io/blueprints/ducci-v/figuras/en-1.webp"
+        },
+        {
+         "t": "nota",
+         "clase": "pie",
+         "x": [
+          [
+           "strong",
+           "Figura 1."
+          ],
+          " Cada nodo es una longitud. Las flechas multiplican por dos, tres o cinco. Los índices corresponden al primo \\(36217\\). Los nodos 1 y 2 tienen índice uno."
+         ]
+        },
+        {
+         "t": "lista",
+         "clase": "cifras",
+         "c": [
+          {
+           "t": "li",
+           "id": "",
+           "c": [
+            {
+             "t": "p",
+             "x": [
+              [
+               "a",
+               "PDF",
+               "pdf:4"
+              ]
+             ]
+            }
+           ],
+           "tono": "ir-pdf"
+          },
+          {
+           "t": "li",
+           "id": "",
+           "c": [
+            {
+             "t": "p",
+             "x": [
+              [
+               "a",
+               "Teorema 1.1",
+               "#thm:main"
+              ]
+             ]
+            }
+           ],
+           "tono": "ir-resultado"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        [
+         "strong",
+         "El operador simétrico."
+        ],
+        " Sea \\(W=D^2H^{-1}\\). Para raíces compatibles \\(\\zeta_n\\), sea \\(\\Ga_n\\) el grupo multiplicativo generado por los valores no nulos \\(2+\\zeta_n^j+\\zeta_n^{-j}\\). Su orden tras reducir en un lugar sobre \\(p\\) es el orden \\(s\\) de \\(W\\) en \\(V_n\\). Si \\(D^t=H^j\\), comparar una raíz primitiva con su inversa da \\(t\\equiv2j\\bmod n\\). Para \\(n\\) impar resulta \\(W^t=1\\) y por tanto \\(s\\mid t\\). Como \\(D^{2s}=H^s\\), los giros son los múltiplos de \\(s\\)."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "Para \\(n\\) par, \\(t=2v\\) y \\(W^v=H^{j-v}\\) es invariante por inversión. Solo puede ser la identidad o la media vuelta. La segunda posibilidad exige \\(s\\) par y \\(W^{s/2}=H^{n/2}\\). Entonces el giro generador es \\((s+n)/2\\), y en los demás casos es \\(s\\). Para un primo impar \\(\\ell\\mid n\\) obtenemos"
+       ]
+      },
+      {
+       "t": "formula",
+       "x": [
+        "\\[\\clave{\\displaystyle v_\\ell(I_n)=\\min\\{v_\\ell(n),v_\\ell(s)\\}.}\\]"
+       ],
+       "num": "(1)",
+       "id": "eq:impar"
+      },
+      {
+       "t": "p",
+       "x": [
+        "En las longitudes pares de este trabajo \\(v_2(n)=1\\). Si \\(s\\) es impar, el índice es impar. Si \\(v_2(s)=1\\), el índice es par, aun cuando se produzca la media vuelta. Si \\(4\\mid s\\), el índice es impar exactamente cuando \\(W^{s/2}=H^{n/2}\\). Sea \\(r=v_2(s)\\). Elevar a \\(s/2\\) da \\(-1\\) en las coordenadas supervivientes de altura binaria \\(r\\) y \\(1\\) en las demás, pues un grupo cíclico par tiene un único elemento de orden dos. La coordenada de \\(H^{n/2}\\) en \\(\\zeta_n^j\\) es \\((-1)^j\\). Por tanto la media vuelta ocurre exactamente cuando las coordenadas supervivientes de altura binaria máxima son las de índice impar."
+       ]
+      }
+     ]
+    }
+   ],
+   "leer": "sec:orden"
+  },
+  {
+   "id": "sec:base",
+   "num": "3",
+   "titulo": "Catorce coordenadas",
+   "resultados": [
+    {
+     "id": "lem:base",
+     "tipo": "lemma",
+     "num": "3.1",
+     "titulo": "Catorce coordenadas para los diez subgrupos",
+     "comprobado": [
+      {
+       "sistema": "lean",
+       "alcance": "parcial"
+      }
+     ],
+     "explicacion": true,
+     "usa": [],
+     "usado": [
+      "prop:local",
+      "lem:filas"
+     ],
+     "escrito": false,
+     "enlaces": [
+      {
+       "texto": "Dependencias",
+       "destino": "pagina:dep_graph_document#lem:base"
+      }
+     ],
+     "pagina": 5,
+     "y": 0.0835
+    }
+   ],
+   "pagina": 4,
+   "cuerpo": [
+    {
+     "t": "plegable",
+     "clase": "set",
+     "x": [
+      "📐 Marco (copiado del artículo: §3)"
+     ],
+     "c": [
+      {
+       "t": "p",
+       "x": [
+        "Escojamos una raíz primitiva \\(z\\) de orden 45 y tomemos \\(\\zeta_{90}=-z\\). Usaremos notación aditiva para productos de números ciclotómicos. Los símbolos"
+       ]
+      },
+      {
+       "t": "formula",
+       "x": [
+        "\\[a_i=2-z^i-z^{-i},\\qquad 1\\le i\\le22,\\]"
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "se leen módulo 45 y salvo signo en el subíndice. El grupo \\(\\Ga_{90}\\) está generado por \\(4\\) y los \\(a_i\\). En efecto, los índices impares supervivientes dan los \\(a_i\\), mientras que los pares no constantes dan las diferencias \\(a_{2i}-a_i\\). En notación multiplicativa esta última expresión es un cociente."
+       ]
+      }
+     ]
+    }
+   ],
+   "leer": "sec:base"
+  },
+  {
+   "id": "sec:cond",
+   "num": "4",
+   "titulo": "Las restricciones necesarias",
+   "resultados": [
+    {
+     "id": "prop:local",
+     "tipo": "proposition",
+     "num": "4.1",
+     "titulo": "Dos máximos y una altura truncada",
+     "comprobado": [
+      {
+       "sistema": "lean",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "usa": [
+      "lem:base"
+     ],
+     "usado": [
+      "thm:main",
+      "cor:ultimo",
+      "cor:cinco"
+     ],
+     "escrito": false,
+     "enlaces": [
+      {
+       "texto": "Dependencias",
+       "destino": "pagina:dep_graph_document#prop:local"
+      },
+      {
+       "texto": "Fig. 2",
+       "destino": "pagina:figuras#fig-2"
+      }
+     ],
+     "pagina": 6,
+     "lab": "lab.html?p=ducci-v&lab=prop:local",
+     "y": 0.7016
+    }
+   ],
+   "pagina": 6,
+   "cuerpo": [
+    {
+     "t": "plegable",
+     "clase": "set",
+     "x": [
+      "📐 Marco (copiado del artículo: §4)"
+     ],
+     "c": [
+      {
+       "t": "p",
+       "x": [
+        "Fijado un lugar sobre \\(p\\), la parte \\(\\ell\\)-primaria del grupo multiplicativo residual es cíclica. La identificamos con un subgrupo de \\(\\Q/\\Z\\) de orden potencia de \\(\\ell\\). Llamemos \\(\\alpha_\\ell\\) al homomorfismo de reducción seguido de la proyección en ese subgrupo. La ",
+        [
+         "em",
+         "altura"
+        ],
+        " \\(H(v)\\) de un símbolo \\(v\\) es el menor entero \\(t\\ge0\\) tal que \\(\\ell^t\\alpha_\\ell(v)=0\\). Así \\(H(v+w)\\le\\max(H(v),H(w))\\). El máximo de las alturas de los generadores es la altura del grupo. Por (",
+        [
+         "a",
+         "1",
+         "#eq:impar"
+        ],
+        ") basta truncar este máximo en \\(v_\\ell(n)\\) para obtener \\(v_\\ell(I_n)\\) cuando \\(\\ell\\) es impar."
+       ]
+      }
+     ]
+    }
+   ],
+   "leer": "sec:cond"
+  },
+  {
+   "id": "sec:prueba",
+   "num": "5",
+   "titulo": "Construcción de los testigos",
+   "resultados": [
+    {
+     "id": "lem:filas",
+     "tipo": "lemma",
+     "num": "5.1",
+     "titulo": "Tres filas realizan cada lista",
+     "comprobado": [
+      {
+       "sistema": "lean",
+       "alcance": "total"
+      },
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "usa": [
+      "lem:base"
+     ],
+     "usado": [
+      "thm:main",
+      "prop:real"
+     ],
+     "escrito": false,
+     "enlaces": [
+      {
+       "texto": "Dependencias",
+       "destino": "pagina:dep_graph_document#lem:filas"
+      }
+     ],
+     "pagina": 7,
+     "lab": "lab.html?p=ducci-v&lab=lem:filas",
+     "y": 0.8661
+    },
+    {
+     "id": "prop:real",
+     "tipo": "proposition",
+     "num": "5.2",
+     "titulo": "Cada lista, con densidad positiva",
+     "comprobado": [],
+     "explicacion": true,
+     "usa": [
+      "lem:filas"
+     ],
+     "usado": [
+      "thm:main"
+     ],
+     "escrito": true,
+     "enlaces": [
+      {
+       "texto": "Dependencias",
+       "destino": "pagina:dep_graph_document#prop:real"
+      }
+     ],
+     "pagina": 8,
+     "lab": "lab.html?p=ducci-v&lab=prop:real",
+     "y": 0.3915
+    }
+   ],
+   "pagina": 7,
+   "cuerpo": [
+    {
+     "t": "plegable",
+     "clase": "set",
+     "x": [
+      "📐 Marco (copiado del artículo: §5)"
+     ],
+     "c": [
+      {
+       "t": "h",
+       "n": 3,
+       "id": "",
+       "x": [
+        "Una fórmula para cada primo local"
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "Para cada \\(\\ell\\in\\{2,3,5\\}\\), sea"
+       ]
+      },
+      {
+       "t": "formula",
+       "x": [
+        "\\[s_n=\\ell^{-v_\\ell(I_n)}\\pmod{\\Z}\\quad\\text{en }\\Q/\\Z.\\]"
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "En particular, \\(s_n=0\\) si el exponente es cero. En la tabla ",
+        [
+         "a",
+         "2",
+         "#tab:filas"
+        ],
+        " cada fila define un homomorfismo de \\(\\Ga_{90}\\) en \\(\\mathbb Q/\\mathbb Z\\) por sus valores en la base, uno para cada \\(\\ell=2,3,5\\), y usa sus propios \\(s_n\\), de orden exacto \\(\\ell^{v_\\ell(I_n)}\\). La construcción ocurre en el retículo; la proposición ",
+        [
+         "a",
+         "5.2",
+         "#prop:real"
+        ],
+        " pasa a los primos. Asignamos cero a \\(h\\) y a todos los elementos de \\(T\\) salvo el primero \\(T_1=a_{13}\\). Para la fila ternaria definimos"
+       ]
+      },
+      {
+       "t": "formula",
+       "x": [
+        "\\[\\clave{\\displaystyle d_*= \\begin{cases} s_{90},&u_{90}>\\max(u_{18},u_{45}),\\\\ s_{30},&\\text{en otro caso}. \\end{cases}}\\]"
+       ],
+       "num": "(5)",
+       "id": "eq:estrella"
+      },
+      {
+       "t": "nota",
+       "clase": "pie",
+       "x": [
+        [
+         "strong",
+         "Tabla 2."
+        ],
+        " Imágenes de la base (",
+        [
+         "a",
+         "2",
+         "#eq:coords"
+        ],
+        ") en \\(\\Q/\\Z\\). Las dos entradas en cobre controlan las posibles interferencias entre niveles."
+       ]
+      },
+      {
+       "t": "tabla",
+       "c": [
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "cabecera",
+           "x": [
+            "\\(\\ell\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "cabecera",
+           "x": [
+            "\\(a\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "cabecera",
+           "x": [
+            "\\(c\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "cabecera",
+           "x": [
+            "\\(x\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "cabecera",
+           "x": [
+            "\\(y\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "cabecera",
+           "x": [
+            "\\(d\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "cabecera",
+           "x": [
+            "\\(e\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "cabecera",
+           "x": [
+            "\\(g\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "cabecera",
+           "x": [
+            "\\(T_1\\)"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "\\(2\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\(0\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\(s_6\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\(s_{18}\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\(0\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\(s_{10}\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\(0\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\(s_{30}\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\(s_{90}\\)"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "\\(3\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\(s_3\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\(s_6\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\(s_{18}\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\(s_9\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\(d_*\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\(0\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\(s_{15}\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\(s_{45}\\)"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "\\(5\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\(0\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\(s_{30}\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\(2s_{30}\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\(0\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\(s_{10}\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\(s_5\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\(s_{15}\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "\\(s_{45}\\)"
+           ],
+           "ancho": ""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "leer": "sec:prueba"
+  },
+  {
+   "id": "sec:cuenta",
+   "num": "6",
+   "titulo": "Una, dos o cuatro respuestas",
+   "resultados": [
+    {
+     "id": "cor:ultimo",
+     "tipo": "corollary",
+     "num": "6.1",
+     "titulo": "Las terminaciones posibles",
+     "comprobado": [
+      {
+       "sistema": "lean",
+       "alcance": "parcial"
+      },
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "usa": [
+      "prop:local",
+      "thm:main"
+     ],
+     "usado": [
+      "cor:cinco"
+     ],
+     "escrito": false,
+     "enlaces": [
+      {
+       "texto": "Dependencias",
+       "destino": "pagina:dep_graph_document#cor:ultimo"
+      },
+      {
+       "texto": "Fig. 3",
+       "destino": "pagina:figuras#fig-3"
+      }
+     ],
+     "pagina": 10,
+     "lab": "lab.html?p=ducci-v&lab=cor:ultimo",
+     "y": 0.1129
+    },
+    {
+     "id": "cor:cinco",
+     "tipo": "corollary",
+     "num": "6.2",
+     "titulo": "El factor tres se lee en el orden de 5",
+     "comprobado": [
+      {
+       "sistema": "lean",
+       "alcance": "total"
+      },
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "usa": [
+      "cor:ultimo",
+      "prop:local"
+     ],
+     "usado": [],
+     "escrito": false,
+     "enlaces": [
+      {
+       "texto": "Dependencias",
+       "destino": "pagina:dep_graph_document#cor:cinco"
+      },
+      {
+       "texto": "Fig. 3",
+       "destino": "pagina:figuras#fig-3"
+      }
+     ],
+     "pagina": 10,
+     "y": 0.8498
+    }
+   ],
+   "pagina": 9,
+   "cuerpo": [
+    {
+     "t": "plegable",
+     "clase": "set",
+     "x": [
+      "📐 Marco (copiado del artículo: §6)"
+     ],
+     "c": [
+      {
+       "t": "h",
+       "n": 3,
+       "id": "",
+       "x": [
+        "Contar los tipos locales"
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "Como los criterios se separan por primos, basta contar las tres listas de exponentes. En dos, un tipo asigna ceros y unos crecientes por divisibilidad a \\(6,10,18,30,90\\). Si el valor en 30 es cero hay tres posibilidades para el par de 18 y 90. Si es uno, 90 queda fijado y hay tres posibilidades para el par de 6 y 18, con dos elecciones para 10. En total son nueve."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "En cinco se leen \\(5,10,15,30,45,90\\). Al fijar el valor en 5 igual a uno queda una posibilidad. Si es cero y 15 vale uno, hay dos elecciones para 10. Si ambos son cero, hay tres posibilidades para el par de 10 y 30 y dos para 45. En cada caso el máximo determina 90. Son también nueve."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "En tres, fijemos \\((u_3,u_6,u_9,u_{18})\\). Para contar sus extensiones se eligen los valores enteros de"
+       ]
+      },
+      {
+       "t": "formula",
+       "x": [
+        "\\[u_3\\le u_{15}\\le1,\\qquad \\max(u_6,u_{15})\\le u_{30}\\le1,\\qquad \\max(u_9,u_{15})\\le u_{45}\\le2 .\\]"
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "Si \\(u_{30}=0\\), la última lectura queda determinada. Si \\(u_{30}=1\\), hay \\(3-\\max(1,u_{18},u_{45})\\) posibilidades. La figura reúne los doce casos."
+       ]
+      },
+      {
+       "t": "figura",
+       "c": [
+        {
+         "t": "img",
+         "src": "https://karlesmarin.github.io/blueprints/ducci-v/figuras/en-2.webp",
+         "alt": "Ampliar figura 2",
+         "zoom": "https://karlesmarin.github.io/blueprints/ducci-v/figuras/en-2.webp"
+        },
+        {
+         "t": "nota",
+         "clase": "pie",
+         "x": [
+          [
+           "strong",
+           "Figura 2."
+          ],
+          " Cada panel fija las lecturas en 3 y 6. La columna y la fila fijan las de 9 y 18. El número de cada casilla cuenta las extensiones a las cuatro longitudes restantes con factor tres. El guion indica una cuaterna imposible."
+         ]
+        },
+        {
+         "t": "lista",
+         "clase": "cifras",
+         "c": [
+          {
+           "t": "li",
+           "id": "",
+           "c": [
+            {
+             "t": "p",
+             "x": [
+              [
+               "a",
+               "PDF",
+               "pdf:9"
+              ]
+             ]
+            }
+           ],
+           "tono": "ir-pdf"
+          },
+          {
+           "t": "li",
+           "id": "",
+           "c": [
+            {
+             "t": "p",
+             "x": [
+              [
+               "a",
+               "Proposición 4.1",
+               "#prop:local"
+              ]
+             ]
+            }
+           ],
+           "tono": "ir-resultado"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "Las sumas de los paneles son 39, 17 y 6. Por tanto hay 62 tipos ternarios. Junto con la proposición ",
+        [
+         "a",
+         "4.1",
+         "#prop:local"
+        ],
+        ", el lema ",
+        [
+         "a",
+         "5.1",
+         "#lem:filas"
+        ],
+        " y la proposición ",
+        [
+         "a",
+         "5.2",
+         "#prop:real"
+        ],
+        ", el producto de los tres recuentos concluye la prueba del teorema ",
+        [
+         "a",
+         "1.1",
+         "#thm:main"
+        ],
+        "."
+       ]
+      },
+      {
+       "t": "nota",
+       "clase": "pie",
+       "x": [
+        [
+         "strong",
+         "Tabla 3."
+        ],
+        " Número de perfiles por índice final. La suma es 5022. Para un índice \\(I\\) quedan \\(90/I\\) giros."
+       ]
+      },
+      {
+       "t": "tabla",
+       "c": [
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "cabecera",
+           "x": [
+            "\\(I_{90}\\)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "cabecera",
+           "x": [
+            "1"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "cabecera",
+           "x": [
+            "2"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "cabecera",
+           "x": [
+            "3"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "cabecera",
+           "x": [
+            "5"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "cabecera",
+           "x": [
+            "6"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "cabecera",
+           "x": [
+            "9"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "cabecera",
+           "x": [
+            "10"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "cabecera",
+           "x": [
+            "15"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "cabecera",
+           "x": [
+            "18"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "cabecera",
+           "x": [
+            "30"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "cabecera",
+           "x": [
+            "45"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "cabecera",
+           "x": [
+            "90"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Perfiles"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "1"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "8"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "15"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "8"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "120"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "46"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "64"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "120"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "368"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "960"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "368"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "2944"
+           ],
+           "ancho": ""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "n": 3,
+       "id": "",
+       "x": [
+        "Qué se sabe sin la última lectura"
+       ]
+      }
+     ]
+    }
+   ],
+   "leer": "sec:cuenta"
+  },
+  {
+   "id": "sec:ejemplos",
+   "num": "7",
+   "titulo": "Dos primos en la misma clase",
+   "resultados": [
+    {
+     "id": "prop:par",
+     "tipo": "proposition",
+     "num": "7.1",
+     "titulo": "Dos primos, una diferencia",
+     "comprobado": [
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "usa": [],
+     "usado": [],
+     "escrito": false,
+     "enlaces": [
+      {
+       "texto": "Dependencias",
+       "destino": "pagina:dep_graph_document#prop:par"
+      }
+     ],
+     "pagina": 11,
+     "lab": "lab.html?p=ducci-v&lab=prop:par",
+     "y": 0.3097
+    }
+   ],
+   "pagina": 11,
+   "cuerpo": [],
+   "leer": "sec:ejemplos"
+  },
+  {
+   "id": "sec:muestra",
+   "num": "8",
+   "titulo": "Los perfiles observados",
+   "resultados": [],
+   "pagina": 12,
+   "cuerpo": [
+    {
+     "t": "h",
+     "n": 4,
+     "id": "sec:muestra-sin",
+     "x": [
+      "Esta sección no tiene enunciados numerados."
+     ]
+    },
+    {
+     "t": "plegable",
+     "clase": "set",
+     "x": [
+      "📐 Marco (copiado del artículo: §8)"
+     ],
+     "c": [
+      {
+       "t": "figura",
+       "c": [
+        {
+         "t": "img",
+         "src": "https://karlesmarin.github.io/blueprints/ducci-v/figuras/en-4.webp",
+         "alt": "Ampliar figura 4",
+         "zoom": "https://karlesmarin.github.io/blueprints/ducci-v/figuras/en-4.webp"
+        },
+        {
+         "t": "nota",
+         "clase": "pie",
+         "x": [
+          [
+           "strong",
+           "Figura 4."
+          ],
+          " Los 5022 perfiles realizables. Una lámina por tipo en cinco, con dígitos en el orden \\(5,10,15,30,45,90\\). Dentro de cada lámina, los tipos en tres van de izquierda a derecha y los tipos en dos, de delante hacia atrás. Ambos se ordenan lexicográficamente por longitudes crecientes. Los números de la derecha cuentan los puntos verdes."
+         ]
+        },
+        {
+         "t": "lista",
+         "clase": "cifras",
+         "c": [
+          {
+           "t": "li",
+           "id": "",
+           "c": [
+            {
+             "t": "p",
+             "x": [
+              [
+               "a",
+               "PDF",
+               "pdf:12"
+              ]
+             ]
+            }
+           ],
+           "tono": "ir-pdf"
+          },
+          {
+           "t": "li",
+           "id": "",
+           "c": [
+            {
+             "t": "p",
+             "x": [
+              [
+               "a",
+               "Teorema 1.1",
+               "#thm:main"
+              ]
+             ]
+            }
+           ],
+           "tono": "ir-resultado"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "¿Qué veríamos si intentáramos deducir la clasificación solo a partir de primos pequeños? Para los \\(9589\\) primos con \\(7\\le p<100000\\) calculamos los diez índices por dos vías. Una busca directamente los giros entre las potencias de \\(D\\). La otra calcula el orden de \\(W\\) y comprueba la excepción binaria. Coinciden para los diez niveles en todos los casos."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "Se observan \\(149\\) perfiles completos y \\(147\\) perfiles propios. Solo en dos casos la muestra exhibe dos desenlaces para los mismos nueve índices. Uno es el de la portada. El otro aparece para los primos 2617 y 23473, que dan el perfil propio"
+       ]
+      },
+      {
+       "t": "formula",
+       "x": [
+        "\\[(3,1,3,3,1,15,3,30,15)\\]"
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "con terminaciones 30 y 90, respectivamente. La ausencia de puntos verdes en la cuarta lámina resulta compatible con que todos sus perfiles tengan densidad positiva."
+       ]
+      }
+     ]
+    }
+   ],
+   "leer": "sec:muestra"
+  },
+  {
+   "id": "sec:control",
+   "num": "9",
+   "titulo": "Certificados y alcance",
+   "resultados": [],
+   "pagina": 13,
+   "cuerpo": [
+    {
+     "t": "h",
+     "n": 4,
+     "id": "sec:control-sin",
+     "x": [
+      "Esta sección no tiene enunciados numerados."
+     ]
+    },
+    {
+     "t": "plegable",
+     "clase": "set",
+     "x": [
+      "📐 Marco (copiado del artículo: §9)"
+     ],
+     "c": [
+      {
+       "t": "p",
+       "x": [
+        "Los cálculos están en el suplemento depositado con este artículo en Zenodo. Se han mantenido separados el programa que produce los testigos y el lector que los comprueba. Los archivos de datos permiten reproducir las cuentas sin extraer números de las figuras."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        [
+         "strong",
+         "Generación."
+        ],
+        " ",
+        [
+         "code",
+         "filas90.py"
+        ],
+        " construye la base a partir de las relaciones de Ducci IV. Para cada uno de los 80 tipos locales guarda la fila de la tabla ",
+        [
+         "a",
+         "2",
+         "#tab:filas"
+        ],
+        " y otra obtenida resolviendo congruencias mediante la forma normal de Hermite. Para una altura objetivo \\(i<v_\\ell(n)\\) exige que la fila se anule en \\(\\ell^i\\Ga_n\\). Comprueba las alturas resultantes y conserva solo testigos válidos. La necesidad de las condiciones se demostró en la sección ",
+        [
+         "a",
+         "4",
+         "#sec:cond"
+        ],
+        "."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        [
+         "strong",
+         "Lectura independiente."
+        ],
+        " ",
+        [
+         "code",
+         "comprobar_filas.py"
+        ],
+        " usa únicamente la biblioteca estándar de Python. Comprueba las relaciones multiplicando en el anillo definido por"
+       ]
+      },
+      {
+       "t": "formula",
+       "x": [
+        "\\[\\Phi_{45}(X)=X^{24}-X^{21}+X^{15}-X^{12}+X^9-X^3+1.\\]"
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "Reconstruye cada coordenada espectral, valida las filas de la tabla ",
+        [
+         "a",
+         "1",
+         "#tab:base"
+        ],
+        " por inclusión y rango local, y evalúa ambas familias de testigos. El lector compara la proyección a 45 con el conjunto entero de 56 perfiles de Ducci IV. También comprueba los dos posibles resultados bajo cierres propios y rechaza 10 alteraciones del certificado."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        [
+         "strong",
+         "Control del rango."
+        ],
+        " El lector usa los cinco primos auxiliares \\(1801,2161,2521,6121,6841\\). Para el rango en tres del lema ",
+        [
+         "a",
+         "3.1",
+         "#lem:base"
+        ],
+        " bastan los tres allí indicados. Para cada raíz primitiva de orden 45 se evalúa la base con \\(2\\) en lugar de \\(4\\) y se leen los logaritmos de los símbolos cúbicos en \\(\\F_3\\). Pasar de \\(2\\) a \\(4\\) duplica una columna, lo que conserva el rango. El cálculo con los cinco primos devuelve rango 14 en tres y cinco. En dos utiliza símbolos de cuarta potencia como en Ducci IV."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        [
+         "strong",
+         "La regla del cinco."
+        ],
+        " ",
+        [
+         "code",
+         "regla_del_cinco.py"
+        ],
+        " compara el corolario ",
+        [
+         "a",
+         "6.2",
+         "#cor:cinco"
+        ],
+        " con los índices de los 49 095 primos \\(7\\le p<600\\,000\\). No hay fallos. En 2 995 de esos primos los índices propios dejan abierto el factor tres, que aparece en 23 de ellos. Con \\(7\\), \\(11\\) o \\(2\\) en lugar de \\(5\\) la misma regla falla en cientos de primos, así que la comparación discrimina."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        [
+         "strong",
+         "Ejemplos."
+        ],
+        " ",
+        [
+         "code",
+         "terminaciones.py"
+        ],
+        " recorre la muestra y verifica la regla (",
+        [
+         "a",
+         "6",
+         "#eq:termina"
+        ],
+        ") sobre las \\(3672\\) listas propias. ",
+        [
+         "code",
+         "primos.py"
+        ],
+        " repite la verificación de los casos destacados mediante convoluciones de enteros. Las dos ejecuciones cortas que leen los certificados desde su propio directorio son"
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        [
+         "code",
+         "python -I -S -B comprobar_filas.py --check"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        [
+         "code",
+         "python -I -S -B primos.py --check"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "Los controles reproducen las cifras y las identidades indicadas. Las pruebas de necesidad, de suficiencia y de densidad se presentan por escrito."
+       ]
+      },
+      {
+       "t": "h",
+       "n": 4,
+       "id": "",
+       "x": [
+        "Formalización en Lean"
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "Formalizado en Lean 4 con Mathlib (karlesmarin/formalizations, commit 86acaa7):"
+       ]
+      },
+      {
+       "t": "lista",
+       "c": [
+        {
+         "t": "li",
+         "id": "",
+         "c": [
+          {
+           "t": "p",
+           "x": [
+            "la necesidad de las condiciones del teorema ",
+            [
+             "a",
+             "1.1",
+             "#thm:main"
+            ]
+           ]
+          }
+         ]
+        },
+        {
+         "t": "li",
+         "id": "",
+         "c": [
+          {
+           "t": "p",
+           "x": [
+            "Proposición ",
+            [
+             "a",
+             "4.1",
+             "#prop:local"
+            ]
+           ]
+          }
+         ]
+        },
+        {
+         "t": "li",
+         "id": "",
+         "c": [
+          {
+           "t": "p",
+           "x": [
+            "la lista imposible"
+           ]
+          }
+         ]
+        },
+        {
+         "t": "li",
+         "id": "",
+         "c": [
+          {
+           "t": "p",
+           "x": [
+            "Lema ",
+            [
+             "a",
+             "5.1",
+             "#lem:filas"
+            ]
+           ]
+          }
+         ]
+        },
+        {
+         "t": "li",
+         "id": "",
+         "c": [
+          {
+           "t": "p",
+           "x": [
+            "las nueve relaciones del lema ",
+            [
+             "a",
+             "3.1",
+             "#lem:base"
+            ]
+           ]
+          }
+         ]
+        },
+        {
+         "t": "li",
+         "id": "",
+         "c": [
+          {
+           "t": "p",
+           "x": [
+            "la forma de todo índice final que ocurre"
+           ]
+          }
+         ]
+        },
+        {
+         "t": "li",
+         "id": "",
+         "c": [
+          {
+           "t": "p",
+           "x": [
+            "el corolario ",
+            [
+             "a",
+             "6.1",
+             "#cor:ultimo"
+            ],
+            " para listas que cumplen las condiciones"
+           ]
+          }
+         ]
+        },
+        {
+         "t": "li",
+         "id": "",
+         "c": [
+          {
+           "t": "p",
+           "x": [
+            "Corolario ",
+            [
+             "a",
+             "6.2",
+             "#cor:cinco"
+            ]
+           ]
+          }
+         ]
+        },
+        {
+         "t": "li",
+         "id": "",
+         "c": [
+          {
+           "t": "p",
+           "x": [
+            "los recuentos \\(5022\\), \\(3672\\), \\(2520\\), \\(1053\\) y \\(99\\) de la sección ",
+            [
+             "a",
+             "6",
+             "#sec:cuenta"
+            ]
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "Sin formalizar: la generación, la independencia y la unimodularidad del lema ",
+        [
+         "a",
+         "3.1",
+         "#lem:base"
+        ],
+        ", la proposición ",
+        [
+         "a",
+         "5.2",
+         "#prop:real"
+        ],
+        ", la suficiencia para primos y la positividad de las densidades."
+       ]
+      }
+     ]
+    }
+   ],
+   "leer": "sec:control"
+  }
+ ],
+ "pdf": "https://zenodo.org/api/records/25666179/files/ducci_v_es.pdf/content",
+ "macros": {
+  "clave": [
+   "\\boxed{#1}",
+   1
+  ],
+  "su": [
+   "SU(#1)",
+   1
+  ],
+  "tr": "\\operatorname{tr}",
+  "Ga": "\\Gamma",
+  "Z": "\\mathbb Z",
+  "C": "\\mathbb C",
+  "uno": "\\mathbf 1",
+  "HH": "\\mathcal H",
+  "F": "\\mathbb F",
+  "Q": "\\mathbb Q",
+  "Prb": "\\mathbb P",
+  "Pow": "\\mathcal P",
+  "mcm": "\\operatorname{lcm}",
+  "Gal": "\\operatorname{Gal}",
+  "Hom": "\\operatorname{Hom}",
+  "ord": "\\operatorname{ord}",
+  "mcd": "\\gcd",
+  "ordl": "\\operatorname{ord}",
+  "val": "\\operatorname{v}",
+  "Zloc": "\\mathbb Z_{(\\ell)}",
+  "pr": [
+   "\\mathbb P\\!\\left(#1\\right)",
+   1
+  ]
+ },
+ "paginas": [
+  {
+   "id": "como",
+   "titulo": "Cómo leer"
+  },
+  {
+   "id": "tour",
+   "titulo": "Recorrido"
+  },
+  {
+   "id": "figuras",
+   "titulo": "Todas las figuras"
+  },
+  {
+   "id": "tablas",
+   "titulo": "Todas las tablas"
+  },
+  {
+   "id": "licencias",
+   "titulo": "Créditos y licencias"
+  }
+ ],
+ "referencias": [
+  "bib-Breuer",
+  "bib-Ja",
+  "bib-LT",
+  "bib-LTP",
+  "bib-III",
+  "bib-IV",
+  "bib-Pe",
+  "bib-Tefft"
+ ],
+ "grafo": "relaciones",
+ "modelo": 1,
+ "pdf_md5": "68dbe4d71dc86319257f259189234a41"
+}
