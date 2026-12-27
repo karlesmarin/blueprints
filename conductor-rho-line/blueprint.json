@@ -1,0 +1,414 @@
+{
+ "schema": "lemmario-blueprint/1",
+ "statements": [
+  {
+   "id": "lem:seg",
+   "number": "Lemma 1",
+   "title": "the segment {±1, …, ±m} is stable under a unit a ≢ ±1 mod n iff n divides h, h+1 or h+2 (then under every unit)",
+   "status": "formal",
+   "formal_part": "",
+   "systems": [
+    "Lean 4"
+   ],
+   "relations": [],
+   "fidelity": null,
+   "to_check_by_hand": false
+  },
+  {
+   "id": "prop:AZ",
+   "number": "Proposition 2",
+   "title": "A = ℤ iff q ∈ {2m+1, 2m+2} or (q, m) = (6, 1); otherwise A is an order of rank φ(q)/2",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "lem:seg",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "lem:galois",
+   "number": "Lemma 3",
+   "title": "the order and its conductor are Galois-stable, so the conductor at p is a single power of the radical",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "thm:sop",
+   "number": "Theorem 4",
+   "title": "support: every prime of the index divides q; for q′ ∉ {1,2,3,4,6}, p | [O:A] iff q′ divides h, h+1 or h+2",
+   "status": "part",
+   "formal_part": "part (c), from part (b) and Lemma 1 taken as hypotheses (the arithmetic step: some S(c) with 2c ≢ 0 is prime to p), and the closed form of S; parts (a) and (b) are not formalized",
+   "systems": [
+    "Lean 4"
+   ],
+   "relations": [
+    {
+     "to": "lem:seg",
+     "kind": "uses"
+    },
+    {
+     "to": "prop:AZ",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "thm:loc",
+   "number": "Theorem 5",
+   "title": "local structure: residue field F_p, first layer the cyclic F_p[(ℤ/q′)^×]-module of S, index and colength as sums over layers",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "lem:galois",
+     "kind": "uses"
+    },
+    {
+     "to": "thm:sop",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "prop:cert",
+   "number": "Proposition 6",
+   "title": "growth of layers: a nonzero layer of degree s gives W_{i+s} ≥ W_i, so full layers certify the conductor exponent",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "thm:loc",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "cor:semigrupo",
+   "number": "Corollary 7",
+   "title": "certifying by semigroups: a full layer stays full along the monoid of nonzero degrees",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "prop:cert",
+     "kind": "uses"
+    },
+    {
+     "to": "thm:loc",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "prop:mono",
+   "number": "Proposition 8",
+   "title": "complementary layers: W_{i+j} < d forces W_i + W_j ≤ d; in particular d/2 < W_1 < d gives e = 2",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "prop:cert",
+     "kind": "uses"
+    },
+    {
+     "to": "thm:loc",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "prop:unprimo",
+   "number": "Proposition 9",
+   "title": "one prime above p, of prime residue degree d ≥ 3, and 2 ≤ W_1 < d: then 2 ≤ e ≤ d − 1",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "prop:cert",
+     "kind": "uses"
+    },
+    {
+     "to": "thm:loc",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "prop:gor",
+   "number": "Proposition 10",
+   "title": "the Gorenstein criterion in layers: A_p is Gorenstein iff W_i + W_{e−1−i} = d for every i < e",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "thm:loc",
+     "kind": "uses"
+    },
+    {
+     "to": "prop:mono",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "prop:tipo",
+   "number": "Proposition 11",
+   "title": "the type when e = 2: type(A_p) = d − W_1 + κ − 1, with κ the dimension of the multipliers of the first layer",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "thm:loc",
+     "kind": "uses"
+    },
+    {
+     "to": "prop:gor",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "thm:hminus",
+   "number": "Theorem 12",
+   "title": "class numbers: on the sawtooth families the conductor at p is the radical iff p ∤ h⁻(ℚ(ζ_{q′})); on 2m+1 = Nq′, Bernoulli numbers with the Euler factor at 2",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "prop:sinnott",
+   "number": "Proposition 13",
+   "title": "the gcd of the maximal minors of the moment matrix M_n is 2^a h⁻(ℚ(ζ_n)) (2n)^d / w_n",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "lem:dobla",
+   "number": "Lemma 14",
+   "title": "half period and doubling: L′_n = ½ L_n and L_{2r} = 2 L_r, so the ranks modulo an odd p agree",
+   "status": "part",
+   "formal_part": "the lattice identities (i) and (ii), L′_{2r} = L_r, and 2ŝ_n(c) = s_n(2c) − s_n(c); not the consequences for elementary divisors and ranks",
+   "systems": [
+    "Lean 4"
+   ],
+   "relations": [],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "cor:simple",
+   "number": "Corollary 16",
+   "title": "a simple divisor of h⁻: W_1 = d − 1, conductor 𝔯², v_p of index and colength both d, and A_p Gorenstein",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "prop:sinnott",
+     "kind": "uses"
+    },
+    {
+     "to": "lem:dobla",
+     "kind": "uses"
+    },
+    {
+     "to": "thm:hminus",
+     "kind": "uses"
+    },
+    {
+     "to": "prop:mono",
+     "kind": "uses"
+    },
+    {
+     "to": "thm:loc",
+     "kind": "uses"
+    },
+    {
+     "to": "prop:gor",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "cor:dos",
+   "number": "Corollary 17",
+   "title": "the factor at 2: −1 ∈ ⟨2⟩ gives the radical; otherwise W_1 = d − δ, conductor 𝔯², almost Gorenstein of type 2δ − 1",
+   "status": "part",
+   "formal_part": "the rank of [½(s(ℓu⁻¹c) − s(u⁻¹c))] for any unit ℓ (ℓ = 2 gives W_1 = d or d − d/t), with the full rank of M_{q′} modulo p as a hypothesis; not the conductor, the lengths or the type",
+   "systems": [
+    "Lean 4"
+   ],
+   "relations": [
+    {
+     "to": "prop:sinnott",
+     "kind": "assumes"
+    },
+    {
+     "to": "thm:loc",
+     "kind": "assumes"
+    },
+    {
+     "to": "prop:mono",
+     "kind": "assumes"
+    },
+    {
+     "to": "prop:tipo",
+     "kind": "assumes"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "cor:indice",
+   "number": "Corollary 18",
+   "title": "the index: once W_1 > d/2 (or W_1 > 0 and W_2 = d), v_p([O:A]) = 2d − 1 − W_1, and [O:A] as a product over the families",
+   "status": "part",
+   "formal_part": "the arithmetic of the statement and of its proof, with Theorem 5(c), (d), Proposition 8(b), Proposition 6(b) and Theorem 4 as hypotheses",
+   "systems": [
+    "Lean 4"
+   ],
+   "relations": [
+    {
+     "to": "thm:loc",
+     "kind": "assumes"
+    },
+    {
+     "to": "prop:mono",
+     "kind": "assumes"
+    },
+    {
+     "to": "prop:cert",
+     "kind": "assumes"
+    },
+    {
+     "to": "thm:hminus",
+     "kind": "assumes"
+    },
+    {
+     "to": "prop:sinnott",
+     "kind": "assumes"
+    },
+    {
+     "to": "lem:dobla",
+     "kind": "assumes"
+    },
+    {
+     "to": "thm:sop",
+     "kind": "assumes"
+    },
+    {
+     "to": "cor:dos",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "prop:escalera",
+   "number": "Proposition 19",
+   "title": "a universal ladder: for 2m+1 = Nq′ with p | N, below degree P = p^{v_p(N)} the layers are 1 at P − p^j and 0 elsewhere",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "prop:AZ",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "prop:descenso",
+   "number": "Proposition 20",
+   "title": "descent at degree P: W_P(A_m(q)) = W_1 of the reduced order A_{m₀}(q/P), pinned down by complex conjugation",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "prop:escalera",
+     "kind": "uses"
+    },
+    {
+     "to": "thm:loc",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "cor:WPdos",
+   "number": "Corollary 21",
+   "title": "at degree P, when p ∤ h⁻: W_P = d if −1 ∈ ⟨2⟩, and d − d/t otherwise",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "prop:descenso",
+     "kind": "uses"
+    },
+    {
+     "to": "cor:dos",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  }
+ ],
+ "counts": {
+  "formal": 1,
+  "part": 4,
+  "computation": 13,
+  "hand": 2,
+  "cited": 0,
+  "to_check": 19
+ }
+}
