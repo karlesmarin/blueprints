@@ -1,0 +1,213 @@
+{
+ "schema": "lemmario-blueprint/1",
+ "statements": [
+  {
+   "id": "ta:precision",
+   "number": "",
+   "title": "for full multi-head attention the fit quality at bf16 goes with the direction of the 4-bit shift (a hypothesis)",
+   "status": "measured",
+   "formal_part": "",
+   "systems": [],
+   "relations": [],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "ta:imprint",
+   "number": "",
+   "title": "on random tokens γ falls as the parameter count grows; the value −1/(2π) of the slope is a hypothesis",
+   "status": "measured",
+   "formal_part": "",
+   "systems": [],
+   "relations": [],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "ta:cardy-fit",
+   "number": "",
+   "title": "on 16 models the entropy shift is fitted by −3.44 + 5.02 γ",
+   "status": "measured",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "ta:cardy",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "ta:hagedorn",
+   "number": "",
+   "title": "9 of 25 measurements have γ ≥ 1; bimodality is not established",
+   "status": "measured",
+   "formal_part": "",
+   "systems": [],
+   "relations": [],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "ta:kv",
+   "number": "",
+   "title": "the number of key–value heads correlates with γ, with no predictive power out of sample",
+   "status": "measured",
+   "formal_part": "",
+   "systems": [],
+   "relations": [],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "ta:recipe",
+   "number": "",
+   "title": "within a family, instruction tuning moved γ by at most 0.11 at full precision",
+   "status": "measured",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "ta:precision",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "ta:compute",
+   "number": "",
+   "title": "γ·log(N²D) has the smallest spread among the combinations tried",
+   "status": "measured",
+   "formal_part": "",
+   "systems": [],
+   "relations": [],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "ta:cardy",
+   "number": "",
+   "title": "the entropy shift splits as log(z/2) + 2 artanh γ",
+   "status": "part",
+   "formal_part": "added after publication (ports): the derivative of log(z/2) + 2 artanh γ; the step from the definition with θ_eff to this form is not a Lean statement",
+   "systems": [
+    "Lean 4"
+   ],
+   "relations": [],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "ta:horizon",
+   "number": "",
+   "title": "the information horizon equals T at γ_Padé, and log PDI + ΔH = 0",
+   "status": "part",
+   "formal_part": "added after publication (ports): d_horizon = T for s² = 2; the logarithmic identity is stated there with z = T/θ and log(z/√2), which is the same as log(z/2) with z = T√2/θ",
+   "systems": [
+    "Lean 4"
+   ],
+   "relations": [
+    {
+     "to": "ta:cardy",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "ta:pade22",
+   "number": "",
+   "title": "the [2/2] and [1/1] approximants differ by 2z³/((z+2)(z²+6z+12))",
+   "status": "part",
+   "formal_part": "added after publication (port): the exact difference; the small-z estimate is not a Lean statement",
+   "systems": [
+    "Lean 4"
+   ],
+   "relations": [],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "thm:d_sage_1",
+   "number": "Theorem 10.1",
+   "title": "2η² + η γ_χ + 1 = 0 for the exponents as defined",
+   "status": "part",
+   "formal_part": "added after publication (port of D_SAGE_1): the identity for every γ ≠ 1",
+   "systems": [
+    "Lean 4"
+   ],
+   "relations": [],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "thm:am_gm",
+   "number": "Theorem 10.2",
+   "title": "γ_χ ≥ 2√2, with equality only at γ = 1 − 1/√2",
+   "status": "part",
+   "formal_part": "added after publication (port): the inequality for every γ < 1; the equality case is proved in the paper only",
+   "systems": [
+    "Lean 4"
+   ],
+   "relations": [
+    {
+     "to": "thm:d_sage_1",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "ta:eta",
+   "number": "",
+   "title": "η = 2γ, proposed in Part I, fails on all of 0 < γ < 1; η = γ − 1 satisfies the identity",
+   "status": "part",
+   "formal_part": "added after publication (ports): the residual and its positivity",
+   "systems": [
+    "Lean 4"
+   ],
+   "relations": [
+    {
+     "to": "thm:d_sage_1",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "ta:fisher",
+   "number": "",
+   "title": "Rushbrooke and Josephson hold by definition; Fisher’s relation does not",
+   "status": "part",
+   "formal_part": "added after publication (ports of the lean-taf theorems)",
+   "systems": [
+    "Lean 4"
+   ],
+   "relations": [
+    {
+     "to": "thm:d_sage_1",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  }
+ ],
+ "counts": {
+  "formal": 0,
+  "part": 7,
+  "computation": 0,
+  "hand": 0,
+  "cited": 0,
+  "measured": 7,
+  "unproved": 0,
+  "to_check": 14
+ }
+}
