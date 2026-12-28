@@ -1,0 +1,420 @@
+{
+ "schema": "lemmario-blueprint/1",
+ "statements": [
+  {
+   "id": "gate:contract",
+   "number": "",
+   "title": "accept only if every obligation passes and the checked property matches the claim",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "gate:iff",
+   "number": "",
+   "title": "acceptance means every obligation passes; one failure is the same as rejection",
+   "status": "formal",
+   "formal_part": "",
+   "systems": [
+    "Lean 4"
+   ],
+   "relations": [
+    {
+     "to": "gate:contract",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": false
+  },
+  {
+   "id": "gate:monotone",
+   "number": "",
+   "title": "stronger evidence cannot undo an acceptance or introduce a rejection",
+   "status": "formal",
+   "formal_part": "",
+   "systems": [
+    "Lean 4"
+   ],
+   "relations": [
+    {
+     "to": "gate:iff",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": false
+  },
+  {
+   "id": "gate:indist",
+   "number": "",
+   "title": "a sound gate cannot accept a message that its view does not tell apart from a false one",
+   "status": "formal",
+   "formal_part": "",
+   "systems": [
+    "Lean 4"
+   ],
+   "relations": [],
+   "fidelity": null,
+   "to_check_by_hand": false
+  },
+  {
+   "id": "gate:conform",
+   "number": "",
+   "title": "the Lean rule and the Python rule agree on 680 inputs",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "gate:iff",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "gate:empty",
+   "number": "",
+   "title": "the historical rule accepts an empty list of obligations; a later version does not",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "gate:iff",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "c01:setup",
+   "number": "",
+   "title": "three arms on 31 constructed cases: 7 valid and 24 contract-invalid",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "gate:contract",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "c01:h1",
+   "number": "",
+   "title": "c01: the evidence arm accepts 1 of 24 invalid cases, the confidence arm all 24",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "c01:setup",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "c01:h2",
+   "number": "",
+   "title": "c01: the evidence arm accepts 1 of 7 valid cases, below the 25% floor",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "c01:setup",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "c01:risk",
+   "number": "",
+   "title": "c01: one of the two claims accepted by B is wrong; declared confidence changes nothing in B",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "c01:h1",
+     "kind": "uses"
+    },
+    {
+     "to": "c01:h2",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "c01:trace",
+   "number": "",
+   "title": "c01: none of 64 receipts is completely traceable",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "c01:setup",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "c02:setup",
+   "number": "",
+   "title": "the 31 cases of c01 unchanged, and 16 directed cases for identities and numbers",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "c01:setup",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "c02:h2c",
+   "number": "",
+   "title": "c02: 7 of 13 valid cases accepted, 6 of 6 new and 1 of 7 old",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "c02:setup",
+     "kind": "uses"
+    },
+    {
+     "to": "c01:h2",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "c02:axes",
+   "number": "",
+   "title": "the 24 invalid cases: 7 refuted, 10 bad envelopes, 6 lacking evidence, 1 mismatch",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "c02:setup",
+     "kind": "uses"
+    },
+    {
+     "to": "c01:h1",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "c03:setup",
+   "number": "",
+   "title": "330 arithmetic claims in five cohorts; only G and Q enter the main hypotheses",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "c02:setup",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "c03:h1h2",
+   "number": "",
+   "title": "c03: 122 of 122 true claims accepted and 0 of 139 false ones; two false ones undecided",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "c03:setup",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "c03:wilson",
+   "number": "",
+   "title": "c03: 0 of 11 false handwritten cases is compatible with a rate up to 25.9%",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "c03:h1h2",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "c03:h3h4",
+   "number": "",
+   "title": "c03: the 2+2=5 case is repaired; a non-arithmetic quotation is still accepted",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "c03:setup",
+     "kind": "uses"
+    },
+    {
+     "to": "c02:h2c",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "case:defects",
+   "number": "",
+   "title": "one day of work: three improper final acceptances and one false-positive component",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "v1:repair",
+   "number": "",
+   "title": "the performance table of version 1 is withdrawn and one of its equations is repaired",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "q:1",
+   "number": "",
+   "title": "can a receiver check that a verified property covers the particular use?",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "gate:contract",
+     "kind": "uses"
+    },
+    {
+     "to": "c03:h3h4",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "q:2",
+   "number": "",
+   "title": "can a receipt carry the conventions of each instrument, such as division by zero?",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "gate:contract",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "q:3",
+   "number": "",
+   "title": "what coverage is possible for a measured rate of improper acceptance and cost?",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "c02:h2c",
+     "kind": "uses"
+    },
+    {
+     "to": "c03:h3h4",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "q:4",
+   "number": "",
+   "title": "what is the smallest record that keeps a summary from promoting an undecided claim?",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "c01:trace",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "q:5",
+   "number": "",
+   "title": "can exactly the conclusions that lost all their valid justifications be withdrawn?",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [],
+   "fidelity": null,
+   "to_check_by_hand": true
+  }
+ ],
+ "counts": {
+  "formal": 3,
+  "part": 0,
+  "computation": 10,
+  "hand": 12,
+  "cited": 0,
+  "measured": 0,
+  "unproved": 0,
+  "to_check": 22
+ }
+}
