@@ -1,0 +1,440 @@
+{
+ "schema": "lemmario-blueprint/1",
+ "statements": [
+  {
+   "id": "def:O",
+   "number": "",
+   "title": "cross-level alignment: the share of the entropy of Y that X explains",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "def:cka",
+   "number": "",
+   "title": "linear CKA between two centered activation matrices, used as a proxy",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "def:O",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "def:drr",
+   "number": "",
+   "title": "the re-rise: highest CKA after step 500 minus lowest CKA up to step 500",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "def:cka",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "setup:conditions",
+   "number": "",
+   "title": "five conditions: grokking, control, a second prime, multiplication and sparse parity",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "res:discrim",
+   "number": "",
+   "title": "the re-rise separates 16 of 16 grokking seeds from 0 of 5 controls",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "def:drr",
+     "kind": "uses"
+    },
+    {
+     "to": "setup:conditions",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "res:timing",
+   "number": "",
+   "title": "the onset comes at step ≈750 and precedes the accuracy jump by ∼3,300 steps",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "res:discrim",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "res:mult",
+   "number": "",
+   "title": "modular multiplication: the same onset at step 750 in 6 of 6 seeds",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "res:discrim",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "res:parity",
+   "number": "",
+   "title": "sparse parity: CKA drops at generalization instead of rising",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "res:discrim",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "res:null",
+   "number": "",
+   "title": "the early drop of the embedding-to-output CKA does not predict when grokking comes",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "setup:conditions",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "res:mine",
+   "number": "",
+   "title": "MINE: the estimated mutual information between layers falls at grokking",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "def:O",
+     "kind": "uses"
+    },
+    {
+     "to": "res:discrim",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "res:dual",
+   "number": "",
+   "title": "CKA rises while the mutual information falls, in the same window of steps",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "res:mine",
+     "kind": "uses"
+    },
+    {
+     "to": "def:cka",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "res:phases",
+   "number": "",
+   "title": "three phases: memorization, algorithm formation from step ≈750, and transition",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "res:discrim",
+     "kind": "uses"
+    },
+    {
+     "to": "res:timing",
+     "kind": "uses"
+    },
+    {
+     "to": "res:dual",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "fc:lead",
+   "number": "",
+   "title": "the lead time is measured from the peak of the signal, not from its onset",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "res:timing",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "fc:fit",
+   "number": "",
+   "title": "a fitted lead-time formula in β₂ and warmup, with nine configurations",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "fc:lead",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "fc:protocol",
+   "number": "",
+   "title": "filter, forecast and selective freeze: a three-stage protocol",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "res:timing",
+     "kind": "uses"
+    },
+    {
+     "to": "fc:fit",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "fc:pythia",
+   "number": "",
+   "title": "the same structure is reported in Pythia-70m, 160m and 410m",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "dis:wd",
+   "number": "",
+   "title": "weight decay: the re-rise is ordered by the tendency to grokk, not by the decay alone",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "res:discrim",
+     "kind": "uses"
+    },
+    {
+     "to": "res:mult",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "dis:fraction",
+   "number": "",
+   "title": "at fixed weight decay with 10% of the data: no grokking and no smooth re-rise",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "dis:wd",
+     "kind": "uses"
+    },
+    {
+     "to": "def:drr",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "dis:s5",
+   "number": "",
+   "title": "permutations of five elements: no seed grokked, so the test is inconclusive",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "setup:conditions",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "dis:slope",
+   "number": "",
+   "title": "the slope of the re-rise does not predict the step of grokking",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "res:timing",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "q:1",
+   "number": "",
+   "title": "do deeper transformers show a re-rise for parity?",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "res:parity",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "q:2",
+   "number": "",
+   "title": "under which hyperparameters does composition in S5 grokk, and does the re-rise appear then?",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "dis:s5",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "q:3",
+   "number": "",
+   "title": "does a kNN or MINE estimate of the mutual information validate the connection to O?",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "def:O",
+     "kind": "uses"
+    },
+    {
+     "to": "res:mine",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "q:4",
+   "number": "",
+   "title": "does freezing the outer layers at the peak speed up training without loss of accuracy?",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "fc:protocol",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "q:5",
+   "number": "",
+   "title": "how do the peak and the lead time behave across Pythia checkpoints?",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "fc:pythia",
+     "kind": "uses"
+    },
+    {
+     "to": "fc:fit",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  }
+ ],
+ "counts": {
+  "formal": 0,
+  "part": 0,
+  "computation": 3,
+  "hand": 22,
+  "cited": 0,
+  "measured": 0,
+  "unproved": 0,
+  "to_check": 25
+ }
+}
