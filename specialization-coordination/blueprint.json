@@ -1,0 +1,333 @@
+{
+ "schema": "lemmario-blueprint/1",
+ "statements": [
+  {
+   "id": "def:cka",
+   "number": "",
+   "title": "linear CKA between adjacent layers, at every checkpoint",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "def:ohat",
+   "number": "",
+   "title": "Ô: mutual information normalized by entropy, Gaussian estimate after PCA to 24 dimensions",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "set:pythia",
+   "number": "",
+   "title": "Pythia-70M, 160M and 410M: 6, 12 and 24 layers, 35 checkpoints each",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "def:cka",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "res:outer",
+   "number": "",
+   "title": "outer layer pairs: CKA falls during training, r between −0.93 and −0.96 with LAMBADA",
+   "status": "measured",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "def:cka",
+     "kind": "uses"
+    },
+    {
+     "to": "set:pythia",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "res:output",
+   "number": "",
+   "title": "the last pair is lowest in the largest model: 0.341, 0.409, 0.235",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "res:outer",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "res:inner",
+   "number": "",
+   "title": "inner layer pairs converge to CKA ≈ 1, r = +0.73 to +0.88 with capability",
+   "status": "measured",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "def:cka",
+     "kind": "uses"
+    },
+    {
+     "to": "set:pythia",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "res:troughs",
+   "number": "",
+   "title": "the troughs: L4–L5 of 70M at 0.759 (step 2000), L6–L7 of 410M at 0.745 (step 4000)",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "res:inner",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "res:zone",
+   "number": "",
+   "title": "coordination zone (final CKA > 0.95): 2 of 6, 7 of 12 and 17 of 24 pairs",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "res:inner",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "res:law",
+   "number": "",
+   "title": "outside the zone: one pair on the output side, 3, 4 and 6 on the input side; 1 − 2/N does not fit",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "res:zone",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "res:law5",
+   "number": "",
+   "title": "the five-model law f = 0.921 − 3.47/N, MAE 2.1 pp; 89% predicted at N = 100",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "res:zone",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "res:chain",
+   "number": "",
+   "title": "Pythia-70M: Ô peaks at step 64, LAMBADA first rises at 1000, CKA locks at 2000–4000",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "def:ohat",
+     "kind": "uses"
+    },
+    {
+     "to": "res:inner",
+     "kind": "uses"
+    },
+    {
+     "to": "res:troughs",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "res:lead",
+   "number": "",
+   "title": "lead of the Ô peak: about 900 steps over the first LAMBADA gain, about 2000 over the CKA lock",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "res:chain",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "set:sweep",
+   "number": "",
+   "title": "72 runs on modular arithmetic: 6 values of β₂, 6 warmups, 2 learning rates, 3000 steps",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "def:ohat",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "res:failures",
+   "number": "",
+   "title": "66 of 72 runs grokked; the 6 failures all have lr = 10⁻² and no warmup",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "set:sweep",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "res:filter",
+   "number": "",
+   "title": "filter: stop if no Ô onset before max(0.05N, 1.5w); flags all 6 failures and 16 of the 66 grokking runs",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "res:failures",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "res:lr",
+   "number": "",
+   "title": "lead times: 335 ± 85 steps at lr = 3·10⁻³; bimodal at lr = 10⁻²",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "set:sweep",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "res:causal",
+   "number": "",
+   "title": "low-rank initialization of the inner layers: grokking 17.3% faster; of the outer layers: 34.5% slower",
+   "status": "computation",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "res:law5",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "rem:interp",
+   "number": "",
+   "title": "interpretations proposed in the discussion: compression peak, global workspace, Markov blanket",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "res:chain",
+     "kind": "uses"
+    },
+    {
+     "to": "res:zone",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  },
+  {
+   "id": "rem:limits",
+   "number": "",
+   "title": "limitations stated by the paper: 50 probe texts, Gaussian proxy, five points, one seed",
+   "status": "hand",
+   "formal_part": "",
+   "systems": [],
+   "relations": [
+    {
+     "to": "res:law5",
+     "kind": "uses"
+    },
+    {
+     "to": "def:ohat",
+     "kind": "uses"
+    }
+   ],
+   "fidelity": null,
+   "to_check_by_hand": true
+  }
+ ],
+ "counts": {
+  "formal": 0,
+  "part": 0,
+  "computation": 11,
+  "hand": 6,
+  "cited": 0,
+  "measured": 2,
+  "unproved": 0,
+  "to_check": 19
+ }
+}
