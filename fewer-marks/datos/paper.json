@@ -1,0 +1,3033 @@
+{
+ "slug": "fewer-marks",
+ "titulo": "Biquadratic SOS rank beyond the extended second-order Zarankiewicz number: tables with a unique Gram matrix and how far they reach",
+ "autores": "Carles Marín",
+ "temas": [
+  "Biquadratic sums of squares",
+  "Zarankiewicz numbers",
+  "Gram matrices",
+  "Formal proofs in Isabelle"
+ ],
+ "vistas": [
+  "mapa",
+  "pdf",
+  "grafo",
+  "referee",
+  "completo",
+  "pantallas",
+  "historia",
+  "investigacion"
+ ],
+ "laboratorio": "lab.html?p=fewer-marks",
+ "secciones": [
+  {
+   "id": "s0",
+   "num": "",
+   "titulo": "Introduction",
+   "resultados": [],
+   "pagina": 0,
+   "cuerpo": [
+    {
+     "t": "plegable",
+     "clase": "set",
+     "x": [
+      "📐 Setting (copied from the paper, §1)"
+     ],
+     "c": [
+      {
+       "t": "p",
+       "x": [
+        "A real biquadratic form \\(F(x,y)\\) in \\(x\\in {\\mathbb R}^m\\) and \\(y\\in {\\mathbb R}^n\\) is a ",
+        [
+         "em",
+         "sum of squares"
+        ],
+        " if \\(F=\\sum _{t=1}^{s}f_t(x,y)^2\\) with bilinear forms \\(f_t\\). The least possible \\(s\\) is its ",
+        [
+         "em",
+         "length"
+        ],
+        " \\(\\ell (F)\\), and"
+       ]
+      },
+      {
+       "t": "formula",
+       "x": [
+        "\\[ \\operatorname{BSR}(m,n)=\\max _F\\ell (F) \\]"
+       ],
+       "id": "a0000000003"
+      },
+      {
+       "t": "p",
+       "x": [
+        "is the biquadratic SOS rank of the format."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "Lower bounds come from tables. Write \\(Z_{ij}=x_iy_j\\). Two cells \\((i,j)\\) and \\((k,l)\\) with \\(i\\ne k\\) and \\(j\\ne l\\) span a rectangle, and \\(Z_{ij}Z_{kl}=Z_{il}Z_{kj}\\). This is the only relation between the monomials, so the length of a sum of squares of monomials and binomials is governed by the rectangles of the table."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        "A cell outside \\(S\\) that belongs to no union is a ",
+        [
+         "em",
+         "hole"
+        ],
+        ". In a star, the ",
+        [
+         "em",
+         "centre"
+        ],
+        " is the common cell and the ",
+        [
+         "em",
+         "leaves"
+        ],
+        " are the others; in a star with one union either cell can be the centre."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "n": 4,
+     "id": "a0000000004",
+     "x": [
+      "(§2)."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "Let \\(f_1,\\dots ,f_s\\) be bilinear forms with coefficient vectors in \\({\\mathbb R}^{mn}\\), indexed by the cells. The ",
+      [
+       "em",
+       "Gram matrix"
+      ],
+      " of \\(F=\\sum f_t^2\\) is \\(G=\\sum _t f_tf_t^{\\top }\\); it is positive semidefinite and \\(F=Z^{\\top }GZ\\). Another positive semidefinite matrix can give the same \\(F\\), and the smallest rank among them is \\(\\ell (F)\\). If \\(G\\) is the only one, then \\(\\ell (F)=\\operatorname {rank}G\\)."
+     ]
+    }
+   ],
+   "leer": "s0"
+  },
+  {
+   "id": "sec:intro",
+   "num": "1",
+   "titulo": "The question and the answer",
+   "resultados": [
+    {
+     "id": "def:display",
+     "tipo": "definition",
+     "num": "1",
+     "titulo": "[ 9 ] , Definition 2.1",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 2,
+     "usa": [],
+     "usado": [],
+     "y": 0.6201
+    },
+    {
+     "id": "thm:main",
+     "tipo": "theorem",
+     "num": "2",
+     "titulo": "BSR exceeds the extended number at 6×6",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 3,
+     "usa": [],
+     "usado": [],
+     "y": 0.1075
+    }
+   ],
+   "pagina": 0,
+   "cuerpo": [],
+   "leer": "a0000000006"
+  },
+  {
+   "id": "sec:gram",
+   "num": "2",
+   "titulo": "When the Gram matrix is unique",
+   "resultados": [
+    {
+     "id": "lem:chain",
+     "tipo": "lemma",
+     "num": "3",
+     "titulo": "A chain of zero entries proves the Gram matrix unique",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 4,
+     "usa": [],
+     "usado": [
+      "thm:lower",
+      "prop:more"
+     ],
+     "y": 0.2831
+    }
+   ],
+   "pagina": 0,
+   "cuerpo": [],
+   "leer": "a0000000013"
+  },
+  {
+   "id": "sec:lower",
+   "num": "3",
+   "titulo": "Twenty-six squares with thirteen marks",
+   "resultados": [
+    {
+     "id": "thm:lower",
+     "tipo": "theorem",
+     "num": "4",
+     "titulo": "Thirteen marks give 26 squares in 6×6",
+     "comprobado": [
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 4,
+     "usa": [
+      "lem:chain"
+     ],
+     "usado": [
+      "auto:remark-9"
+     ],
+     "lab": "lab.html?p=fewer-marks&lab=thm:lower",
+     "y": 0.6371
+    }
+   ],
+   "pagina": 0,
+   "cuerpo": [],
+   "leer": "a0000000015"
+  },
+  {
+   "id": "sec:upper",
+   "num": "4",
+   "titulo": "Sixteen marks allow only twenty-five",
+   "resultados": [
+    {
+     "id": "thm:upper",
+     "tipo": "theorem",
+     "num": "5",
+     "titulo": "With sixteen marks, at most 25 squares",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 5,
+     "usa": [],
+     "usado": [
+      "thm:stack"
+     ],
+     "y": 0.1449
+    },
+    {
+     "id": "prop:marks",
+     "tipo": "proposition",
+     "num": "6",
+     "titulo": "Sixteen marks in 6×6, a single class",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 5,
+     "usa": [],
+     "usado": [
+      "prop:ident"
+     ],
+     "y": 0.2665
+    },
+    {
+     "id": "lem:sub",
+     "tipo": "lemma",
+     "num": "7",
+     "titulo": "Removing unions keeps a display irreducible",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 5,
+     "usa": [],
+     "usado": [],
+     "y": 0.6231
+    },
+    {
+     "id": "prop:ident",
+     "tipo": "proposition",
+     "num": "8",
+     "titulo": "199 patterns of unions that always shorten",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 6,
+     "usa": [
+      "prop:marks"
+     ],
+     "usado": [],
+     "y": 0.3028
+    },
+    {
+     "id": "auto:remark-9",
+     "tipo": "remark",
+     "num": "9",
+     "titulo": "Where the maximum number of marks is used",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 6,
+     "usa": [
+      "thm:lower"
+     ],
+     "usado": [],
+     "sin": [
+      "revisar"
+     ],
+     "y": 0.7066
+    }
+   ],
+   "pagina": 0,
+   "cuerpo": [],
+   "leer": "a0000000019"
+  },
+  {
+   "id": "sec:five",
+   "num": "5",
+   "titulo": "Six by five",
+   "resultados": [
+    {
+     "id": "thm:five",
+     "tipo": "theorem",
+     "num": "10",
+     "titulo": "Z₂M(6,5) = 21, by computation",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 7,
+     "usa": [],
+     "usado": [
+      "q:2"
+     ],
+     "y": 0.1449
+    },
+    {
+     "id": "lem:zero",
+     "tipo": "lemma",
+     "num": "11",
+     "titulo": "Compression at a zero",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 7,
+     "usa": [],
+     "usado": [
+      "q:4"
+     ],
+     "y": 0.2661
+    }
+   ],
+   "pagina": 0,
+   "cuerpo": [],
+   "leer": "a0000000029"
+  },
+  {
+   "id": "sec:more",
+   "num": "6",
+   "titulo": "Seven more formats",
+   "resultados": [
+    {
+     "id": "prop:more",
+     "tipo": "proposition",
+     "num": "12",
+     "titulo": "Seven more formats, from 8×5 to 10×10",
+     "comprobado": [
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 8,
+     "usa": [
+      "lem:chain"
+     ],
+     "usado": [],
+     "y": 0.7921
+    }
+   ],
+   "pagina": 0,
+   "cuerpo": [],
+   "leer": "a0000000034"
+  },
+  {
+   "id": "sec:copies",
+   "num": "7",
+   "titulo": "Adding copies without loss",
+   "resultados": [
+    {
+     "id": "lem:glue",
+     "tipo": "lemma",
+     "num": "13",
+     "titulo": "Independent products: two blocks add without loss",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 9,
+     "usa": [],
+     "usado": [
+      "lem:twist",
+      "thm:stack",
+      "prop:row"
+     ],
+     "y": 0.3057
+    },
+    {
+     "id": "lem:twist",
+     "tipo": "lemma",
+     "num": "14",
+     "titulo": "Copies twisted by I + pNA add without loss",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 9,
+     "usa": [
+      "lem:glue"
+     ],
+     "usado": [
+      "thm:copies",
+      "q:6"
+     ],
+     "lab": "lab.html?p=fewer-marks&lab=lem:twist",
+     "y": 0.5632
+    },
+    {
+     "id": "thm:copies",
+     "tipo": "theorem",
+     "num": "15",
+     "titulo": "BSR(6k,5) ≥ 21k and BSR(6k,6) ≥ 26k",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 9,
+     "usa": [
+      "lem:twist"
+     ],
+     "usado": [],
+     "y": 0.7983
+    },
+    {
+     "id": "auto:remark-16",
+     "tipo": "remark",
+     "num": "16",
+     "titulo": "A twist of rank two suffices; rank one does not",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 11,
+     "usa": [],
+     "usado": [],
+     "sin": [
+      "revisar"
+     ],
+     "y": 0.3023
+    },
+    {
+     "id": "auto:remark-17",
+     "tipo": "remark",
+     "num": "17",
+     "titulo": "Quadratic persistence cannot reach these slopes",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 11,
+     "usa": [],
+     "usado": [],
+     "sin": [
+      "revisar"
+     ],
+     "y": 0.6807
+    }
+   ],
+   "pagina": 0,
+   "cuerpo": [],
+   "leer": "a0000000041"
+  },
+  {
+   "id": "sec:stack",
+   "num": "8",
+   "titulo": "Stacking different tables",
+   "resultados": [
+    {
+     "id": "thm:stack",
+     "tipo": "theorem",
+     "num": "18",
+     "titulo": "Stacked tables: BSR(m,5) ≥ ⌊7m/2⌋ and BSR(m,6) > z₂(m,6)",
+     "comprobado": [
+      {
+       "sistema": "program",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 12,
+     "usa": [
+      "thm:upper",
+      "lem:glue"
+     ],
+     "usado": [],
+     "lab": "lab.html?p=fewer-marks&lab=thm:stack",
+     "y": 0.1149
+    }
+   ],
+   "pagina": 0,
+   "cuerpo": [],
+   "leer": "a0000000051"
+  },
+  {
+   "id": "sec:fail",
+   "num": "9",
+   "titulo": "When copies cannot be added",
+   "resultados": [
+    {
+     "id": "prop:row",
+     "tipo": "proposition",
+     "num": "19",
+     "titulo": "An almost full row blocks adding without loss",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 12,
+     "usa": [
+      "lem:glue"
+     ],
+     "usado": [
+      "q:7"
+     ],
+     "y": 0.8684
+    },
+    {
+     "id": "prop:mirrors",
+     "tipo": "proposition",
+     "num": "20",
+     "titulo": "Two mirrors: a hole-free block leaves a nonzero solution",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 13,
+     "usa": [],
+     "usado": [],
+     "y": 0.5829
+    }
+   ],
+   "pagina": 0,
+   "cuerpo": [],
+   "leer": "a0000000056"
+  },
+  {
+   "id": "sec:bound",
+   "num": "10",
+   "titulo": "How large a unique Gram matrix can be",
+   "resultados": [
+    {
+     "id": "thm:bound",
+     "tipo": "theorem",
+     "num": "21",
+     "titulo": "A unique Gram matrix has rank at most mn − m − n + 2",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 14,
+     "usa": [
+      "lem:narrow",
+      "lem:four"
+     ],
+     "usado": [
+      "q:1",
+      "q:2"
+     ],
+     "y": 0.1374
+    },
+    {
+     "id": "lem:rigid",
+     "tipo": "lemma",
+     "num": "22",
+     "titulo": "Rigid subspaces: three properties",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 14,
+     "usa": [],
+     "usado": [
+      "thm:bound",
+      "lem:row",
+      "lem:narrow",
+      "lem:four"
+     ],
+     "y": 0.4911
+    },
+    {
+     "id": "lem:row",
+     "tipo": "lemma",
+     "num": "23",
+     "titulo": "A full row forces a large annihilator",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 15,
+     "usa": [
+      "lem:rigid"
+     ],
+     "usado": [
+      "thm:bound",
+      "lem:four"
+     ],
+     "y": 0.1016
+    },
+    {
+     "id": "lem:flat",
+     "tipo": "lemma",
+     "num": "24",
+     "titulo": "A witness of minimal rank splits into products",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 15,
+     "usa": [],
+     "usado": [
+      "thm:bound",
+      "lem:narrow"
+     ],
+     "y": 0.2869
+    },
+    {
+     "id": "lem:narrow",
+     "tipo": "lemma",
+     "num": "25",
+     "titulo": "Two and three columns",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 15,
+     "usa": [
+      "lem:rigid",
+      "lem:flat"
+     ],
+     "usado": [
+      "thm:bound"
+     ],
+     "y": 0.4477
+    },
+    {
+     "id": "lem:four",
+     "tipo": "lemma",
+     "num": "26",
+     "titulo": "Four columns: codimension at least m + 2",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 15,
+     "usa": [
+      "lem:row"
+     ],
+     "usado": [
+      "thm:bound"
+     ],
+     "y": 0.6972
+    }
+   ],
+   "pagina": 0,
+   "cuerpo": [],
+   "leer": "a0000000061"
+  },
+  {
+   "id": "sec:checks",
+   "num": "11",
+   "titulo": "What is checked, and how",
+   "resultados": [],
+   "pagina": 0,
+   "cuerpo": [
+    {
+     "t": "h",
+     "n": 4,
+     "id": "a0000000062",
+     "x": [
+      "No numbered statement in this section."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "Its figures and tables are below; its text is in ",
+      [
+       "a",
+       "the paper, p. 18",
+       "pdf:18"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "tabla",
+     "c": [
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          [
+           "strong",
+           "Statement"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "strong",
+           "Checked by"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "strong",
+           "File or theorem"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          [
+           "em",
+           "continued on the next page"
+          ]
+         ],
+         "ancho": "3"
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Theorem ",
+          [
+           "a",
+           "4",
+           "#thm:lower"
+          ],
+          ", \\(\\operatorname{BSR}(6,6)\\ge 26\\)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Isabelle"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "six_by_six_needs_26_squares"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Proposition ",
+          [
+           "a",
+           "6",
+           "#prop:marks"
+          ],
+          ", sixteen marks"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Isabelle; written proof; two programs"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "c4_free_6_6_card_le"
+          ],
+          ", ",
+          [
+           "code",
+           "c4_free_6_6_card_16_unique"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Proposition ",
+          [
+           "a",
+           "8",
+           "#prop:ident"
+          ],
+          ", 199 identities"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Isabelle; a second checker with integers"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "display_with_identity_shortens"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Theorem ",
+          [
+           "a",
+           "5",
+           "#thm:upper"
+          ],
+          ", \\(z_{2M}(6,6)=25\\)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Isabelle; exhaustive count; LRAT certificate, two checkers"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "second_order_zarankiewicz_6_6"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Theorem ",
+          [
+           "a",
+           "10",
+           "#thm:five"
+          ],
+          ", \\(z_{2M}(6,5)=21\\)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "exact enumeration, the \\(677\\, 953\\) classes and the nine sets of marks by two programs, the classes numbered \\(1090\\), \\(88\\) and \\(8013\\) by one; numerical solutions with exact residuals and a Cholesky bound, each family certified by one program"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "programs/z65"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Lemma ",
+          [
+           "a",
+           "13",
+           "#lem:glue"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Isabelle; written proof"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "bilinear_squares_glue_blocks"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Lemma ",
+          [
+           "a",
+           "14",
+           "#lem:twist"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Isabelle; written proof"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "bilinear_squares_twisted_copies"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Theorem ",
+          [
+           "a",
+           "15",
+           "#thm:copies"
+          ],
+          ", \\(21k\\)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Isabelle; rank modulo a prime"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "bilinear_squares_need_21_times_k"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Theorem ",
+          [
+           "a",
+           "15",
+           "#thm:copies"
+          ],
+          ", \\(26k\\)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Isabelle; rank modulo a prime"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "bilinear_squares_need_26_times_k"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Proposition ",
+          [
+           "a",
+           "12",
+           "#prop:more"
+          ],
+          ", \\(8\\times 5\\)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Isabelle"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "eight_by_five_needs_28_squares"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Proposition ",
+          [
+           "a",
+           "12",
+           "#prop:more"
+          ],
+          ", \\(10\\times 5\\)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Isabelle"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "ten_by_five_needs_35_squares"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Proposition ",
+          [
+           "a",
+           "12",
+           "#prop:more"
+          ],
+          ", the other five"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Isabelle"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "seven_by_six_needs_30_squares"
+          ],
+          ", …, ",
+          [
+           "code",
+           "ten_by_ten_needs_70_squares"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Theorem ",
+          [
+           "a",
+           "18",
+           "#thm:stack"
+          ],
+          ", stacking"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "ranks modulo a prime; written proof"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "tables.py"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Theorem ",
+          [
+           "a",
+           "21",
+           "#thm:bound"
+          ],
+          ", unique Gram matrix"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "written proof"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "—"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Proposition ",
+          [
+           "a",
+           "19",
+           "#prop:row"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Isabelle; written proof"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "full_row_obstruction_change"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Proposition ",
+          [
+           "a",
+           "20",
+           "#prop:mirrors"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Isabelle; written proof"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "two_mirrors"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "The fourteen printed tables"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "integers only, no libraries"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "tables.py"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "\\(\\operatorname{BSR}(6,4)=16\\); upper bounds"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "[ ",
+          [
+           "a",
+           "12",
+           "#XQ"
+          ],
+          " , ",
+          [
+           "a",
+           "11",
+           "#Survey"
+          ],
+          " ]"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "none"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Table 3 What is checked, and how. The Isabelle files have no ",
+          [
+           "code",
+           "sorry"
+          ],
+          " and no added axioms. Not formalised: Theorems ",
+          [
+           "a",
+           "10",
+           "#thm:five"
+          ],
+          ", ",
+          [
+           "a",
+           "18",
+           "#thm:stack"
+          ],
+          " and ",
+          [
+           "a",
+           "21",
+           "#thm:bound"
+          ],
+          ", and the uniqueness of the Gram matrix of the sums in Lemmas ",
+          [
+           "a",
+           "13",
+           "#lem:glue"
+          ],
+          " and ",
+          [
+           "a",
+           "14",
+           "#lem:twist"
+          ],
+          ", where the formal statement is the length."
+         ],
+         "ancho": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "nota",
+     "clase": "tabcolour",
+     "x": [
+      "Colour: grey = nothing."
+     ]
+    }
+   ],
+   "leer": "a0000000082"
+  },
+  {
+   "id": "sec:open",
+   "num": "12",
+   "titulo": "Open questions",
+   "resultados": [
+    {
+     "id": "q:1",
+     "tipo": "question",
+     "num": "1",
+     "titulo": "Is BSR(6,6) equal to 26, 27 or 28?",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 20,
+     "usa": [
+      "thm:bound"
+     ],
+     "usado": [],
+     "sin": [
+      "revisar"
+     ],
+     "y": 0.1919
+    },
+    {
+     "id": "q:2",
+     "tipo": "question",
+     "num": "2",
+     "titulo": "Is BSR(6,5) equal to 21 or 22?",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 20,
+     "usa": [
+      "thm:five",
+      "thm:bound"
+     ],
+     "usado": [],
+     "sin": [
+      "revisar"
+     ],
+     "y": 0.2409
+    },
+    {
+     "id": "q:3",
+     "tipo": "question",
+     "num": "3",
+     "titulo": "Is there a smaller format with BSR > z₂M?",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 20,
+     "usa": [],
+     "usado": [],
+     "sin": [
+      "revisar"
+     ],
+     "y": 0.29
+    },
+    {
+     "id": "q:4",
+     "tipo": "question",
+     "num": "4",
+     "titulo": "Does one row always cost at most n − 1 squares?",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 20,
+     "usa": [
+      "lem:zero"
+     ],
+     "usado": [],
+     "sin": [
+      "revisar"
+     ],
+     "y": 0.3227
+    },
+    {
+     "id": "q:5",
+     "tipo": "question",
+     "num": "5",
+     "titulo": "Are the slopes 7/2 and 13/3 exact?",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 20,
+     "usa": [],
+     "usado": [],
+     "sin": [
+      "revisar"
+     ],
+     "y": 0.3881
+    },
+    {
+     "id": "q:6",
+     "tipo": "question",
+     "num": "6",
+     "titulo": "A criterion for the twisting matrix",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 20,
+     "usa": [
+      "lem:twist"
+     ],
+     "usado": [],
+     "sin": [
+      "revisar"
+     ],
+     "y": 0.3995
+    },
+    {
+     "id": "q:7",
+     "tipo": "question",
+     "num": "7",
+     "titulo": "When do two tables stack?",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 20,
+     "usa": [
+      "prop:row"
+     ],
+     "usado": [],
+     "sin": [
+      "revisar"
+     ],
+     "y": 0.4372
+    }
+   ],
+   "pagina": 0,
+   "cuerpo": [],
+   "leer": "a0000000083"
+  },
+  {
+   "id": "a0000000063",
+   "num": "",
+   "titulo": "Acknowledgement",
+   "resultados": [],
+   "pagina": 0,
+   "cuerpo": [
+    {
+     "t": "h",
+     "n": 4,
+     "id": "a0000000064",
+     "x": [
+      "No numbered statement in this section."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "It is prose only (no statement, figure or table): read it in the paper (PDF)."
+     ]
+    }
+   ],
+   "leer": "a0000000084"
+  },
+  {
+   "id": "lm-tables",
+   "num": "",
+   "titulo": "📊 Tables",
+   "resultados": [],
+   "pagina": 0,
+   "cuerpo": [
+    {
+     "t": "nota",
+     "clase": "lm-tintro",
+     "x": [
+      "Every table of the paper, in its order: click one to unfold it, with where the paper cites it, how its numbers were checked, and its data as CSV. The typeset table is one click away, on its page of the PDF."
+     ]
+    },
+    {
+     "t": "plegable",
+     "clase": "extra",
+     "x": [
+      [
+       "strong",
+       "Table 1."
+      ],
+      " Star forests on the free cells that contain none of the $2910$ sets. Without the six identities with weights, $2704$ would survive with ten unions."
+     ],
+     "c": [
+      {
+       "t": "tabla",
+       "c": [
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Unions"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "2"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "3"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "4"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "5"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "6"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "7"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "8"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "9"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "10"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Star forests"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "3259"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "59 492"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "574 198"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "2 866 110"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "6 894 112"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "7 070 332"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "2 502 284"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "193 458"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "strong",
+             "0"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "nota",
+       "clase": "tabcolour",
+       "x": [
+        "Colour: the paper’s own colours (see the caption)."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        [
+         "a",
+         "📄 p. 6 in the PDF",
+         "pdf:6"
+        ],
+        [
+         "a",
+         "⬇ CSV",
+         "data:text/csv;charset=utf-8,%EF%BB%BF%5Ccabeza%7BUnions%7D%2C%5Ccabeza%7B2%7D%2C%5Ccabeza%7B3%7D%2C%5Ccabeza%7B4%7D%2C%5Ccabeza%7B5%7D%2C%5Ccabeza%7B6%7D%2C%5Ccabeza%7B7%7D%2C%5Ccabeza%7B8%7D%2C%5Ccabeza%7B9%7D%2C%5Ccabeza%7B10%7D%0D%0AStar%20forests%2C3259%2C59%20492%2C574%20198%2C2%20866%20110%2C6%20894%20112%2C7%20070%20332%2C2%20502%20284%2C193%20458%2C0%0D%0A"
+        ],
+        "cited in §4 Sixteen marks allow only twenty-five"
+       ]
+      }
+     ],
+     "id": "tab:count"
+    },
+    {
+     "t": "plegable",
+     "clase": "extra",
+     "x": [
+      [
+       "strong",
+       "Table 2."
+      ],
+      " Lower bounds for $\\operatorname{BSR}$. The first four are those of Blekherman, Dunbar and Zhou, whose indices are projective: their row $(4,7)$ is the format $5\\times8$. For the last three, the dimension count of [Corollary 3.7]BSSV shows that quadratic persistence cannot prove more than the number given."
+     ],
+     "c": [
+      {
+       "t": "tabla",
+       "c": [
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Format"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Before: bound, or limit of persistence"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Here"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$8\\times5$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$27$, [Table 1]BDZ"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$28$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$10\\times5$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$34$, [Table 1]BDZ"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$35$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$7\\times6$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$28$, [Table 1]BDZ"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$30$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$7\\times7$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$33$, [Table 1]BDZ"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$35$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$8\\times8$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "persistence: at most $44$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$45$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$9\\times9$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "persistence: at most $56$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$57$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$10\\times10$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "persistence: at most $69$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$70$"
+           ],
+           "ancho": ""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "nota",
+       "clase": "tabcolour",
+       "x": [
+        "Colour: the paper’s own colours (see the caption)."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        [
+         "a",
+         "📄 p. 8 in the PDF",
+         "pdf:8"
+        ],
+        [
+         "a",
+         "⬇ CSV",
+         "data:text/csv;charset=utf-8,%EF%BB%BF%5Ccabeza%7BFormat%7D%2C%22%5Ccabeza%7BBefore%3A%20bound%2C%20or%20limit%20of%20persistence%7D%22%2C%5Ccabeza%7BHere%7D%0D%0A8%5Ctimes5%2C%2227%2C%20%5Ccite%5BTable%201%5D%7BBDZ%7D%22%2C28%0D%0A10%5Ctimes5%2C%2234%2C%20%5Ccite%5BTable%201%5D%7BBDZ%7D%22%2C35%0D%0A7%5Ctimes6%2C%2228%2C%20%5Ccite%5BTable%201%5D%7BBDZ%7D%22%2C30%0D%0A7%5Ctimes7%2C%2233%2C%20%5Ccite%5BTable%201%5D%7BBDZ%7D%22%2C35%0D%0A8%5Ctimes8%2Cpersistence%3A%20at%20most%2044%2C45%0D%0A9%5Ctimes9%2Cpersistence%3A%20at%20most%2056%2C57%0D%0A10%5Ctimes10%2Cpersistence%3A%20at%20most%2069%2C70%0D%0A"
+        ],
+        "cited in §6 Seven more formats"
+       ]
+      }
+     ],
+     "id": "tab:more"
+    },
+    {
+     "t": "plegable",
+     "clase": "extra",
+     "x": [
+      [
+       "strong",
+       "Table 3."
+      ],
+      " What is checked, and how. The Isabelle files have no ",
+      [
+       "code",
+       "sorry"
+      ],
+      " and no added axioms. Not formalised: Theorems ",
+      [
+       "a",
+       "10",
+       "#thm:five"
+      ],
+      ", ",
+      [
+       "a",
+       "18",
+       "#thm:stack"
+      ],
+      " and ",
+      [
+       "a",
+       "21",
+       "#thm:bound"
+      ],
+      ", and the uniqueness of the Gram matrix of the sums in Lemmas ",
+      [
+       "a",
+       "13",
+       "#lem:glue"
+      ],
+      " and ",
+      [
+       "a",
+       "14",
+       "#lem:twist"
+      ],
+      ", where the formal statement is the length."
+     ],
+     "c": [
+      {
+       "t": "tabla",
+       "c": [
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Statement"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Checked by"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "File or theorem"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "continued on the next page"
+           ],
+           "ancho": "3"
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Theorem ",
+            [
+             "a",
+             "4",
+             "#thm:lower"
+            ],
+            ", $\\operatorname{BSR}(6,6)\\ge26$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Isabelle"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "six_by_six_needs_ 26_squares"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Proposition ",
+            [
+             "a",
+             "6",
+             "#prop:marks"
+            ],
+            ", sixteen marks"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Isabelle; written proof; two programs"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "c4_free_6_6_card_le"
+            ],
+            ", ",
+            [
+             "code",
+             "c4_free_6_6_card_ 16_unique"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Proposition ",
+            [
+             "a",
+             "8",
+             "#prop:ident"
+            ],
+            ", 199 identities"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Isabelle; a second checker with integers"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "display_with_identity_ shortens"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Theorem ",
+            [
+             "a",
+             "5",
+             "#thm:upper"
+            ],
+            ", ${z_{2M}}(6,6)=25$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Isabelle; exhaustive count; LRAT certificate, two checkers"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "second_order_ zarankiewicz_6_6"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Theorem ",
+            [
+             "a",
+             "10",
+             "#thm:five"
+            ],
+            ", ${z_{2M}}(6,5)=21$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "exact enumeration, the $677\\,953$ classes and the nine sets of marks by two programs, the classes numbered $1090$, $88$ and $8013$ by one; numerical solutions with exact residuals and a Cholesky bound, each family certified by one program"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "programs/z65"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Lemma ",
+            [
+             "a",
+             "13",
+             "#lem:glue"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Isabelle; written proof"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "bilinear_squares_glue_ blocks"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Lemma ",
+            [
+             "a",
+             "14",
+             "#lem:twist"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Isabelle; written proof"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "bilinear_squares_twisted_ copies"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Theorem ",
+            [
+             "a",
+             "15",
+             "#thm:copies"
+            ],
+            ", $21k$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Isabelle; rank modulo a prime"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "bilinear_squares_need_ 21_times_k"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Theorem ",
+            [
+             "a",
+             "15",
+             "#thm:copies"
+            ],
+            ", $26k$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Isabelle; rank modulo a prime"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "bilinear_squares_need_ 26_times_k"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Proposition ",
+            [
+             "a",
+             "12",
+             "#prop:more"
+            ],
+            ", $8\\times5$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Isabelle"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "eight_by_five_needs_ 28_squares"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Proposition ",
+            [
+             "a",
+             "12",
+             "#prop:more"
+            ],
+            ", $10\\times5$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Isabelle"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "ten_by_five_needs_ 35_squares"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Proposition ",
+            [
+             "a",
+             "12",
+             "#prop:more"
+            ],
+            ", the other five"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Isabelle"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "seven_by_six_needs_ 30_squares"
+            ],
+            ", , ",
+            [
+             "code",
+             "ten_by_ten_needs_ 70_squares"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Theorem ",
+            [
+             "a",
+             "18",
+             "#thm:stack"
+            ],
+            ", stacking"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "ranks modulo a prime; written proof"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "tables.py"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Theorem ",
+            [
+             "a",
+             "21",
+             "#thm:bound"
+            ],
+            ", unique Gram matrix"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "written proof"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "—"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Proposition ",
+            [
+             "a",
+             "19",
+             "#prop:row"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Isabelle; written proof"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "full_row_obstruction_ change"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Proposition ",
+            [
+             "a",
+             "20",
+             "#prop:mirrors"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Isabelle; written proof"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "two_mirrors"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "The fourteen printed tables"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "integers only, no libraries"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "tables.py"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$\\operatorname{BSR}(6,4)=16$; upper bounds"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "[XQ,Survey]"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "none"
+           ],
+           "ancho": ""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "nota",
+       "clase": "tabcolour",
+       "x": [
+        "Colour: grey = nothing."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        [
+         "a",
+         "📄 p. 19 in the PDF",
+         "pdf:19"
+        ],
+        [
+         "a",
+         "⬇ CSV",
+         "data:text/csv;charset=utf-8,%EF%BB%BF%5Ccabeza%7BStatement%7D%2C%5Ccabeza%7BChecked%20by%7D%2C%5Ccabeza%7BFile%20or%20theorem%7D%0D%0A%5Citshape%20continued%20on%20the%20next%20page%2C%2C%0D%0A%22Theorem%20%5Cref%7Bthm%3Alower%7D%2C%20%5CBSR%286%2C6%29%5Cge26%22%2C%5CcIsa%20Isabelle%2Csix_by_six_needs_%5Callowbreak%2026_squares%0D%0A%22Proposition%20%5Cref%7Bprop%3Amarks%7D%2C%20sixteen%20marks%22%2C%5CcIsa%20Isabelle%3B%20written%20proof%3B%20two%20programs%2C%22c4_free_6_6_card_le%2C%5Cnewline%20c4_free_6_6_card_%5Callowbreak%2016_unique%22%0D%0A%22Proposition%20%5Cref%7Bprop%3Aident%7D%2C%20199%20identities%22%2C%5CcIsa%20Isabelle%3B%20a%20second%20checker%20with%20integers%2Cdisplay_with_identity_%5Callowbreak%20shortens%0D%0A%22Theorem%20%5Cref%7Bthm%3Aupper%7D%2C%20%5CzM%286%2C6%29%3D25%22%2C%22%5CcIsa%20Isabelle%3B%20exhaustive%20count%3B%20LRAT%20certificate%2C%20two%20checkers%22%2Csecond_order_%5Callowbreak%20zarankiewicz_6_6%0D%0A%22Theorem%20%5Cref%7Bthm%3Afive%7D%2C%20%5CzM%286%2C5%29%3D21%22%2C%22%5CcInd%20exact%20enumeration%2C%20the%20677%20953%20classes%20and%20the%20nine%20sets%20of%20marks%20by%20two%20programs%2C%20the%20classes%20numbered%201090%2C%2088%20and%208013%20by%20one%3B%20numerical%20solutions%20with%20exact%20residuals%20and%20a%20Cholesky%20bound%2C%20each%20family%20certified%20by%20one%20program%22%2Cprograms/z65%0D%0ALemma%20%5Cref%7Blem%3Aglue%7D%2C%5CcIsa%20Isabelle%3B%20written%20proof%2Cbilinear_squares_glue_%5Callowbreak%20blocks%0D%0ALemma%20%5Cref%7Blem%3Atwist%7D%2C%5CcIsa%20Isabelle%3B%20written%20proof%2Cbilinear_squares_twisted_%5Callowbreak%20copies%0D%0A%22Theorem%20%5Cref%7Bthm%3Acopies%7D%2C%2021k%22%2C%5CcIsa%20Isabelle%3B%20rank%20modulo%20a%20prime%2Cbilinear_squares_need_%5Callowbreak%2021_times_k%0D%0A%22Theorem%20%5Cref%7Bthm%3Acopies%7D%2C%2026k%22%2C%5CcIsa%20Isabelle%3B%20rank%20modulo%20a%20prime%2Cbilinear_squares_need_%5Callowbreak%2026_times_k%0D%0A%22Proposition%20%5Cref%7Bprop%3Amore%7D%2C%208%5Ctimes5%22%2C%5CcIsa%20Isabelle%2Ceight_by_five_needs_%5Callowbreak%2028_squares%0D%0A%22Proposition%20%5Cref%7Bprop%3Amore%7D%2C%2010%5Ctimes5%22%2C%5CcIsa%20Isabelle%2Cten_by_five_needs_%5Callowbreak%2035_squares%0D%0A%22Proposition%20%5Cref%7Bprop%3Amore%7D%2C%20the%20other%20five%22%2C%5CcIsa%20Isabelle%2C%22seven_by_six_needs_%5Callowbreak%2030_squares%2C%20%5Cdots%2C%5Cnewline%20ten_by_ten_needs_%5Callowbreak%2070_squares%22%0D%0A%22Theorem%20%5Cref%7Bthm%3Astack%7D%2C%20stacking%22%2C%5CcInd%20ranks%20modulo%20a%20prime%3B%20written%20proof%2Ctables.py%0D%0A%22Theorem%20%5Cref%7Bthm%3Abound%7D%2C%20unique%20Gram%20matrix%22%2Cwritten%20proof%2C---%0D%0AProposition%20%5Cref%7Bprop%3Arow%7D%2C%5CcIsa%20Isabelle%3B%20written%20proof%2Cfull_row_obstruction_%5Callowbreak%20change%0D%0AProposition%20%5Cref%7Bprop%3Amirrors%7D%2C%5CcIsa%20Isabelle%3B%20written%20proof%2Ctwo_mirrors%0D%0AThe%20fourteen%20printed%20tables%2C%22%5CcInd%20integers%20only%2C%20no%20libraries%22%2Ctables.py%0D%0A%22%5CBSR%286%2C4%29%3D16%3B%20upper%20bounds%22%2C%22%5CcLit%20%5Ccite%7BXQ%2CSurvey%7D%22%2Cnone%0D%0A"
+        ],
+        "cited in §7 Adding copies without loss · cited in §11 What is checked, and how"
+       ]
+      }
+     ],
+     "id": "tab:checks"
+    }
+   ],
+   "leer": "lm-tables"
+  },
+  {
+   "id": "a0000000065",
+   "num": "",
+   "titulo": "References",
+   "resultados": [],
+   "pagina": 0,
+   "cuerpo": [
+    {
+     "t": "p",
+     "x": [
+      "1"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "G. Blekherman, A. Dunbar, K. Zhou, Pythagoras numbers of biquadratic forms, ",
+      [
+       "a",
+       "arXiv:2612.06574",
+       "https://arxiv.org/abs/2612.06574"
+      ],
+      ", 2026."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "2"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "G. Blekherman, R. Sinn, G. G. Smith, M. Velasco, Sums of squares and quadratic persistence on real projective varieties, J. Eur. Math. Soc. 24 (2022), 925–965, ",
+      [
+       "a",
+       "doi:10.4171/JEMS/1108",
+       "https://doi.org/10.4171/JEMS/1108"
+      ],
+      "; statement numbers as in ",
+      [
+       "a",
+       "arXiv:1902.02754v2",
+       "https://arxiv.org/abs/1902.02754"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "3"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "Y. K. Tan, M. J. H. Heule, M. O. Myreen, cake_lpr: verified propagation redundancy checking in CakeML, TACAS, LNCS 12652, 223–241, 2021, ",
+      [
+       "a",
+       "doi:10.1007/978-3-030-72013-1_12",
+       "https://doi.org/10.1007/978-3-030-72013-1_12"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "4"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "N. Lebedev, Asymptotic equivalence and exact values for second-order Zarankiewicz numbers, ",
+      [
+       "a",
+       "arXiv:2610.05442v1",
+       "https://arxiv.org/abs/2610.05442"
+      ],
+      ", 2026."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "5"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "L. Cruz-Filipe, M. J. H. Heule, W. A. Hunt, M. Kaufmann, P. Schneider-Kamp, Efficient certified RAT verification, CADE 26, LNCS 10395, 220–236, 2017, ",
+      [
+       "a",
+       "doi:10.1007/978-3-319-63046-5_14",
+       "https://doi.org/10.1007/978-3-319-63046-5_14"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "6"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "C. Marín, Every \\(4\\times 4\\) biquadratic sum of squares is a sum of eleven squares, 2026, ",
+      [
+       "a",
+       "doi:10.5281/zenodo.24055900",
+       "https://doi.org/10.5281/zenodo.24055900"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "7"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "C. Marín, Quadratic persistence of Segre varieties and a linear gap between biquadratic SOS rank and Zarankiewicz bounds, 2026, ",
+      [
+       "a",
+       "doi:10.5281/zenodo.24036320",
+       "https://doi.org/10.5281/zenodo.24036320"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "8"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "C. Marín, For \\(m\\ge 2\\), every \\(m\\times 3\\) biquadratic sum of squares is a sum of \\(2m\\) squares, 2026, ",
+      [
+       "a",
+       "doi:10.5281/zenodo.24051362",
+       "https://doi.org/10.5281/zenodo.24051362"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "9"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "C. Ouyang, L. Qi, G. Yu, A second order extended Zarankiewicz number for biquadratic SOS rank, ",
+      [
+       "a",
+       "arXiv:2611.13858v2",
+       "https://arxiv.org/abs/2611.13858"
+      ],
+      ", 2026; later version, ",
+      [
+       "a",
+       "doi:10.5281/zenodo.25717636",
+       "https://doi.org/10.5281/zenodo.25717636"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "10"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "L. Qi, Biquadratic sum-of-squares rank and second-order Zarankiewicz numbers, 20 December 2026, ",
+      [
+       "a",
+       "doi:10.5281/zenodo.25452924",
+       "https://doi.org/10.5281/zenodo.25452924"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "11"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "L. Qi, C. Ouyang, A survey of biquadratic sum-of-squares rank with a detailed account of the boundary method and the exact values at width four and at \\(5\\times 5\\), 27 December 2026, ",
+      [
+       "a",
+       "doi:10.5281/zenodo.25683437",
+       "https://doi.org/10.5281/zenodo.25683437"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "12"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "Y. Xu, L. Qi, Exterior squares, inertia bounds, and the slope \\(8/3\\) of four-column biquadratic sums of squares, ",
+      [
+       "a",
+       "arXiv:2612.34179v1",
+       "https://arxiv.org/abs/2612.34179"
+      ],
+      ", 2026."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "13"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "M. Xi, J. Chang, A twelve-row seed and a one-row extension for five-column recursive-line Zarankiewicz numbers, ",
+      [
+       "a",
+       "arXiv:2609.33191v1",
+       "https://arxiv.org/abs/2609.33191"
+      ],
+      ", 2026."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "14"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "Y. Xu, L. Qi, The Pythagoras number of real \\(5\\times 5\\) biquadratic forms, ",
+      [
+       "a",
+       "arXiv:2612.33151v1",
+       "https://arxiv.org/abs/2612.33151"
+      ],
+      ", 2026."
+     ]
+    }
+   ],
+   "leer": "a0000000085"
+  }
+ ],
+ "pdf": "https://zenodo.org/api/records/25831721/files/fewer_marks.pdf/content",
+ "macros": {},
+ "referencias": [
+  "BDZ",
+  "BSSV",
+  "CakeLpr",
+  "Leb",
+  "Lrat",
+  "Mfour",
+  "Mqp",
+  "Mthree",
+  "OQY",
+  "QiConj",
+  "Survey",
+  "XQ",
+  "XC",
+  "XQfive"
+ ],
+ "grafo": "formal",
+ "modelo": 1,
+ "pdf_md5": "09b060a9350fc8fb0cdb6eeb9342a215"
+}
