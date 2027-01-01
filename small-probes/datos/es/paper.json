@@ -1,0 +1,6374 @@
+{
+ "slug": "small-probes",
+ "titulo": "Los predicados sobre un universo no tienen copia pequeña sin redimensionamiento: sondas pequeñas y códigos lógicos elegidos",
+ "autores": "Carles Marín",
+ "temas": [
+  "Teoría de tipos de Martin-Löf",
+  "Universos y tipos W",
+  "Paradojas de tipo Burali-Forti",
+  "Teorema del punto fijo de Lawvere",
+  "Demostraciones formales en Agda"
+ ],
+ "vistas": [
+  "mapa",
+  "pdf",
+  "grafo",
+  "referee",
+  "completo",
+  "pantallas",
+  "historia",
+  "investigacion"
+ ],
+ "laboratorio": "lab.html?p=small-probes",
+ "secciones": [
+  {
+   "id": "s0",
+   "num": "",
+   "titulo": "Introducción",
+   "resultados": [],
+   "pagina": 0,
+   "cuerpo": [
+    {
+     "t": "plegable",
+     "clase": "set",
+     "x": [
+      "📐 Contexto (copiado del paper, §1)"
+     ],
+     "c": [
+      {
+       "t": "p",
+       "x": [
+        "Sea \\({\\mathcal{U}}\\) un universo y \\({\\mathcal{U}^{+}}\\) su sucesor. Una proposición es un tipo con a lo sumo un elemento, \\({\\Omega _{\\mathcal{U}}}\\) es el tipo de las proposiciones de \\({\\mathcal{U}}\\), y \\({\\mathrm{Pred}_{\\mathcal{U}}}:={\\mathcal{U}}\\to {\\Omega _{\\mathcal{U}}}\\) es el tipo de los predicados sobre el universo. Es un tipo de \\({\\mathcal{U}^{+}}\\)."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "n": 4,
+     "id": "a0000000003",
+     "x": [
+      "Convenciones (§1)."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "Trabajo en la teoría de tipos de Martin-Löf con \\(\\Pi \\), \\(\\Sigma \\), tipos identidad, tipos finitos, tipos W y una jerarquía de universos, tal como la formaliza Agda con ",
+      [
+       "code",
+       "--safe --without-K"
+      ],
+      ". Un camino \\(x=y\\) es un elemento del tipo identidad. Para tipos \\(P,Q\\), \\(P\\leftrightarrow Q\\) es \\((P\\to Q)\\times (Q\\to P)\\), y \\({\\neg \\neg }P\\) es \\((P\\to \\mathbf0)\\to \\mathbf0\\). La extensionalidad pequeña de funciones, \\(\\mathrm{funext}_{\\mathcal{U}}\\), dice que dos funciones dependientes \\(f,g:\\Pi _{a:A}B\\, a\\) con \\(A:{\\mathcal{U}}\\) y \\(B:A\\to {\\mathcal{U}}\\) que coinciden punto a punto son iguales (",
+      [
+       "code",
+       "SmallFE"
+      ],
+      ", ",
+      [
+       "code",
+       "Base.agda"
+      ],
+      "). No se supone ningún otro principio salvo que un enunciado lo nombre."
+     ]
+    }
+   ],
+   "leer": "s0"
+  },
+  {
+   "id": "sec:question",
+   "num": "1",
+   "titulo": "La pregunta",
+   "resultados": [],
+   "pagina": 0,
+   "cuerpo": [
+    {
+     "t": "h",
+     "n": 4,
+     "id": "a0000000004",
+     "x": [
+      "Esta sección no tiene enunciados numerados."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "Sus figuras y tablas están abajo; su texto está en ",
+      [
+       "a",
+       "el paper, p. 2",
+       "pdf:2"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "plegable",
+     "clase": "fig",
+     "x": [
+      "🖼️ Figura 1"
+     ],
+     "c": [
+      {
+       "t": "img",
+       "src": "https://karlesmarin.github.io/blueprints/small-probes/images/es-img-0001.webp",
+       "alt": "Dónde se sitúa la pregunta. Columnas: lo que se supone, de más fuerte a más débil. Filas: el tipo al que se pide una copia en \\({\\mathcal{U}}\\); para \\({\\mathrm{Pred}_{\\mathcal{U}}}\\) las celdas verdes excluyen incluso una copia salvo equivalencia lógica. Las hipótesis de las celdas verdes son las …"
+      },
+      {
+       "t": "p",
+       "x": [
+        "Dónde se sitúa la pregunta. Columnas: lo que se supone, de más fuerte a más débil. Filas: el tipo al que se pide una copia en \\({\\mathcal{U}}\\); para \\({\\mathrm{Pred}_{\\mathcal{U}}}\\) las celdas verdes excluyen incluso una copia salvo equivalencia lógica. Las hipótesis de las celdas verdes son las de la tabla ",
+        [
+         "a",
+         "1",
+         "#tab:hyp"
+        ],
+        "; he comparado esa tabla con los tipos de las declaraciones Agda mediante un guion propio (",
+        [
+         "code",
+         "mapa_hipotesis.py"
+        ],
+        "), que no está entre los ficheros publicados. Las celdas grises se citan con su localización en la sección 6 o aquí."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "plegable",
+     "clase": "fig",
+     "x": [
+      "🖼️ Figura 2"
+     ],
+     "c": [
+      {
+       "t": "img",
+       "src": "https://karlesmarin.github.io/blueprints/small-probes/images/es-img-0002.webp",
+       "alt": "La idea de la demostración. Sobre la base \\({\\mathcal{U}}\\), cada bloque es el rango de un código accesible; el propio \\({\\mathrm{Pred}_{\\mathcal{U}}}\\) es un tipo de \\({\\mathcal{U}^{+}}\\). La columna es \\(\\mathsf{total}\\): apila los rangos agrandados \\({\\mathsf{grow}}(G(\\mathrm{pr}_1\\, a))\\) de to…"
+      },
+      {
+       "t": "p",
+       "x": [
+        "La idea de la demostración. Sobre la base \\({\\mathcal{U}}\\), cada bloque es el rango de un código accesible; el propio \\({\\mathrm{Pred}_{\\mathcal{U}}}\\) es un tipo de \\({\\mathcal{U}^{+}}\\). La columna es \\(\\mathsf{total}\\): apila los rangos agrandados \\({\\mathsf{grow}}(G(\\mathrm{pr}_1\\, a))\\) de todos los códigos accesibles, dibujados como los mismos bloques, y cada rango \\(G(\\mathrm{pr}_1\\, a)\\) está dominado por \\(\\mathsf{total}\\). Es un tipo de \\({\\mathcal{U}}\\), así que tiene un nombre \\(q\\) (bajo \\({\\neg \\neg }\\) en la demostración del Teorema ",
+        [
+         "a",
+         "5",
+         "#thm:diagonal"
+        ],
+        "), y \\(q\\) es accesible (Lema ",
+        [
+         "a",
+         "9",
+         "#lem:bounded"
+        ],
+        "). El rango de \\(q\\) es uno de esos rangos, así que está dominado por \\(\\mathsf{total}\\); por tanto un nombre \\(p\\) de ese rango cumple \\(p\\lhd q\\), lo que la accesibilidad de \\(q\\) prohíbe (Lema ",
+        [
+         "a",
+         "10",
+         "#lem:nodescent"
+        ],
+        "). Las alturas representan rangos y no llevan datos numéricos; el número de códigos y la posición de \\(p\\) y \\(q\\) entre ellos son ilustrativos."
+       ]
+      }
+     ]
+    }
+   ],
+   "leer": "a0000000005"
+  },
+  {
+   "id": "sec:result",
+   "num": "2",
+   "titulo": "El resultado",
+   "resultados": [
+    {
+     "id": "thm:main",
+     "tipo": "theorem",
+     "num": "1",
+     "titulo": "Sin códigos lógicos elegidos",
+     "comprobado": [
+      {
+       "sistema": "agda",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 8,
+     "usa": [
+      "thm:families",
+      "lem:densecover",
+      "cor:nocodes"
+     ],
+     "usado": [
+      "cor:nocopy",
+      "prop:reader",
+      "prop:noreader",
+      "q:3",
+      "q:4"
+     ],
+     "y": 0.7119
+    },
+    {
+     "id": "thm:families",
+     "tipo": "theorem",
+     "num": "2",
+     "titulo": "Dos familias pequeñas",
+     "comprobado": [
+      {
+       "sistema": "agda",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 9,
+     "usa": [
+      "lem:bounded",
+      "lem:nodescent"
+     ],
+     "usado": [
+      "thm:main"
+     ],
+     "y": 0.108
+    },
+    {
+     "id": "cor:nocopy",
+     "tipo": "corollary",
+     "num": "3",
+     "titulo": "Respuesta a la Pregunta 10.5",
+     "comprobado": [
+      {
+       "sistema": "agda",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 9,
+     "usa": [
+      "thm:main"
+     ],
+     "usado": [],
+     "y": 0.3964
+    }
+   ],
+   "pagina": 0,
+   "cuerpo": [],
+   "leer": "a0000000012"
+  },
+  {
+   "id": "sec:precise",
+   "num": "3",
+   "titulo": "La forma precisa",
+   "resultados": [
+    {
+     "id": "def:probes",
+     "tipo": "definition",
+     "num": "4",
+     "titulo": "Sondas, aplastamiento, perfil, nombres",
+     "comprobado": [
+      {
+       "sistema": "agda",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 9,
+     "usa": [],
+     "usado": [
+      "thm:diagonal",
+      "lem:densecover",
+      "thm:matrices"
+     ],
+     "y": 0.8694
+    },
+    {
+     "id": "thm:diagonal",
+     "tipo": "theorem",
+     "num": "5",
+     "titulo": "La matriz no tiene etiquetas",
+     "comprobado": [
+      {
+       "sistema": "agda",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 10,
+     "usa": [
+      "def:probes",
+      "lem:accprop",
+      "lem:bounded",
+      "lem:nodescent"
+     ],
+     "usado": [
+      "cor:nocodes",
+      "thm:matrices",
+      "cor:dns",
+      "q:1"
+     ],
+     "y": 0.7067
+    },
+    {
+     "id": "lem:densecover",
+     "tipo": "lemma",
+     "num": "6",
+     "titulo": "Un decodificador sobreyectivo bajo doble negación da la cobertura",
+     "comprobado": [
+      {
+       "sistema": "agda",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 10,
+     "usa": [
+      "def:probes"
+     ],
+     "usado": [
+      "thm:main",
+      "cor:dns"
+     ],
+     "y": 0.7832
+    },
+    {
+     "id": "cor:nocodes",
+     "tipo": "corollary",
+     "num": "7",
+     "titulo": "Sin códigos de verdad elegidos",
+     "comprobado": [
+      {
+       "sistema": "agda",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 11,
+     "usa": [
+      "thm:diagonal"
+     ],
+     "usado": [
+      "thm:main"
+     ],
+     "y": 0.6322
+    }
+   ],
+   "pagina": 0,
+   "cuerpo": [],
+   "leer": "a0000000020"
+  },
+  {
+   "id": "sec:proof",
+   "num": "4",
+   "titulo": "La demostración",
+   "resultados": [
+    {
+     "id": "lem:accprop",
+     "tipo": "lemma",
+     "num": "8",
+     "titulo": "La accesibilidad es una proposición",
+     "comprobado": [
+      {
+       "sistema": "agda",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 13,
+     "usa": [],
+     "usado": [
+      "thm:diagonal",
+      "prop:noreader",
+      "q:3"
+     ],
+     "y": 0.1018
+    },
+    {
+     "id": "lem:bounded",
+     "tipo": "lemma",
+     "num": "9",
+     "titulo": "Los tipos acotados tienen nombres accesibles",
+     "comprobado": [
+      {
+       "sistema": "agda",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 13,
+     "usa": [],
+     "usado": [
+      "thm:families",
+      "thm:diagonal",
+      "thm:surj",
+      "thm:edges",
+      "prop:noreader"
+     ],
+     "lab": "lab.html?p=small-probes&lab=lem:bounded",
+     "y": 0.5012
+    },
+    {
+     "id": "lem:nodescent",
+     "tipo": "lemma",
+     "num": "10",
+     "titulo": "Sin descenso bajo un rango",
+     "comprobado": [
+      {
+       "sistema": "agda",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 13,
+     "usa": [],
+     "usado": [
+      "thm:families",
+      "thm:diagonal",
+      "thm:surj",
+      "thm:edges",
+      "prop:noreader"
+     ],
+     "y": 0.7124
+    }
+   ],
+   "pagina": 0,
+   "cuerpo": [],
+   "leer": "a0000000029"
+  },
+  {
+   "id": "sec:cover",
+   "num": "5",
+   "titulo": "Coberturas sin elección",
+   "resultados": [
+    {
+     "id": "thm:surj",
+     "tipo": "theorem",
+     "num": "11",
+     "titulo": "Basta un cuantificador pequeño",
+     "comprobado": [
+      {
+       "sistema": "agda",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 15,
+     "usa": [
+      "lem:bounded",
+      "lem:nodescent"
+     ],
+     "usado": [
+      "cor:resizing",
+      "q:1"
+     ],
+     "y": 0.4196
+    },
+    {
+     "id": "cor:resizing",
+     "tipo": "corollary",
+     "num": "12",
+     "titulo": "El redimensionamiento excluye un decodificador sobreyectivo bajo doble negación",
+     "comprobado": [
+      {
+       "sistema": "agda",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 15,
+     "usa": [
+      "thm:surj"
+     ],
+     "usado": [
+      "q:1"
+     ],
+     "y": 0.593
+    },
+    {
+     "id": "thm:matrices",
+     "tipo": "theorem",
+     "num": "13",
+     "titulo": "Bastan matrices realizadas",
+     "comprobado": [
+      {
+       "sistema": "agda",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 15,
+     "usa": [
+      "thm:diagonal"
+     ],
+     "usado": [
+      "thm:effective",
+      "thm:wisc",
+      "q:1"
+     ],
+     "y": 0.69
+    },
+    {
+     "id": "thm:effective",
+     "tipo": "theorem",
+     "num": "14",
+     "titulo": "Nombres efectivos",
+     "comprobado": [
+      {
+       "sistema": "agda",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 16,
+     "usa": [
+      "thm:matrices"
+     ],
+     "usado": [
+      "q:1"
+     ],
+     "y": 0.104
+    },
+    {
+     "id": "thm:wisc",
+     "tipo": "theorem",
+     "num": "15",
+     "titulo": "WISC local",
+     "comprobado": [
+      {
+       "sistema": "agda",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 16,
+     "usa": [
+      "thm:matrices"
+     ],
+     "usado": [
+      "q:1"
+     ],
+     "y": 0.2056
+    },
+    {
+     "id": "thm:edges",
+     "tipo": "theorem",
+     "num": "16",
+     "titulo": "Aristas pequeñas",
+     "comprobado": [
+      {
+       "sistema": "agda",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 16,
+     "usa": [
+      "lem:bounded",
+      "lem:nodescent"
+     ],
+     "usado": [
+      "q:1"
+     ],
+     "y": 0.464
+    },
+    {
+     "id": "cor:dns",
+     "tipo": "corollary",
+     "num": "17",
+     "titulo": "Desplazamiento de la doble negación",
+     "comprobado": [
+      {
+       "sistema": "agda",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 16,
+     "usa": [
+      "thm:diagonal",
+      "lem:densecover"
+     ],
+     "usado": [
+      "q:1"
+     ],
+     "y": 0.675
+    },
+    {
+     "id": "prop:collision",
+     "tipo": "proposition",
+     "num": "18",
+     "titulo": "Colisión diagonal",
+     "comprobado": [
+      {
+       "sistema": "agda",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 17,
+     "usa": [],
+     "usado": [
+      "q:1"
+     ],
+     "y": 0.6505
+    }
+   ],
+   "pagina": 0,
+   "cuerpo": [],
+   "leer": "a0000000042"
+  },
+  {
+   "id": "sec:lawvere",
+   "num": "6",
+   "titulo": "Antecedentes",
+   "resultados": [
+    {
+     "id": "lem:lawvere",
+     "tipo": "lemma",
+     "num": "19",
+     "titulo": "Lawvere relacional, con sección y bajo doble negación",
+     "comprobado": [
+      {
+       "sistema": "agda",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 18,
+     "usa": [],
+     "usado": [
+      "prop:reader",
+      "prop:noreader"
+     ],
+     "lab": "lab.html?p=small-probes&lab=lem:lawvere",
+     "y": 0.5464
+    },
+    {
+     "id": "def:reader",
+     "tipo": "definition",
+     "num": "20",
+     "titulo": "Lector",
+     "comprobado": [
+      {
+       "sistema": "agda",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 18,
+     "usa": [],
+     "usado": [
+      "q:2"
+     ],
+     "y": 0.7648
+    },
+    {
+     "id": "prop:reader",
+     "tipo": "proposition",
+     "num": "21",
+     "titulo": "Con un lector, el Teorema 1 sale de Lawvere relacional",
+     "comprobado": [
+      {
+       "sistema": "agda",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 18,
+     "usa": [
+      "thm:main",
+      "lem:lawvere"
+     ],
+     "usado": [
+      "q:2"
+     ],
+     "y": 0.8291
+    },
+    {
+     "id": "prop:noreader",
+     "tipo": "proposition",
+     "num": "22",
+     "titulo": "Lawvere relacional sin lector, sobre una relación construida con las sondas",
+     "comprobado": [
+      {
+       "sistema": "agda",
+       "alcance": "total"
+      }
+     ],
+     "explicacion": true,
+     "pagina": 19,
+     "usa": [
+      "thm:main",
+      "lem:lawvere"
+     ],
+     "usado": [],
+     "y": 0.2789
+    }
+   ],
+   "pagina": 0,
+   "cuerpo": [],
+   "leer": "a0000000047"
+  },
+  {
+   "id": "sec:checks",
+   "num": "7",
+   "titulo": "Qué se comprueba, y cómo",
+   "resultados": [],
+   "pagina": 0,
+   "cuerpo": [
+    {
+     "t": "h",
+     "n": 4,
+     "id": "a0000000032",
+     "x": [
+      "Esta sección no tiene enunciados numerados."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "Sus figuras y tablas están abajo; su texto está en ",
+      [
+       "a",
+       "el paper, p. 22",
+       "pdf:22"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "nota",
+     "clase": "pie",
+     "x": [
+      "Tabla 2 Qué se comprueba y cómo. Comprobado en Agda 2.6.4.3 (",
+      [
+       "code",
+       "--safe --without-K"
+      ],
+      ", sin postulados, solo módulos incorporados): todos los teoremas, corolarios, lemas y proposiciones numerados. Sin formalizar: la traducción de las declaraciones ",
+      [
+       "code",
+       "data"
+      ],
+      " a tipos W, que supone que los tipos W se eliminan hacia todo universo de la jerarquía, usa \\(\\mathrm{funext}_{\\mathcal{U}}\\) y sustituye el cómputo por definición por caminos (sección 1, Convenciones); y el paso del Corolario ",
+      [
+       "a",
+       "3",
+       "#cor:nocopy"
+      ],
+      " a ",
+      [
+       "code",
+       "Question-10-5"
+      ],
+      " de [ ",
+      [
+       "a",
+       "5",
+       "#TTMoreGroups"
+      ],
+      " ] ."
+     ],
+     "id": "tab:checks"
+    },
+    {
+     "t": "tabla",
+     "c": [
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          [
+           "strong",
+           "Enunciado"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "strong",
+           "Comprobado por"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "strong",
+           "Ficheros"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Teorema ",
+          [
+           "a",
+           "1",
+           "#thm:main"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda, ",
+          [
+           "code",
+           "no-logical-copy"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "Probes.agda"
+          ],
+          ", ",
+          [
+           "code",
+           "comprobar.sh"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Teorema ",
+          [
+           "a",
+           "2",
+           "#thm:families"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda, ",
+          [
+           "code",
+           "Tests.impossible"
+          ],
+          ", ",
+          [
+           "code",
+           "chosen-impossible"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "SmallTests.agda"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Corolario ",
+          [
+           "a",
+           "3",
+           "#cor:nocopy"
+          ],
+          ", magma"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda, ",
+          [
+           "code",
+           "no-small-magma"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "MoreStructures.agda"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Corolario ",
+          [
+           "a",
+           "3",
+           "#cor:nocopy"
+          ],
+          ", retracto y copia"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda, ",
+          [
+           "code",
+           "no-retract"
+          ],
+          " (una ley, \\({\\mathsf{dec}}\\circ {\\mathsf{enc}}\\)), ",
+          [
+           "code",
+           "no-copy"
+          ],
+          " (toma una ",
+          [
+           "code",
+           "Copy"
+          ],
+          ", solo usa \\({\\mathsf{dec}}\\circ {\\mathsf{enc}}\\))"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "ProbeConsequences.agda"
+          ],
+          ", ",
+          [
+           "code",
+           "Base.agda"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Corolario ",
+          [
+           "a",
+           "17",
+           "#cor:dns"
+          ],
+          ", Proposición ",
+          [
+           "a",
+           "18",
+           "#prop:collision"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda, ",
+          [
+           "code",
+           "BooleanMatrix"
+          ],
+          ", ",
+          [
+           "code",
+           "Collision"
+          ],
+          ", ",
+          [
+           "code",
+           "dns-square"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "ProbeConsequences.agda"
+          ],
+          ", ",
+          [
+           "code",
+           "DNSProducts.agda"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Proposición ",
+          [
+           "a",
+           "22",
+           "#prop:noreader"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda, ",
+          [
+           "code",
+           "Bounds"
+          ],
+          ", ",
+          [
+           "code",
+           "via-first"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "RelationalLawvere.agda"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Teorema ",
+          [
+           "a",
+           "5",
+           "#thm:diagonal"
+          ],
+          ", Lemas ",
+          [
+           "a",
+           "6",
+           "#lem:densecover"
+          ],
+          "–",
+          [
+           "a",
+           "10",
+           "#lem:nodescent"
+          ],
+          ", Corolario ",
+          [
+           "a",
+           "7",
+           "#cor:nocodes"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda, ",
+          [
+           "code",
+           "Trees"
+          ],
+          ", ",
+          [
+           "code",
+           "Proof"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "Probes.agda"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Teoremas ",
+          [
+           "a",
+           "11",
+           "#thm:surj"
+          ],
+          "–",
+          [
+           "a",
+           "16",
+           "#thm:edges"
+          ],
+          ", Corolario ",
+          [
+           "a",
+           "12",
+           "#cor:resizing"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "Surjective.agda"
+          ],
+          ", ",
+          [
+           "code",
+           "FromResizing.agda"
+          ],
+          ", ",
+          [
+           "code",
+           "Coverage.agda"
+          ],
+          ", ",
+          [
+           "code",
+           "EffectiveNames.agda"
+          ],
+          ", ",
+          [
+           "code",
+           "LocalWISC.agda"
+          ],
+          ", ",
+          [
+           "code",
+           "EdgeResizing.agda"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Lema ",
+          [
+           "a",
+           "19",
+           "#lem:lawvere"
+          ],
+          ", Proposición ",
+          [
+           "a",
+           "21",
+           "#prop:reader"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "Lawvere.agda"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Retracto \\({\\Omega _{\\mathcal{U}}}\\), conjunto \\({\\mathrm{Pred}_{\\mathcal{U}}}\\) (§1)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda, ",
+          [
+           "code",
+           "omega-retract"
+          ],
+          ", ",
+          [
+           "code",
+           "omega-retract-small"
+          ],
+          ", ",
+          [
+           "code",
+           "pred-is-set"
+          ],
+          ", ",
+          [
+           "code",
+           "pred-set-no-copy"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "PredSet.agda"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Enunciados seleccionados"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda, reescritos enteros"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "Enunciados.agda"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Controles saboteados"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "21 copias saboteadas (axioma K; \\(\\mathrm{funext}_{\\mathcal{U}}\\) quitada de un enunciado reescrito; 19 términos cambiados en demostraciones), todas rechazadas (código 42, localizado, diagnóstico esperado)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "comprobar.sh"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "data"
+          ],
+          " como tipos W"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "argumento escrito"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "ninguno"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Del Corolario ",
+          [
+           "a",
+           "3",
+           "#cor:nocopy"
+          ],
+          " a ",
+          [
+           "code",
+           "Question-10-5"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "argumento escrito (una equivalencia da una ",
+          [
+           "code",
+           "Copy"
+          ],
+          "; la univalencia da \\(\\mathrm{funext}_{\\mathcal{U}}\\))"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "ninguno"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "las obras citadas textualmente en las secciones 1, 3 y 6 y en los apéndices"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "citadas con localización"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "—"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "comprobado en Agda verificador independiente o cálculo exacto demostración escrita, comprobaciones propias literatura"
+         ],
+         "ancho": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "nota",
+     "clase": "tabcolour",
+     "x": [
+      "Color: gris = nada."
+     ]
+    }
+   ],
+   "leer": "a0000000056"
+  },
+  {
+   "id": "sec:open",
+   "num": "8",
+   "titulo": "Preguntas abiertas",
+   "resultados": [
+    {
+     "id": "q:1",
+     "tipo": "question",
+     "num": "1",
+     "titulo": "Un decodificador sobreyectivo solo bajo doble negación",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 24,
+     "usa": [
+      "cor:resizing",
+      "thm:effective",
+      "thm:wisc",
+      "thm:edges",
+      "cor:dns",
+      "prop:collision"
+     ],
+     "usado": [],
+     "sin": [
+      "revisar"
+     ],
+     "y": 0.5456
+    },
+    {
+     "id": "q:2",
+     "tipo": "question",
+     "num": "2",
+     "titulo": "Un lector directo",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 24,
+     "usa": [
+      "def:reader",
+      "prop:reader"
+     ],
+     "usado": [],
+     "sin": [
+      "revisar"
+     ],
+     "y": 0.6602
+    },
+    {
+     "id": "q:3",
+     "tipo": "question",
+     "num": "3",
+     "titulo": "Quitar la extensionalidad pequeña de funciones",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 24,
+     "usa": [
+      "thm:main"
+     ],
+     "usado": [],
+     "sin": [
+      "revisar"
+     ],
+     "y": 0.7256
+    },
+    {
+     "id": "q:4",
+     "tipo": "question",
+     "num": "4",
+     "titulo": "Predicados con valores en proposiciones estables",
+     "comprobado": [],
+     "explicacion": true,
+     "pagina": 24,
+     "usa": [
+      "thm:main"
+     ],
+     "usado": [],
+     "sin": [
+      "revisar"
+     ],
+     "y": 0.7583
+    }
+   ],
+   "pagina": 0,
+   "cuerpo": [],
+   "leer": "a0000000057"
+  },
+  {
+   "id": "app:practice",
+   "num": "A",
+   "titulo": "Qué da el resultado en la práctica, y el patrón diagonal",
+   "resultados": [],
+   "pagina": 0,
+   "cuerpo": [
+    {
+     "t": "h",
+     "n": 4,
+     "id": "a0000000033",
+     "x": [
+      "Esta sección no tiene enunciados numerados."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "Sus figuras y tablas están abajo; su texto está en ",
+      [
+       "a",
+       "el paper, p. 25",
+       "pdf:25"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "tabla",
+     "c": [
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          [
+           "strong",
+           "Principio"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "strong",
+           "Qué da aquí"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "strong",
+           "Dónde"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "\\(\\mathrm{funext}_{\\mathcal{U}}\\)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "la accesibilidad y el aplastamiento son proposiciones; por tanto los Teoremas ",
+          [
+           "a",
+           "1",
+           "#thm:main"
+          ],
+          " y ",
+          [
+           "a",
+           "2",
+           "#thm:families"
+          ],
+          ", el Corolario ",
+          [
+           "a",
+           "3",
+           "#cor:nocopy"
+          ],
+          " y todo resultado numerado salvo las partes (1) y (2) del Lema ",
+          [
+           "a",
+           "19",
+           "#lem:lawvere"
+          ],
+          ", que no usan ninguna extensionalidad, y los Lemas ",
+          [
+           "a",
+           "8",
+           "#lem:accprop"
+          ],
+          "–",
+          [
+           "a",
+           "10",
+           "#lem:nodescent"
+          ],
+          " y el Teorema ",
+          [
+           "a",
+           "16",
+           "#thm:edges"
+          ],
+          ", que solo usan su consecuencia ",
+          [
+           "code",
+           "SubFE"
+          ],
+          " (los Lemas ",
+          [
+           "a",
+           "9",
+           "#lem:bounded"
+          ],
+          " y ",
+          [
+           "a",
+           "10",
+           "#lem:nodescent"
+          ],
+          ", a través del parámetro de ",
+          [
+           "code",
+           "Trees.Argument"
+          ],
+          "); dentro del Corolario ",
+          [
+           "a",
+           "17",
+           "#cor:dns"
+          ],
+          ", el paso de \\(\\mathrm{DNS}_{A\\times A}\\) a \\(\\mathrm{DNS}_A\\) tampoco la usa"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Lema ",
+          [
+           "a",
+           "8",
+           "#lem:accprop"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "extensionalidad proposicional"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "con extensionalidad de funciones para predicados, las leyes de monoide de \\(\\wedge \\) sobre \\({\\mathrm{Pred}_{\\mathcal{U}}}\\); con extensionalidad de funciones en \\({\\mathcal{U}}\\) y en \\({\\mathcal{U}^{+}}\\), que \\({\\mathrm{Pred}_{\\mathcal{U}}}\\) es un conjunto, demostrado en [ ",
+          [
+           "a",
+           "16",
+           "#TTBuraliForti",
+           "líneas 837–842"
+          ],
+          " , líneas 837–842 ] y vuelto a demostrar en ",
+          [
+           "code",
+           "PredSet.agda"
+          ],
+          ", y por tanto que \\({\\mathrm{Pred}_{\\mathcal{U}}}\\) es un conjunto en \\({\\mathcal{U}^{+}}\\) sin copia en \\({\\mathcal{U}}\\); ningún resultado numerado la usa"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Secciones 1 y 2"
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "redimensionamiento proposicional \\({\\mathcal{U}^{+}}\\to {\\mathcal{U}}\\)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "con extensionalidad de funciones de \\({\\mathcal{U}^{+}}\\) en \\({\\mathcal{U}}\\), el cuantificador pequeño, y por tanto ningún decodificador \\({\\neg \\neg }\\)-sobreyectivo; en \\({\\mathcal{U}^{+}}\\), con ",
+          [
+           "code",
+           "Squashing"
+          ],
+          ", aristas pequeñas, y por tanto ningún decodificador \\({\\neg \\neg }\\)-sobreyectivo y ninguna cobertura mera; no hace falta para el Corolario ",
+          [
+           "a",
+           "3",
+           "#cor:nocopy"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Corolario ",
+          [
+           "a",
+           "12",
+           "#cor:resizing"
+          ],
+          ", Teorema ",
+          [
+           "a",
+           "16",
+           "#thm:edges"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      }
+     ],
+     "id": "tab:axioms"
+    },
+    {
+     "t": "nota",
+     "clase": "pie",
+     "x": [
+      "Tabla 3 Qué da cada principio en este artículo. Las entradas son enunciados demostrados arriba o, donde se indica, citados."
+     ]
+    },
+    {
+     "t": "nota",
+     "clase": "tabcolour",
+     "x": [
+      "Color: los colores del propio paper (véase el pie)."
+     ]
+    }
+   ],
+   "leer": "a0000000058"
+  },
+  {
+   "id": "app:defs",
+   "num": "B",
+   "titulo": "Las definiciones y sus correspondientes",
+   "resultados": [],
+   "pagina": 0,
+   "cuerpo": [
+    {
+     "t": "h",
+     "n": 4,
+     "id": "a0000000034",
+     "x": [
+      "Esta sección no tiene enunciados numerados."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "Sus figuras y tablas están abajo; su texto está en ",
+      [
+       "a",
+       "el paper, p. 27",
+       "pdf:27"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "nota",
+     "clase": "pie",
+     "x": [
+      "Tabla 4 Las definiciones centrales, en el texto, en los ficheros Agda y en las fuentes. He comprobado las líneas Agda con un guion propio (",
+      [
+       "code",
+       "cotejar_lineas.py"
+      ],
+      "), que no está entre los ficheros publicados."
+     ],
+     "id": "tab:defs"
+    },
+    {
+     "t": "tabla",
+     "c": [
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          [
+           "strong",
+           "Símbolo"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "strong",
+           "Texto"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "strong",
+           "Agda"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "strong",
+           "Correspondiente, y diferencia"
+          ]
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "\\({\\Omega _{\\mathcal{U}}}\\)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "§1"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda: ",
+          [
+           "code",
+           "Ω"
+          ],
+          " (",
+          [
+           "code",
+           "Base.agda"
+          ],
+          ", línea 128)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "Ω"
+          ],
+          " en ",
+          [
+           "code",
+           "UF.SubtypeClassifier"
+          ],
+          ", línea 20 [ ",
+          [
+           "a",
+           "15",
+           "#TTLib"
+          ],
+          " ] : \\(\\Sigma \\, P:{\\mathcal{U}},\\ \\mathsf{is\\text{-}prop}\\, P\\). La misma definición."
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "\\({\\mathrm{Pred}_{\\mathcal{U}}}\\)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "§1"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda: ",
+          [
+           "code",
+           "Pred"
+          ],
+          " (",
+          [
+           "code",
+           "Base.agda"
+          ],
+          ", línea 131)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "\\({\\mathcal{U}}\\to \\Omega \\, {\\mathcal{U}}\\) en ",
+          [
+           "code",
+           "Question-10-5"
+          ],
+          " [ ",
+          [
+           "a",
+           "5",
+           "#TTMoreGroups",
+           "línea 1550"
+          ],
+          " , línea 1550 ] . El mismo tipo."
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "copia, pequeño"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "§1, ap. A.1"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda: ",
+          [
+           "code",
+           "Copy, Small"
+          ],
+          " (",
+          [
+           "code",
+           "Base.agda"
+          ],
+          ", líneas 89, 97)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "X is V small"
+          ],
+          " \\(:=\\Sigma \\, Y:\\mathcal V,\\ Y\\simeq X\\) en ",
+          [
+           "code",
+           "UF.Size"
+          ],
+          ", línea 64 [ ",
+          [
+           "a",
+           "15",
+           "#TTLib"
+          ],
+          " ] ; [ ",
+          [
+           "a",
+           "4",
+           "#BCDE",
+           "Def. 2.1"
+          ],
+          " , Def. 2.1 ] . Aquí ",
+          [
+           "code",
+           "Copy"
+          ],
+          " es un par de aplicaciones con las dos leyes inversas, una cuasi-inversa, no una equivalencia; cada una da la otra [ ",
+          [
+           "a",
+           "33",
+           "#HoTT",
+           "Chapter 4"
+          ],
+          " , Chapter 4 ] , pero los dos tipos son distintos. ",
+          [
+           "code",
+           "no-copy"
+          ],
+          " solo usa la ley \\({\\mathsf{dec}}\\circ {\\mathsf{enc}}=\\mathrm{id}\\)."
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "\\({\\mathsf{enc}}\\), \\({\\mathsf{dec}}\\)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Thm. ",
+          [
+           "a",
+           "1",
+           "#thm:main"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda: ",
+          [
+           "code",
+           "Copy.enc, Copy.dec"
+          ],
+          " (",
+          [
+           "code",
+           "Base.agda"
+          ],
+          ", líneas 91, 92)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "En el Teorema ",
+          [
+           "a",
+           "1",
+           "#thm:main"
+          ],
+          " son argumentos de ",
+          [
+           "code",
+           "no-logical-copy"
+          ],
+          " (",
+          [
+           "a",
+           "Probes.agda:380",
+           "https://github.com/karlesmarin/formalizations/blob/12a90db2182b12aaf3dab4c4c059070469e28917/Agda/SmallProbes/Probes.agda#L380,"
+          ],
+          ") con una ley solo salvo \\(\\leftrightarrow \\). No encontrado."
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "\\(V\\, X\\)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "§4.1"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda: ",
+          [
+           "code",
+           "Trees.V"
+          ],
+          " (",
+          [
+           "code",
+           "Probes.agda"
+          ],
+          ", línea 27)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "W"
+          ],
+          " en ",
+          [
+           "code",
+           "W.Type"
+          ],
+          ", línea 13 [ ",
+          [
+           "a",
+           "15",
+           "#TTLib"
+          ],
+          " ] , es el tipo W general; ",
+          [
+           "code",
+           "Tree"
+          ],
+          " de [ ",
+          [
+           "a",
+           "10",
+           "#Coquand92",
+           "§ 4"
+          ],
+          " , § 4 ] . Aquí hay un tercer constructor, gate, cuya aridad es un camino de \\(A\\)."
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "\\(D\\, X\\, Y\\)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "§4.1"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda: ",
+          [
+           "code",
+           "Trees.D"
+          ],
+          " (",
+          [
+           "code",
+           "Probes.agda"
+          ],
+          ", línea 94)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "No encontrado."
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "\\({\\mathsf{Acc}}\\), \\({\\mathsf{Acc}}_m\\)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "§4.2, §3"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda: ",
+          [
+           "code",
+           "Trees.Access.Acc"
+          ],
+          " (",
+          [
+           "code",
+           "Probes.agda"
+          ],
+          ", línea 170)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          [
+           "code",
+           "is-accessible"
+          ],
+          " en ",
+          [
+           "code",
+           "Ordinals.Notions"
+          ],
+          ", línea 31 [ ",
+          [
+           "a",
+           "15",
+           "#TTLib"
+          ],
+          " ] : una familia inductiva. Aquí un tipo W crudo con un predicado de encaje, un tipo de \\({\\mathcal{U}}\\), y una proposición por ",
+          [
+           "code",
+           "SubFE"
+          ],
+          " (Lema ",
+          [
+           "a",
+           "8",
+           "#lem:accprop"
+          ],
+          ")."
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "\\(R_m\\)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "§3"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda: ",
+          [
+           "code",
+           "Proof.Rel"
+          ],
+          " (",
+          [
+           "code",
+           "Probes.agda"
+          ],
+          ", línea 295)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "No encontrado."
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "sondas, \\(H\\)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Def. ",
+          [
+           "a",
+           "4",
+           "#def:probes"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda: ",
+          [
+           "code",
+           "Proof.Probe, Proof.H"
+          ],
+          " (",
+          [
+           "code",
+           "Probes.agda"
+          ],
+          ", líneas 287, 291)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "No encontrado; códigos con una función de decodificación en [ ",
+          [
+           "a",
+           "13",
+           "#Dybjer",
+           "§ 2"
+          ],
+          " , § 2 ] (sección 1)."
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "\\({\\mathsf{Sq}}\\)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Def. ",
+          [
+           "a",
+           "4",
+           "#def:probes"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda: ",
+          [
+           "code",
+           "Proof.Squash"
+          ],
+          " (",
+          [
+           "code",
+           "Probes.agda"
+          ],
+          ", línea 302)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "\\(\\| {-}\\| \\) de ",
+          [
+           "code",
+           "UF.PropTrunc"
+          ],
+          ", línea 28 [ ",
+          [
+           "a",
+           "15",
+           "#TTLib"
+          ],
+          " ] , es una truncación supuesta; la codificación impredicativa está en [ ",
+          [
+           "a",
+           "17",
+           "#EscardoTiT",
+           "líneas 236–241"
+          ],
+          " , líneas 236–241 ] ; [ ",
+          [
+           "a",
+           "24",
+           "#KECA",
+           "Thm. 6.4"
+          ],
+          " , Thm. 6.4 ] restringe los objetivos a subproposiciones. Cada factor es la mónada de continuaciones \\(K_R\\) de [ ",
+          [
+           "a",
+           "18",
+           "#EscardoOliva",
+           "p. 1"
+          ],
+          " , p. 1 ] ; el núcleo de [ ",
+          [
+           "a",
+           "8",
+           "#Ciraulo",
+           "(2.3)"
+          ],
+          " , (2.3) ] tiene la misma forma restringida. Aquí los objetivos se restringen a \\({\\mathsf{Acc}}_m\\, p\\), y \\({\\mathsf{Sq}}\\) no es una truncación en general."
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "\\({\\mathsf{Names}}\\)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Def. ",
+          [
+           "a",
+           "4",
+           "#def:probes"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda: ",
+          [
+           "code",
+           "Proof.Names"
+          ],
+          " (",
+          [
+           "code",
+           "Probes.agda"
+          ],
+          ", línea 319)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "No encontrado."
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "Cover"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Def. ",
+          [
+           "a",
+           "4",
+           "#def:probes"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda: ",
+          [
+           "code",
+           "Proof.Cover"
+          ],
+          " (",
+          [
+           "code",
+           "Probes.agda"
+          ],
+          ", línea 323) Agda: ",
+          [
+           "code",
+           "Dense"
+          ],
+          " (",
+          [
+           "code",
+           "Base.agda"
+          ],
+          ", línea 151)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "No encontrado. Cover se sigue de ",
+          [
+           "code",
+           "Dense"
+          ],
+          ", la \\({\\neg \\neg }\\)-sobreyectividad salvo \\(\\leftrightarrow \\) (Lema ",
+          [
+           "a",
+           "6",
+           "#lem:densecover"
+          ],
+          ")."
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "\\(M\\), etiquetas"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Def. ",
+          [
+           "a",
+           "4",
+           "#def:probes"
+          ],
+          ", Teorema ",
+          [
+           "a",
+           "5",
+           "#thm:diagonal"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda: ",
+          [
+           "code",
+           "Proof.M"
+          ],
+          " (",
+          [
+           "code",
+           "Probes.agda"
+          ],
+          ", línea 334) Agda: ",
+          [
+           "code",
+           "Bounds.Labels"
+          ],
+          " (",
+          [
+           "code",
+           "RelationalLawvere.agda"
+          ],
+          ", línea 30)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Las etiquetas son códigos de predicados constantes, como en la demostración de [ ",
+          [
+           "a",
+           "4",
+           "#BCDE",
+           "Prop. 4.17"
+          ],
+          " , Prop. 4.17 ] , donde \\({\\Omega _{\\mathcal{U}}}\\) «embeds in \\({\\mathcal{U}}\\to {\\Omega _{\\mathcal{U}}}\\) as the constant functions»; allí se usan con redimensionamiento, aquí solo salvo \\(\\leftrightarrow \\)."
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "\\(\\mathsf{total}\\)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "§4.3"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda: ",
+          [
+           "code",
+           "Trees.Argument.total"
+          ],
+          " (",
+          [
+           "code",
+           "Probes.agda"
+          ],
+          ", línea 257)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "El árbol \\(b=\\mathrm{sup}(\\mathrm{tree},(\\lambda x)x)\\) de [ ",
+          [
+           "a",
+           "10",
+           "#Coquand92",
+           "§ 4"
+          ],
+          " , § 4 ] ; ",
+          [
+           "code",
+           "Omega"
+          ],
+          " de ",
+          [
+           "code",
+           "BuraliForti.v"
+          ],
+          " [ ",
+          [
+           "a",
+           "28",
+           "#Paradoxes"
+          ],
+          " ] (sección 6)."
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "lector"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Def. ",
+          [
+           "a",
+           "20",
+           "#def:reader"
+          ]
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda: ",
+          [
+           "code",
+           "Reader"
+          ],
+          " (",
+          [
+           "code",
+           "Lawvere.agda"
+          ],
+          ", línea 77)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "El dato \\(T(S\\, X)\\simeq X\\) de [ ",
+          [
+           "a",
+           "4",
+           "#BCDE",
+           "Lemma 3.2"
+          ],
+          " , Lema 3.2 ] ; aquí solo salvo \\(\\leftrightarrow \\), para predicados sobre \\(A\\)."
+         ],
+         "ancho": ""
+        }
+       ]
+      },
+      {
+       "t": "fila",
+       "c": [
+        {
+         "t": "celda",
+         "x": [
+          "nombres elegidos"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Prop. ",
+          [
+           "a",
+           "22",
+           "#prop:noreader"
+          ],
+          "(3)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Agda: ",
+          [
+           "code",
+           "Bounds.Chosen"
+          ],
+          " (",
+          [
+           "code",
+           "RelationalLawvere.agda"
+          ],
+          ", línea 27)"
+         ],
+         "ancho": ""
+        },
+        {
+         "t": "celda",
+         "x": [
+          "Cover (Def. ",
+          [
+           "a",
+           "4",
+           "#def:probes"
+          ],
+          "(5)) sin \\({\\neg \\neg }\\); en el Teorema ",
+          [
+           "a",
+           "1",
+           "#thm:main"
+          ],
+          " los da \\({\\mathsf{enc}}\\) (Prop. ",
+          [
+           "a",
+           "22",
+           "#prop:noreader"
+          ],
+          "(4))."
+         ],
+         "ancho": ""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "leer": "a0000000061"
+  },
+  {
+   "id": "a0000000035",
+   "num": "",
+   "titulo": "Agradecimiento",
+   "resultados": [],
+   "pagina": 0,
+   "cuerpo": [
+    {
+     "t": "h",
+     "n": 4,
+     "id": "a0000000036",
+     "x": [
+      "Esta sección no tiene enunciados numerados."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "Es solo prosa (sin enunciados, figuras ni tablas): léela en el paper (PDF)."
+     ]
+    }
+   ],
+   "leer": "a0000000062"
+  },
+  {
+   "id": "lm-tables",
+   "num": "",
+   "titulo": "📊 Tablas",
+   "resultados": [],
+   "pagina": 0,
+   "cuerpo": [
+    {
+     "t": "nota",
+     "clase": "lm-tintro",
+     "x": [
+      "Todas las tablas del paper, en su orden: pulsa una para desplegarla, con dónde la cita el paper, cómo se comprobaron sus números y sus datos en CSV. La tabla compuesta está a un clic, en su página del PDF."
+     ]
+    },
+    {
+     "t": "plegable",
+     "clase": "extra",
+     "x": [
+      [
+       "strong",
+       "Tabla 1."
+      ],
+      " Hipótesis de los resultados principales. Ningún resultado numerado usa extensionalidad proposicional, univalencia, cocientes ni un principio de elección sin restricciones; WISC local y $\\mathrm{DNS}_A$ aparecen solo como hipótesis enunciadas."
+     ],
+     "c": [
+      {
+       "t": "tabla",
+       "c": [
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Enunciado"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Decodificador"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Hipótesis adicional"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Extensionalidad"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Teorema ",
+            [
+             "a",
+             "1",
+             "#thm:main"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "códigos elegidos"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "ninguno"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\mathrm{funext}_{\\mathcal{U}}$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Teorema ",
+            [
+             "a",
+             "2",
+             "#thm:families"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "códigos en dos familias pequeñas"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "ninguno"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\mathrm{funext}_{\\mathcal{U}}$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Corolario ",
+            [
+             "a",
+             "3",
+             "#cor:nocopy"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "retracción, ${\\mathsf{dec}}({\\mathsf{enc}} F)=F$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "ninguno"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\mathrm{funext}_{\\mathcal{U}}$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Teorema ",
+            [
+             "a",
+             "5",
+             "#thm:diagonal"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Cover en sondas"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "ninguna (refuta las etiquetas en $B$ para $M$)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\mathrm{funext}_{\\mathcal{U}}$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Teorema ",
+            [
+             "a",
+             "11",
+             "#thm:surj"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "${\\neg\\neg}$-sobreyectivo"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "cuantificador pequeño sobre ${\\mathcal{U}}$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\mathrm{funext}_{\\mathcal{U}}$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Corolario ",
+            [
+             "a",
+             "12",
+             "#cor:resizing"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "${\\neg\\neg}$-sobreyectivo"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "redimensionamiento ${\\mathcal{U}^{+}}\\to{\\mathcal{U}}$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "también ${\\mathcal{U}^{+}}\\to{\\mathcal{U}}$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Teorema ",
+            [
+             "a",
+             "13",
+             "#thm:matrices"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "${\\neg\\neg}$-sobreyectivo"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "toda matriz ${\\neg\\neg}$-realizada en $B$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\mathrm{funext}_{\\mathcal{U}}$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Teorema ",
+            [
+             "a",
+             "14",
+             "#thm:effective"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "mero"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "nombres efectivos (${\\neg\\neg}$), ",
+            [
+             "code",
+             "Squashing"
+            ],
+            " en ${\\mathcal{U}^{+}}$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\mathrm{funext}_{\\mathcal{U}}$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Teorema ",
+            [
+             "a",
+             "15",
+             "#thm:wisc"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "mero"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "WISC local en $A\\times A$ (${\\neg\\neg}$), ",
+            [
+             "code",
+             "Squashing"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\mathrm{funext}_{\\mathcal{U}}$"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Teorema ",
+            [
+             "a",
+             "16",
+             "#thm:edges"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "${\\neg\\neg}$-sobreyectivo"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "aristas pequeñas (${\\neg\\neg}$), ",
+            [
+             "code",
+             "Squashing"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "SubFE"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Corolario ",
+            [
+             "a",
+             "17",
+             "#cor:dns"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "${\\neg\\neg}$-sobreyectivo"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\mathrm{DNS}_A$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\mathrm{funext}_{\\mathcal{U}}$"
+           ],
+           "ancho": ""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "nota",
+       "clase": "tabcolour",
+       "x": [
+        "Color: los colores del propio paper (véase el pie)."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        [
+         "a",
+         "📄 p. 17 del PDF",
+         "pdf:17"
+        ],
+        [
+         "a",
+         "⬇ CSV",
+         "data:text/csv;charset=utf-8,%EF%BB%BF%5Ccabeza%7BStatement%7D%2C%5Ccabeza%7BDecoder%7D%2C%5Ccabeza%7BFurther%20hypothesis%7D%2C%5Ccabeza%7BExtensionality%7D%0D%0ATheorem%20%5Cref%7Bthm%3Amain%7D%2Cchosen%20codes%2Cnone%2C%5Cmathrm%7Bfunext%7D_%5CUU%0D%0ATheorem%20%5Cref%7Bthm%3Afamilies%7D%2Ccodes%20on%20two%20small%20families%2Cnone%2C%5Cmathrm%7Bfunext%7D_%5CUU%0D%0ACorollary%20%5Cref%7Bcor%3Anocopy%7D%2C%22retraction%2C%20%5CDec%28%5CEnc%20F%29%3DF%22%2Cnone%2C%5Cmathrm%7Bfunext%7D_%5CUU%0D%0ATheorem%20%5Cref%7Bthm%3Adiagonal%7D%2CCover%20on%20probes%2Cnone%20%28it%20refutes%20labels%20in%20B%20for%20M%29%2C%5Cmathrm%7Bfunext%7D_%5CUU%0D%0ATheorem%20%5Cref%7Bthm%3Asurj%7D%2C%5Cnn-surjective%2Csmall%20quantifier%20over%20%5CUU%2C%5Cmathrm%7Bfunext%7D_%5CUU%0D%0ACorollary%20%5Cref%7Bcor%3Aresizing%7D%2C%5Cnn-surjective%2Cresizing%20%5CUp%5Cto%5CUU%2Calso%20%5CUp%5Cto%5CUU%0D%0ATheorem%20%5Cref%7Bthm%3Amatrices%7D%2C%5Cnn-surjective%2Cevery%20matrix%20%5Cnn-realized%20in%20B%2C%5Cmathrm%7Bfunext%7D_%5CUU%0D%0ATheorem%20%5Cref%7Bthm%3Aeffective%7D%2Cmere%2C%22effective%20names%20%28%5Cnn%29%2C%20squashing%20at%20%5CUp%22%2C%5Cmathrm%7Bfunext%7D_%5CUU%0D%0ATheorem%20%5Cref%7Bthm%3Awisc%7D%2Cmere%2C%22local%20WISC%20at%20A%5Ctimes%20A%20%28%5Cnn%29%2C%20squashings%22%2C%5Cmathrm%7Bfunext%7D_%5CUU%0D%0ATheorem%20%5Cref%7Bthm%3Aedges%7D%2C%5Cnn-surjective%2C%22small%20edges%20%28%5Cnn%29%2C%20squashings%22%2CSubFE%0D%0ACorollary%20%5Cref%7Bcor%3Adns%7D%2C%5Cnn-surjective%2C%5Cmathrm%7BDNS%7D_A%2C%5Cmathrm%7Bfunext%7D_%5CUU%0D%0A"
+        ],
+        "citada en §1 La pregunta"
+       ]
+      }
+     ],
+     "id": "tab:hyp"
+    },
+    {
+     "t": "plegable",
+     "clase": "extra",
+     "x": [
+      [
+       "strong",
+       "Tabla 2."
+      ],
+      " Qué se comprueba y cómo. Comprobado en Agda 2.6.4.3 (",
+      [
+       "code",
+       "--safe --without-K"
+      ],
+      ", sin postulados, solo módulos incorporados): todos los teoremas, corolarios, lemas y proposiciones numerados. Sin formalizar: la traducción de las declaraciones ",
+      [
+       "code",
+       "data"
+      ],
+      " a tipos W, que supone que los tipos W se eliminan hacia todo universo de la jerarquía, usa $\\mathrm{funext}_{\\mathcal{U}}$ y sustituye el cómputo por definición por caminos (sección ",
+      [
+       "a",
+       "1",
+       "#sec:question"
+      ],
+      ", Convenciones); y el paso del Corolario ",
+      [
+       "a",
+       "3",
+       "#cor:nocopy"
+      ],
+      " a ",
+      [
+       "code",
+       "Question-10-5"
+      ],
+      " de [TTMoreGroups]."
+     ],
+     "c": [
+      {
+       "t": "tabla",
+       "c": [
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Enunciado"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Comprobado por"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Ficheros"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Teorema ",
+            [
+             "a",
+             "1",
+             "#thm:main"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Agda, ",
+            [
+             "code",
+             "no-logical-copy"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "Probes.agda"
+            ],
+            ", ",
+            [
+             "code",
+             "comprobar.sh"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Teorema ",
+            [
+             "a",
+             "2",
+             "#thm:families"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Agda, ",
+            [
+             "code",
+             "Tests.impossible"
+            ],
+            ", ",
+            [
+             "code",
+             "chosen-impossible"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "SmallTests.agda"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Corolario ",
+            [
+             "a",
+             "3",
+             "#cor:nocopy"
+            ],
+            ", magma"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Agda, ",
+            [
+             "code",
+             "no-small-magma"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "MoreStructures.agda"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Corolario ",
+            [
+             "a",
+             "3",
+             "#cor:nocopy"
+            ],
+            ", retracto y copia"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Agda, ",
+            [
+             "code",
+             "no-retract"
+            ],
+            " (una ley, ${\\mathsf{dec}}\\circ{\\mathsf{enc}}$), ",
+            [
+             "code",
+             "no-copy"
+            ],
+            " (toma una ",
+            [
+             "code",
+             "Copy"
+            ],
+            ", solo usa ${\\mathsf{dec}}\\circ{\\mathsf{enc}}$)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "ProbeConsequences.agda"
+            ],
+            ", ",
+            [
+             "code",
+             "Base.agda"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Corolario ",
+            [
+             "a",
+             "17",
+             "#cor:dns"
+            ],
+            ", Proposición ",
+            [
+             "a",
+             "18",
+             "#prop:collision"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Agda, ",
+            [
+             "code",
+             "BooleanMatrix"
+            ],
+            ", ",
+            [
+             "code",
+             "Collision"
+            ],
+            ", ",
+            [
+             "code",
+             "dns-square"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "ProbeConsequences.agda"
+            ],
+            ", ",
+            [
+             "code",
+             "DNSProducts.agda"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Proposición ",
+            [
+             "a",
+             "22",
+             "#prop:noreader"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Agda, ",
+            [
+             "code",
+             "Bounds"
+            ],
+            ", ",
+            [
+             "code",
+             "via-first"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "RelationalLawvere.agda"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Teorema ",
+            [
+             "a",
+             "5",
+             "#thm:diagonal"
+            ],
+            ", Lemas ",
+            [
+             "a",
+             "6",
+             "#lem:densecover"
+            ],
+            "–",
+            [
+             "a",
+             "10",
+             "#lem:nodescent"
+            ],
+            ", Corolario ",
+            [
+             "a",
+             "7",
+             "#cor:nocodes"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Agda, ",
+            [
+             "code",
+             "Trees"
+            ],
+            ", ",
+            [
+             "code",
+             "Proof"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "Probes.agda"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Teoremas ",
+            [
+             "a",
+             "11",
+             "#thm:surj"
+            ],
+            "–",
+            [
+             "a",
+             "16",
+             "#thm:edges"
+            ],
+            ", Corolario ",
+            [
+             "a",
+             "12",
+             "#cor:resizing"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Agda"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "Surjective.agda"
+            ],
+            ", ",
+            [
+             "code",
+             "FromResizing.agda"
+            ],
+            ", ",
+            [
+             "code",
+             "Coverage.agda"
+            ],
+            ", ",
+            [
+             "code",
+             "EffectiveNames.agda"
+            ],
+            ", ",
+            [
+             "code",
+             "LocalWISC.agda"
+            ],
+            ", ",
+            [
+             "code",
+             "EdgeResizing.agda"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Lema ",
+            [
+             "a",
+             "19",
+             "#lem:lawvere"
+            ],
+            ", Proposición ",
+            [
+             "a",
+             "21",
+             "#prop:reader"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Agda"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "Lawvere.agda"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Retracto ${\\Omega_{\\mathcal{U}}}$, conjunto ${\\mathrm{Pred}_{\\mathcal{U}}}$ (§",
+            [
+             "a",
+             "1",
+             "#sec:question"
+            ],
+            ")"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Agda, ",
+            [
+             "code",
+             "omega-retract"
+            ],
+            ", ",
+            [
+             "code",
+             "omega-retract-small"
+            ],
+            ", ",
+            [
+             "code",
+             "pred-is-set"
+            ],
+            ", ",
+            [
+             "code",
+             "pred-set-no-copy"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "PredSet.agda"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Enunciados seleccionados"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Agda, reescritos enteros"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "Enunciados.agda"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Controles saboteados"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "21 copias saboteadas (axioma K; $\\mathrm{funext}_{\\mathcal{U}}$ quitada de un enunciado reescrito; 19 términos cambiados en demostraciones), todas rechazadas (código 42, localizado, diagnóstico esperado)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "comprobar.sh"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "data"
+            ],
+            " como tipos W"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "argumento escrito"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "ninguno"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Del Corolario ",
+            [
+             "a",
+             "3",
+             "#cor:nocopy"
+            ],
+            " a ",
+            [
+             "code",
+             "Question-10-5"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "argumento escrito (una equivalencia da una ",
+            [
+             "code",
+             "Copy"
+            ],
+            "; la univalencia da $\\mathrm{funext}_{\\mathcal{U}}$)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "ninguno"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "las obras citadas textualmente en las secciones ",
+            [
+             "a",
+             "1",
+             "#sec:question"
+            ],
+            ", ",
+            [
+             "a",
+             "3",
+             "#sec:precise"
+            ],
+            " y ",
+            [
+             "a",
+             "6",
+             "#sec:lawvere"
+            ],
+            " y en los apéndices"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "citadas con localización"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "—"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "3@p12.6cm@0pt10comprobado en Agda1verificador independiente o cálculo exacto1demostración escrita, comprobaciones propias1literatura"
+           ],
+           "ancho": ""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "nota",
+       "clase": "tabcolour",
+       "x": [
+        "Color: gris = nada."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        [
+         "a",
+         "📄 p. 24 del PDF",
+         "pdf:24"
+        ],
+        [
+         "a",
+         "⬇ CSV",
+         "data:text/csv;charset=utf-8,%EF%BB%BF%5Ccabeza%7BStatement%7D%2C%5Ccabeza%7BChecked%20by%7D%2C%5Ccabeza%7BFiles%7D%0D%0ATheorem%20%5Cref%7Bthm%3Amain%7D%2C%22%5CcIsa%20Agda%2C%20no-logical-copy%22%2C%22Probes.agda%2C%20comprobar.sh%22%0D%0ATheorem%20%5Cref%7Bthm%3Afamilies%7D%2C%22%5CcIsa%20Agda%2C%20Tests.impossible%2C%20chosen-impossible%22%2CSmallTests.agda%0D%0A%22Corollary%20%5Cref%7Bcor%3Anocopy%7D%2C%20magma%22%2C%22%5CcIsa%20Agda%2C%20no-small-magma%22%2CMoreStructures.agda%0D%0A%22Corollary%20%5Cref%7Bcor%3Anocopy%7D%2C%20retract%20and%20copy%22%2C%22%5CcIsa%20Agda%2C%20no-retract%20%28one%20law%2C%20%5CDec%5Ccirc%5CEnc%29%2C%20no-copy%20%28takes%20a%20Copy%2C%20uses%20only%20%5CDec%5Ccirc%5CEnc%29%22%2C%22ProbeConsequences.agda%2C%20Base.agda%22%0D%0A%22Corollary%20%5Cref%7Bcor%3Adns%7D%2C%20Proposition%20%5Cref%7Bprop%3Acollision%7D%22%2C%22%5CcIsa%20Agda%2C%20BooleanMatrix%2C%20Collision%2C%20dns-square%22%2C%22ProbeConsequences.agda%2C%20DNSProducts.agda%22%0D%0AProposition%20%5Cref%7Bprop%3Anoreader%7D%2C%22%5CcIsa%20Agda%2C%20Bounds%2C%20via-first%22%2CRelationalLawvere.agda%0D%0A%22Theorem%20%5Cref%7Bthm%3Adiagonal%7D%2C%20Lemmas%20%5Cref%7Blem%3Adensecover%7D--%5Cref%7Blem%3Anodescent%7D%2C%20Corollary%20%5Cref%7Bcor%3Anocodes%7D%22%2C%22%5CcIsa%20Agda%2C%20Trees%2C%20Proof%22%2CProbes.agda%0D%0A%22Theorems%20%5Cref%7Bthm%3Asurj%7D--%5Cref%7Bthm%3Aedges%7D%2C%20Corollary%20%5Cref%7Bcor%3Aresizing%7D%22%2C%5CcIsa%20Agda%2C%22Surjective.agda%2C%20FromResizing.agda%2C%20Coverage.agda%2C%20EffectiveNames.agda%2C%20LocalWISC.agda%2C%20EdgeResizing.agda%22%0D%0A%22Lemma%20%5Cref%7Blem%3Alawvere%7D%2C%20Proposition%20%5Cref%7Bprop%3Areader%7D%22%2C%5CcIsa%20Agda%2CLawvere.agda%0D%0A%22%5COm%20retract%2C%20%5CPred%20set%20%28%5CS%5Cref%7Bsec%3Aquestion%7D%29%22%2C%22%5CcIsa%20Agda%2C%20omega-retract%2C%20omega-retract-small%2C%20pred-is-set%2C%20pred-set-no-copy%22%2CPredSet.agda%0D%0ASelected%20statements%2C%22%5CcIsa%20Agda%2C%20restated%20in%20full%22%2CEnunciados.agda%0D%0ASabotage%20controls%2C%22%5CcInd%2021%20sabotaged%20copies%20%28axiom%20K%3B%20%5Cmathrm%7Bfunext%7D_%5CUU%20dropped%20from%20a%20restated%20statement%3B%2019%20changed%20proof%20terms%29%2C%20all%20rejected%20%28code%2042%2C%20located%2C%20expected%20diagnostic%29%22%2Ccomprobar.sh%0D%0Adata%20as%20W-types%2C%5CcOwn%20written%20argument%2Cnone%0D%0AFrom%20Corollary%20%5Cref%7Bcor%3Anocopy%7D%20to%20Question-10-5%2C%5CcOwn%20written%20argument%20%28an%20equivalence%20gives%20a%20Copy%3B%20univalence%20gives%20%5Cmathrm%7Bfunext%7D_%5CUU%29%2Cnone%0D%0A%22the%20works%20quoted%20in%20Sections%20%5Cref%7Bsec%3Aquestion%7D%2C%20%5Cref%7Bsec%3Aprecise%7D%20and%20%5Cref%7Bsec%3Alawvere%7D%20and%20in%20the%20appendices%22%2C%5CcLit%20quoted%20with%20location%2C---%0D%0A%22%5Cmulticolumn%7B3%7D%7B%40%7B%7Dp%7B12.6cm%7D%40%7B%7D%7D%7B%5Craggedright%5Crule%7B0pt%7D%7B10pt%7D%7B%5Cfootnotesize%5Ccolorbox%7Bgreen%2112%7D%7B%5Cstrut%20checked%20in%20Agda%7D%5Chspace%7B1em%7D%5Ccolorbox%7Baccent%2112%7D%7B%5Cstrut%20independent%20checker%20or%20exact%20computation%7D%5Chspace%7B1em%7D%5Ccolorbox%7Borange%2114%7D%7B%5Cstrut%20written%20proof%2C%20own%20checks%7D%5Chspace%7B1em%7D%5Ccolorbox%7Bgray%2112%7D%7B%5Cstrut%20literature%7D%7D%7D%22%0D%0A"
+        ],
+        "citada en §7 Qué se comprueba, y cómo"
+       ]
+      }
+     ],
+     "id": "tab:checks"
+    },
+    {
+     "t": "plegable",
+     "clase": "extra",
+     "x": [
+      [
+       "strong",
+       "Tabla 3."
+      ],
+      " Qué da cada principio en este artículo. Las entradas son enunciados demostrados arriba o, donde se indica, citados."
+     ],
+     "c": [
+      {
+       "t": "tabla",
+       "c": [
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Principio"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Qué da aquí"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Dónde"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$\\mathrm{funext}_{\\mathcal{U}}$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "la accesibilidad y el aplastamiento son proposiciones; por tanto los Teoremas ",
+            [
+             "a",
+             "1",
+             "#thm:main"
+            ],
+            " y ",
+            [
+             "a",
+             "2",
+             "#thm:families"
+            ],
+            ", el Corolario ",
+            [
+             "a",
+             "3",
+             "#cor:nocopy"
+            ],
+            " y todo resultado numerado salvo las partes (1) y (2) del Lema ",
+            [
+             "a",
+             "19",
+             "#lem:lawvere"
+            ],
+            ", que no usan ninguna extensionalidad, y los Lemas ",
+            [
+             "a",
+             "8",
+             "#lem:accprop"
+            ],
+            "–",
+            [
+             "a",
+             "10",
+             "#lem:nodescent"
+            ],
+            " y el Teorema ",
+            [
+             "a",
+             "16",
+             "#thm:edges"
+            ],
+            ", que solo usan su consecuencia ",
+            [
+             "code",
+             "SubFE"
+            ],
+            " (los Lemas ",
+            [
+             "a",
+             "9",
+             "#lem:bounded"
+            ],
+            " y ",
+            [
+             "a",
+             "10",
+             "#lem:nodescent"
+            ],
+            ", a través del parámetro de ",
+            [
+             "code",
+             "Trees.Argument"
+            ],
+            "); dentro del Corolario ",
+            [
+             "a",
+             "17",
+             "#cor:dns"
+            ],
+            ", el paso de $\\mathrm{DNS}_{A\\times A}$ a $\\mathrm{DNS}_A$ tampoco la usa"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Lema ",
+            [
+             "a",
+             "8",
+             "#lem:accprop"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "extensionalidad proposicional"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "con extensionalidad de funciones para predicados, las leyes de monoide de $\\wedge$ sobre ${\\mathrm{Pred}_{\\mathcal{U}}}$; con extensionalidad de funciones en ${\\mathcal{U}}$ y en ${\\mathcal{U}^{+}}$, que ${\\mathrm{Pred}_{\\mathcal{U}}}$ es un conjunto, demostrado en [líneas 837–842]TTBuraliForti y vuelto a demostrar en ",
+            [
+             "code",
+             "PredSet.agda"
+            ],
+            ", y por tanto que ${\\mathrm{Pred}_{\\mathcal{U}}}$ es un conjunto en ${\\mathcal{U}^{+}}$ sin copia en ${\\mathcal{U}}$; ningún resultado numerado la usa"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Secciones ",
+            [
+             "a",
+             "1",
+             "#sec:question"
+            ],
+            " y ",
+            [
+             "a",
+             "2",
+             "#sec:result"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "redimensionamiento proposicional ${\\mathcal{U}^{+}}\\to{\\mathcal{U}}$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "con extensionalidad de funciones de ${\\mathcal{U}^{+}}$ en ${\\mathcal{U}}$, el cuantificador pequeño, y por tanto ningún decodificador ${\\neg\\neg}$-sobreyectivo; en ${\\mathcal{U}^{+}}$, con ",
+            [
+             "code",
+             "Squashing"
+            ],
+            ", aristas pequeñas, y por tanto ningún decodificador ${\\neg\\neg}$-sobreyectivo y ninguna cobertura mera; no hace falta para el Corolario ",
+            [
+             "a",
+             "3",
+             "#cor:nocopy"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Corolario ",
+            [
+             "a",
+             "12",
+             "#cor:resizing"
+            ],
+            ", Teorema ",
+            [
+             "a",
+             "16",
+             "#thm:edges"
+            ]
+           ],
+           "ancho": ""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "nota",
+       "clase": "tabcolour",
+       "x": [
+        "Color: los colores del propio paper (véase el pie)."
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        [
+         "a",
+         "📄 p. 26 del PDF",
+         "pdf:26"
+        ],
+        [
+         "a",
+         "⬇ CSV",
+         "data:text/csv;charset=utf-8,%EF%BB%BF%5Ccabeza%7BPrinciple%7D%2C%5Ccabeza%7BWhat%20it%20gives%20here%7D%2C%5Ccabeza%7BWhere%7D%0D%0A%5Cmathrm%7Bfunext%7D_%5CUU%2C%22accessibility%20and%20the%20squash%20are%20propositions%3B%20hence%20Theorems%20%5Cref%7Bthm%3Amain%7D%20and%20%5Cref%7Bthm%3Afamilies%7D%2C%20Corollary%20%5Cref%7Bcor%3Anocopy%7D%20and%20every%20numbered%20result%20except%20parts%20%281%29%20and%20%282%29%20of%20Lemma%20%5Cref%7Blem%3Alawvere%7D%2C%20which%20use%20no%20extensionality%2C%20and%20Lemmas%20%5Cref%7Blem%3Aaccprop%7D--%5Cref%7Blem%3Anodescent%7D%20and%20Theorem%20%5Cref%7Bthm%3Aedges%7D%2C%20which%20use%20only%20its%20consequence%20SubFE%20%28Lemmas%20%5Cref%7Blem%3Abounded%7D%20and%20%5Cref%7Blem%3Anodescent%7D%20through%20the%20parameter%20of%20Trees.Argument%29%3B%20inside%20Corollary%20%5Cref%7Bcor%3Adns%7D%2C%20the%20step%20from%20%5Cmathrm%7BDNS%7D_%7BA%5Ctimes%20A%7D%20to%20%5Cmathrm%7BDNS%7D_A%20does%20not%20use%20it%20either%22%2CLemma%20%5Cref%7Blem%3Aaccprop%7D%0D%0Apropositional%20extensionality%2C%22with%20function%20extensionality%20for%20predicates%2C%20the%20monoid%20laws%20of%20%5Cwedge%20on%20%5CPred%3B%20with%20function%20extensionality%20at%20%5CUU%20and%20at%20%5CUp%2C%20that%20%5CPred%20is%20a%20set%2C%20proved%20in%20%5Ccite%5Blines%20837--842%5D%7BTTBuraliForti%7D%20and%20reproved%20in%20PredSet.agda%2C%20hence%20that%20%5CPred%20is%20a%20set%20in%20%5CUp%20with%20no%20copy%20in%20%5CUU%3B%20no%20numbered%20result%20uses%20it%22%2CSections%20%5Cref%7Bsec%3Aquestion%7D%20and%20%5Cref%7Bsec%3Aresult%7D%0D%0Apropositional%20resizing%20%5CUp%5Cto%5CUU%2C%22with%20function%20extensionality%20from%20%5CUp%20into%20%5CUU%2C%20the%20small%20quantifier%2C%20hence%20no%20%5Cnn-surjective%20decoder%3B%20at%20%5CUp%2C%20with%20squashings%2C%20small%20edges%2C%20hence%20no%20%5Cnn-surjective%20decoder%20and%20no%20mere%20cover%3B%20not%20needed%20for%20Corollary%20%5Cref%7Bcor%3Anocopy%7D%22%2C%22Corollary%20%5Cref%7Bcor%3Aresizing%7D%2C%20Theorem%20%5Cref%7Bthm%3Aedges%7D%22%0D%0A"
+        ],
+        "citada en §A.1 Consecuencias en la práctica"
+       ]
+      }
+     ],
+     "id": "tab:axioms"
+    },
+    {
+     "t": "plegable",
+     "clase": "extra",
+     "x": [
+      [
+       "strong",
+       "Tabla 4."
+      ],
+      " Las definiciones centrales, en el texto, en los ficheros Agda y en las fuentes. He comprobado las líneas Agda con un guion propio (",
+      [
+       "code",
+       "cotejar_lineas.py"
+      ],
+      "), que no está entre los ficheros publicados."
+     ],
+     "c": [
+      {
+       "t": "tabla",
+       "c": [
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Símbolo"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Texto"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Agda"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Correspondiente, y diferencia"
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "${\\Omega_{\\mathcal{U}}}$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "§",
+            [
+             "a",
+             "1",
+             "#sec:question"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "ΩBase.agda128"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "Ω"
+            ],
+            " en ",
+            [
+             "code",
+             "UF.SubtypeClassifier"
+            ],
+            ", línea 20 [TTLib]: $\\Sigma\\,P:{\\mathcal{U}},\\ \\mathsf{is\\text{-}prop}\\,P$. La misma definición."
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "${\\mathrm{Pred}_{\\mathcal{U}}}$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "§",
+            [
+             "a",
+             "1",
+             "#sec:question"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "PredBase.agda131"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "${\\mathcal{U}}\\to\\Omega\\,{\\mathcal{U}}$ en ",
+            [
+             "code",
+             "Question-10-5"
+            ],
+            " [línea 1550]TTMoreGroups. El mismo tipo."
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "copia, pequeño"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "§",
+            [
+             "a",
+             "1",
+             "#sec:question"
+            ],
+            ", ap. ",
+            [
+             "a",
+             "A.1",
+             "https://karlesmarin.github.io/blueprints/small-probes/pdf.html"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Copy, SmallBase.agda89, 97"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "X is V small"
+            ],
+            " $:=\\Sigma\\,Y:\\mathcal V,\\ Y\\simeq X$ en ",
+            [
+             "code",
+             "UF.Size"
+            ],
+            ", línea 64 [TTLib]; [Def. 2.1]BCDE. Aquí ",
+            [
+             "code",
+             "Copy"
+            ],
+            " es un par de aplicaciones con las dos leyes inversas, una cuasi-inversa, no una equivalencia; cada una da la otra [Chapter 4]HoTT, pero los dos tipos son distintos. ",
+            [
+             "code",
+             "no-copy"
+            ],
+            " solo usa la ley ${\\mathsf{dec}}\\circ{\\mathsf{enc}}=\\mathrm{id}$."
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "${\\mathsf{enc}}$, ${\\mathsf{dec}}$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Thm. ",
+            [
+             "a",
+             "1",
+             "#thm:main"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Copy.enc, Copy.decBase.agda91, 92"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "En el Teorema ",
+            [
+             "a",
+             "1",
+             "#thm:main"
+            ],
+            " son argumentos de ",
+            [
+             "code",
+             "no-logical-copy"
+            ],
+            " (Probes.agda380",
+            [
+             "code",
+             "Probes.agda"
+            ],
+            ":380) con una ley solo salvo $\\leftrightarrow$. No encontrado."
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$V\\,X$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "§",
+            [
+             "a",
+             "4.1",
+             "https://karlesmarin.github.io/blueprints/small-probes/pdf.html"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Trees.VProbes.agda27"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "W"
+            ],
+            " en ",
+            [
+             "code",
+             "W.Type"
+            ],
+            ", línea 13 [TTLib], es el tipo W general; ",
+            [
+             "code",
+             "Tree"
+            ],
+            " de [§4]Coquand92. Aquí hay un tercer constructor, gate, cuya aridad es un camino de $A$."
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$D\\,X\\,Y$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "§",
+            [
+             "a",
+             "4.1",
+             "https://karlesmarin.github.io/blueprints/small-probes/pdf.html"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Trees.DProbes.agda94"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "No encontrado."
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "${\\mathsf{Acc}}$, ${\\mathsf{Acc}}_m$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "§",
+            [
+             "a",
+             "4.2",
+             "https://karlesmarin.github.io/blueprints/small-probes/pdf.html"
+            ],
+            ", §",
+            [
+             "a",
+             "3",
+             "#sec:precise"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Trees.Access.AccProbes.agda170"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            [
+             "code",
+             "is-accessible"
+            ],
+            " en ",
+            [
+             "code",
+             "Ordinals.Notions"
+            ],
+            ", línea 31 [TTLib]: una familia inductiva. Aquí un tipo W crudo con un predicado de encaje, un tipo de ${\\mathcal{U}}$, y una proposición por ",
+            [
+             "code",
+             "SubFE"
+            ],
+            " (Lema ",
+            [
+             "a",
+             "8",
+             "#lem:accprop"
+            ],
+            ")."
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$R_m$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "§",
+            [
+             "a",
+             "3",
+             "#sec:precise"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Proof.RelProbes.agda295"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "No encontrado."
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "sondas, $H$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Def. ",
+            [
+             "a",
+             "4",
+             "#def:probes"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Proof.Probe, Proof.HProbes.agda287, 291"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "No encontrado; códigos con una función de decodificación en [§2]Dybjer (sección ",
+            [
+             "a",
+             "1",
+             "#sec:question"
+            ],
+            ")."
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "${\\mathsf{Sq}}$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Def. ",
+            [
+             "a",
+             "4",
+             "#def:probes"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Proof.SquashProbes.agda302"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "$\\|{-}\\|$ de ",
+            [
+             "code",
+             "UF.PropTrunc"
+            ],
+            ", línea 28 [TTLib], es una truncación supuesta; la codificación impredicativa está en [líneas 236–241]EscardoTiT; [Thm. 6.4]KECA restringe los objetivos a subproposiciones. Cada factor es la mónada de continuaciones $K_R$ de [p. 1]EscardoOliva; el núcleo de [(2.3)]Ciraulo tiene la misma forma restringida. Aquí los objetivos se restringen a ${\\mathsf{Acc}}_m\\,p$, y ${\\mathsf{Sq}}$ no es una truncación en general."
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "${\\mathsf{Names}}$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Def. ",
+            [
+             "a",
+             "4",
+             "#def:probes"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Proof.NamesProbes.agda319"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "No encontrado."
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "Cover"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Def. ",
+            [
+             "a",
+             "4",
+             "#def:probes"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Proof.CoverProbes.agda323 DenseBase.agda151"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "No encontrado. Cover se sigue de ",
+            [
+             "code",
+             "Dense"
+            ],
+            ", la ${\\neg\\neg}$-sobreyectividad salvo $\\leftrightarrow$ (Lema ",
+            [
+             "a",
+             "6",
+             "#lem:densecover"
+            ],
+            ")."
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$M$, etiquetas"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Def. ",
+            [
+             "a",
+             "4",
+             "#def:probes"
+            ],
+            ", Teorema ",
+            [
+             "a",
+             "5",
+             "#thm:diagonal"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Proof.MProbes.agda334 Bounds.LabelsRelationalLawvere.agda30"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Las etiquetas son códigos de predicados constantes, como en la demostración de [Prop. 4.17]BCDE, donde ${\\Omega_{\\mathcal{U}}}$ «embeds in ${\\mathcal{U}}\\to{\\Omega_{\\mathcal{U}}}$ as the constant functions»; allí se usan con redimensionamiento, aquí solo salvo $\\leftrightarrow$."
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "$\\mathsf{total}$"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "§",
+            [
+             "a",
+             "4.3",
+             "https://karlesmarin.github.io/blueprints/small-probes/pdf.html"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Trees.Argument.totalProbes.agda257"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "El árbol $b=\\mathrm{sup}(\\mathrm{tree},(\\lambda x)x)$ de [§4]Coquand92; ",
+            [
+             "code",
+             "Omega"
+            ],
+            " de ",
+            [
+             "code",
+             "BuraliForti.v"
+            ],
+            " [Paradoxes] (sección ",
+            [
+             "a",
+             "6",
+             "#sec:lawvere"
+            ],
+            ")."
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "lector"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Def. ",
+            [
+             "a",
+             "20",
+             "#def:reader"
+            ]
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "ReaderLawvere.agda77"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "El dato $T(S\\,X)\\simeq X$ de [Lema 3.2]BCDE; aquí solo salvo $\\leftrightarrow$, para predicados sobre $A$."
+           ],
+           "ancho": ""
+          }
+         ]
+        },
+        {
+         "t": "fila",
+         "c": [
+          {
+           "t": "celda",
+           "x": [
+            "nombres elegidos"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Prop. ",
+            [
+             "a",
+             "22",
+             "#prop:noreader"
+            ],
+            "(3)"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Bounds.ChosenRelationalLawvere.agda27"
+           ],
+           "ancho": ""
+          },
+          {
+           "t": "celda",
+           "x": [
+            "Cover (Def. ",
+            [
+             "a",
+             "4",
+             "#def:probes"
+            ],
+            "(5)) sin ${\\neg\\neg}$; en el Teorema ",
+            [
+             "a",
+             "1",
+             "#thm:main"
+            ],
+            " los da ${\\mathsf{enc}}$ (Prop. ",
+            [
+             "a",
+             "22",
+             "#prop:noreader"
+            ],
+            "(4))."
+           ],
+           "ancho": ""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "x": [
+        [
+         "a",
+         "📄 p. 28 del PDF",
+         "pdf:28"
+        ],
+        [
+         "a",
+         "⬇ CSV",
+         "data:text/csv;charset=utf-8,%EF%BB%BF%5Ccabeza%7BSymbol%7D%2C%5Ccabeza%7BText%7D%2C%5Ccabeza%7BAgda%7D%2C%22%5Ccabeza%7BCounterpart%2C%20and%20difference%7D%22%0D%0A%5COm%2C%5CS%5Cref%7Bsec%3Aquestion%7D%2C%5Cagda%7B%CE%A9%7D%7BBase.agda%7D%7B128%7D%2C%22%CE%A9%20in%20UF.SubtypeClassifier%2C%20line%2020%20%5Ccite%7BTTLib%7D%3A%20%5CSigma%20P%3A%5CUU%2C%5C%20%5Cmathsf%7Bis%5Ctext%7B-%7Dprop%7D%20P.%20The%20same%20definition.%22%0D%0A%5CPred%2C%5CS%5Cref%7Bsec%3Aquestion%7D%2C%5Cagda%7BPred%7D%7BBase.agda%7D%7B131%7D%2C%5CUU%5Cto%5COmega%20%5CUU%20in%20Question-10-5%20%5Ccite%5Bline%201550%5D%7BTTMoreGroups%7D.%20The%20same%20type.%0D%0A%22copy%2C%20small%22%2C%22%5CS%5Cref%7Bsec%3Aquestion%7D%2C%20App.%20%5Cref%7Bapp%3Auses%7D%22%2C%22%5Cagda%7BCopy%2C%20Small%7D%7BBase.agda%7D%7B89%2C%2097%7D%22%2C%22X%20is%20V%20small%20%3A%3D%5CSigma%20Y%3A%5Cmathcal%20V%2C%5C%20Y%5Csimeq%20X%20in%20UF.Size%2C%20line%2064%20%5Ccite%7BTTLib%7D%3B%20%5Ccite%5BDef.%202.1%5D%7BBCDE%7D.%20Here%20Copy%20is%20a%20pair%20of%20maps%20with%20both%20inverse%20laws%2C%20a%20quasi-inverse%2C%20not%20an%20equivalence%3B%20each%20gives%20the%20other%20%5Ccite%5BChapter%204%5D%7BHoTT%7D%2C%20but%20the%20two%20types%20differ.%20no-copy%20uses%20only%20the%20law%20%5CDec%5Ccirc%5CEnc%3D%5Cmathrm%7Bid%7D.%22%0D%0A%22%5CEnc%2C%20%5CDec%22%2CThm.%20%5Cref%7Bthm%3Amain%7D%2C%22%5Cagda%7BCopy.enc%2C%20Copy.dec%7D%7BBase.agda%7D%7B91%2C%2092%7D%22%2CIn%20Theorem%20%5Cref%7Bthm%3Amain%7D%20they%20are%20arguments%20of%20no-logical-copy%20%28%5Chref%7B%5Cagdaurl%7BProbes.agda%7D%7B380%7D%7D%7BProbes.agda%3A380%7D%29%20with%20a%20law%20up%20to%20%5Cleftrightarrow%20only.%20None%20found.%0D%0AV%20X%2C%5CS%5Cref%7Bsec%3Atrees%7D%2C%5Cagda%7BTrees.V%7D%7BProbes.agda%7D%7B27%7D%2C%22W%20in%20W.Type%2C%20line%2013%20%5Ccite%7BTTLib%7D%2C%20is%20the%20general%20W-type%3B%20Tree%20of%20%5Ccite%5B%5CS4%5D%7BCoquand92%7D.%20Here%20there%20is%20a%20third%20constructor%2C%20%5Ctextsf%7Bgate%7D%2C%20whose%20arity%20is%20a%20path%20in%20A.%22%0D%0AD%20X%20Y%2C%5CS%5Cref%7Bsec%3Atrees%7D%2C%5Cagda%7BTrees.D%7D%7BProbes.agda%7D%7B94%7D%2CNone%20found.%0D%0A%22%5CAcc%2C%20%5CAcc_m%22%2C%22%5CS%5Cref%7Bsec%3Aacc%7D%2C%20%5CS%5Cref%7Bsec%3Aprecise%7D%22%2C%5Cagda%7BTrees.Access.Acc%7D%7BProbes.agda%7D%7B170%7D%2C%22is-accessible%20in%20Ordinals.Notions%2C%20line%2031%20%5Ccite%7BTTLib%7D%3A%20an%20inductive%20family.%20Here%20a%20raw%20W-type%20with%20a%20fit%20predicate%2C%20a%20type%20in%20%5CUU%2C%20and%20a%20proposition%20by%20SubFE%20%28Lemma%20%5Cref%7Blem%3Aaccprop%7D%29.%22%0D%0AR_m%2C%5CS%5Cref%7Bsec%3Aprecise%7D%2C%5Cagda%7BProof.Rel%7D%7BProbes.agda%7D%7B295%7D%2CNone%20found.%0D%0A%22probes%2C%20H%22%2CDef.%20%5Cref%7Bdef%3Aprobes%7D%2C%22%5Cagda%7BProof.Probe%2C%20Proof.H%7D%7BProbes.agda%7D%7B287%2C%20291%7D%22%2CNone%20found%3B%20codes%20with%20a%20decoding%20function%20in%20%5Ccite%5B%5CS2%5D%7BDybjer%7D%20%28Section%20%5Cref%7Bsec%3Aquestion%7D%29.%0D%0A%5CSq%2CDef.%20%5Cref%7Bdef%3Aprobes%7D%2C%5Cagda%7BProof.Squash%7D%7BProbes.agda%7D%7B302%7D%2C%22%5C%7C%7B-%7D%5C%7C%20of%20UF.PropTrunc%2C%20line%2028%20%5Ccite%7BTTLib%7D%2C%20is%20an%20assumed%20truncation%3B%20the%20impredicative%20encoding%20is%20in%20%5Ccite%5Blines%20236--241%5D%7BEscardoTiT%7D%3B%20%5Ccite%5BThm.%206.4%5D%7BKECA%7D%20restricts%20the%20targets%20to%20sub-propositions.%20Each%20factor%20is%20the%20continuation%20monad%20K_R%20of%20%5Ccite%5Bp.%201%5D%7BEscardoOliva%7D%3B%20the%20nucleus%20of%20%5Ccite%5B%282.3%29%5D%7BCiraulo%7D%20has%20the%20same%20restricted%20form.%20Here%20the%20targets%20are%20restricted%20to%20%5CAcc_m%20p%2C%20and%20%5CSq%20is%20not%20a%20truncation%20in%20general.%22%0D%0A%5CNames%2CDef.%20%5Cref%7Bdef%3Aprobes%7D%2C%5Cagda%7BProof.Names%7D%7BProbes.agda%7D%7B319%7D%2CNone%20found.%0D%0ACover%2CDef.%20%5Cref%7Bdef%3Aprobes%7D%2C%5Cagda%7BProof.Cover%7D%7BProbes.agda%7D%7B323%7D%5Cnewline%20%5Cagda%7BDense%7D%7BBase.agda%7D%7B151%7D%2C%22None%20found.%20Cover%20follows%20from%20Dense%2C%20%5Cnn-surjectivity%20up%20to%20%5Cleftrightarrow%20%28Lemma%20%5Cref%7Blem%3Adensecover%7D%29.%22%0D%0A%22M%2C%20labels%22%2C%22Def.%20%5Cref%7Bdef%3Aprobes%7D%2C%20Thm.%20%5Cref%7Bthm%3Adiagonal%7D%22%2C%5Cagda%7BProof.M%7D%7BProbes.agda%7D%7B334%7D%5Cnewline%20%5Cagda%7BBounds.Labels%7D%7BRelationalLawvere.agda%7D%7B30%7D%2C%22The%20labels%20are%20codes%20of%20constant%20predicates%2C%20as%20in%20the%20proof%20of%20%5Ccite%5BProp.%204.17%5D%7BBCDE%7D%2C%20where%20%5COm%20%60%60embeds%20in%20%5CUU%5Cto%5COm%20as%20the%20constant%20functions%27%27%3B%20there%20they%20are%20used%20with%20resizing%2C%20here%20only%20up%20to%20%5Cleftrightarrow.%22%0D%0A%5Cmathsf%7Btotal%7D%2C%5CS%5Cref%7Bsec%3Adiagonal%7D%2C%5Cagda%7BTrees.Argument.total%7D%7BProbes.agda%7D%7B257%7D%2C%22The%20tree%20b%3D%5Cmathrm%7Bsup%7D%28%5Cmathrm%7Btree%7D%2C%28%5Clambda%20x%29x%29%20of%20%5Ccite%5B%5CS4%5D%7BCoquand92%7D%3B%20Omega%20of%20BuraliForti.v%20%5Ccite%7BParadoxes%7D%20%28Section%20%5Cref%7Bsec%3Alawvere%7D%29.%22%0D%0Areader%2CDef.%20%5Cref%7Bdef%3Areader%7D%2C%5Cagda%7BReader%7D%7BLawvere.agda%7D%7B77%7D%2C%22The%20datum%20T%28S%20X%29%5Csimeq%20X%20of%20%5Ccite%5BLemma%203.2%5D%7BBCDE%7D%3B%20here%20only%20up%20to%20%5Cleftrightarrow%2C%20for%20predicates%20on%20A.%22%0D%0Achosen%20names%2CProp.%5C%20%5Cref%7Bprop%3Anoreader%7D%283%29%2C%5Cagda%7BBounds.Chosen%7D%7BRelationalLawvere.agda%7D%7B27%7D%2CCover%20%28Def.%20%5Cref%7Bdef%3Aprobes%7D%285%29%29%20without%20%5Cnn%3B%20given%20by%20%5CEnc%20in%20Theorem%20%5Cref%7Bthm%3Amain%7D%20%28Prop.%20%5Cref%7Bprop%3Anoreader%7D%284%29%29.%0D%0A"
+        ],
+        "citada en §7 Qué se comprueba, y cómo · citada en §B Las definiciones y sus correspondientes"
+       ]
+      }
+     ],
+     "id": "tab:defs"
+    }
+   ],
+   "leer": "lm-tables"
+  },
+  {
+   "id": "a0000000037",
+   "num": "",
+   "titulo": "Referencias",
+   "resultados": [],
+   "pagina": 0,
+   "cuerpo": [
+    {
+     "t": "p",
+     "x": [
+      "1"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "The Agda Team, ",
+      [
+       "em",
+       "Agda"
+      ],
+      ", versión 2.6.4.3, ",
+      [
+       "a",
+       "https://github.com/agda/agda",
+       "https://github.com/agda/agda"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "2"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "F. Bakke, ",
+      [
+       "em",
+       "TypeTopology.DenseMapsProperties"
+      ],
+      ", TypeTopology, 26–28 de marzo de 2025, commit ",
+      [
+       "code",
+       "703b79f441"
+      ],
+      ", ",
+      [
+       "a",
+       "https://github.com/martinescardo/TypeTopology/blob/703b79f4410608b6335cbf9af71f409b1c858500/source/TypeTopology/DenseMapsProperties.lagda",
+       "https://github.com/martinescardo/TypeTopology/blob/703b79f4410608b6335cbf9af71f409b1c858500/source/TypeTopology/DenseMapsProperties.lagda"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "3"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "B. van den Berg e I. Moerdijk, ",
+      [
+       "em",
+       "The axiom of multiple choice and models for constructive set theory"
+      ],
+      ", Journal of Mathematical Logic 14(1) (2014), 1450005, ",
+      [
+       "a",
+       "doi:10.1142/S0219061314500056",
+       "https://doi.org/10.1142/S0219061314500056"
+      ],
+      ", ",
+      [
+       "a",
+       "arXiv:1204.4045v2",
+       "https://arxiv.org/abs/1204.4045v2"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "4"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "M. Bezem, T. Coquand, P. Dybjer y M. H. Escardó, ",
+      [
+       "em",
+       "There are more groups in the next universe"
+      ],
+      ", ",
+      [
+       "a",
+       "arXiv:2612.44753v1",
+       "https://arxiv.org/abs/2612.44753v1"
+      ],
+      ", 2026."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "5"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "M. Bezem, T. Coquand, P. Dybjer y M. H. Escardó, ",
+      [
+       "em",
+       "Groups.MoreGroupsArticle"
+      ],
+      ", TypeTopology, 3 de diciembre de 2026, compañero Agda de [ ",
+      [
+       "a",
+       "4",
+       "#BCDE"
+      ],
+      " ] , commit ",
+      [
+       "code",
+       "6b9192cabd"
+      ],
+      ", ",
+      [
+       "a",
+       "https://github.com/martinescardo/TypeTopology/blob/6b9192cabdc3210982f46ce598b7822e6b2713a5/source/Groups/MoreGroupsArticle.lagda",
+       "https://github.com/martinescardo/TypeTopology/blob/6b9192cabdc3210982f46ce598b7822e6b2713a5/source/Groups/MoreGroupsArticle.lagda"
+      ],
+      ", consultado el 1 de enero de 2027."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "6"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "C. Burali-Forti, ",
+      [
+       "em",
+       "Una questione sui numeri transfiniti"
+      ],
+      ", Rendiconti del Circolo Matematico di Palermo 11 (1897), 154–164, ",
+      [
+       "a",
+       "doi:10.1007/BF03015911",
+       "https://doi.org/10.1007/BF03015911"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "7"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "J. D. Christensen, ",
+      [
+       "em",
+       "Non-accessible localizations"
+      ],
+      ", Journal of Topology 17(2) (2024), e12336, ",
+      [
+       "a",
+       "doi:10.1112/topo.12336",
+       "https://doi.org/10.1112/topo.12336"
+      ],
+      ", ",
+      [
+       "a",
+       "arXiv:2109.06670v3",
+       "https://arxiv.org/abs/2109.06670v3"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "8"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "F. Ciraulo, ",
+      [
+       "em",
+       "Overlap algebras as almost discrete locales"
+      ],
+      ", Logical Methods in Computer Science 19(4) (2023), 21:1–21:12, ",
+      [
+       "a",
+       "doi:10.46298/LMCS-19(4:21)2023",
+       "https://doi.org/10.46298/LMCS-19(4:21)2023"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "9"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "T. Coquand, ",
+      [
+       "em",
+       "An analysis of Girard’s paradox"
+      ],
+      ", en Proceedings of the First Annual IEEE Symposium on Logic in Computer Science (LICS 1986), Cambridge, MA, IEEE Computer Society Press, 1986, 227–236. Las referencias a secciones y páginas son a la versión leída, Rapport de Recherche INRIA RR-0531, mayo de 1986, ",
+      [
+       "a",
+       "https://inria.hal.science/inria-00076023",
+       "https://inria.hal.science/inria-00076023"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "10"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "T. Coquand, ",
+      [
+       "em",
+       "The paradox of trees in type theory"
+      ],
+      ", BIT Numerical Mathematics 32(1) (1992), 10–14, ",
+      [
+       "a",
+       "doi:10.1007/BF01995104",
+       "https://doi.org/10.1007/BF01995104"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "11"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "T. Coquand, ",
+      [
+       "em",
+       "A new paradox in type theory"
+      ],
+      ", en D. Prawitz, B. Skyrms y D. Westersthl (eds.), Logic, Methodology and Philosophy of Science IX (Uppsala, 1991), North-Holland, Studies in Logic and the Foundations of Mathematics 134 (1995), 555–570, ",
+      [
+       "a",
+       "doi:10.1016/S0049-237X(06)80062-5",
+       "https://doi.org/10.1016/S0049-237X(06)80062-5"
+      ],
+      ". Versión del autor del 13 de abril de 1994."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "12"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "T. Coquand, ",
+      [
+       "em",
+       "A variation of Reynolds-Hurkens paradox"
+      ],
+      ", en V. Capretta, R. Krebbers y F. Wiedijk (eds.), Logics and Type Systems in Theory and Practice, Lecture Notes in Computer Science 14560, Springer, 2024, 111–117, ",
+      [
+       "a",
+       "doi:10.1007/978-3-031-61716-4_7",
+       "https://doi.org/10.1007/978-3-031-61716-4_7"
+      ],
+      ". Las referencias a teoremas y páginas son a ",
+      [
+       "a",
+       "arXiv:2308.16726v1",
+       "https://arxiv.org/abs/2308.16726v1"
+      ],
+      ", 2023."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "13"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "P. Dybjer, ",
+      [
+       "em",
+       "A general formulation of simultaneous inductive-recursive definitions in type theory"
+      ],
+      ", Journal of Symbolic Logic 65(2) (2000), 525–549, ",
+      [
+       "a",
+       "doi:10.2307/2586554",
+       "https://doi.org/10.2307/2586554"
+      ],
+      ". Las referencias a secciones y páginas son a la versión del autor del 12 de mayo de 1998, ",
+      [
+       "a",
+       "https://www.cse.chalmers.se/~peterd/papers/Inductive_Recursive.pdf",
+       "https://www.cse.chalmers.se/~peterd/papers/Inductive_Recursive.pdf"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "14"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "M. H. Escardó, ",
+      [
+       "em",
+       "Various.LawvereFPT-Generalized"
+      ],
+      ", TypeTopology, 24–25 de junio de 2026, modificado el 3 de diciembre de 2026, commit ",
+      [
+       "code",
+       "d08a6ed388"
+      ],
+      ", numeración de líneas de ",
+      [
+       "a",
+       "https://github.com/martinescardo/TypeTopology/blob/d08a6ed388e48780fa892a2831b1259540d5405f/source/Various/LawvereFPT-Generalized.lagda",
+       "https://github.com/martinescardo/TypeTopology/blob/d08a6ed388e48780fa892a2831b1259540d5405f/source/Various/LawvereFPT-Generalized.lagda"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "15"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "M. H. Escardó y otros, ",
+      [
+       "em",
+       "TypeTopology"
+      ],
+      ", módulos ",
+      [
+       "code",
+       "UF.SubtypeClassifier"
+      ],
+      ", ",
+      [
+       "code",
+       "UF.Size"
+      ],
+      ", ",
+      [
+       "code",
+       "UF.PropTrunc"
+      ],
+      ", ",
+      [
+       "code",
+       "UF.Retracts-FunExt"
+      ],
+      ", ",
+      [
+       "code",
+       "W.Type"
+      ],
+      ", ",
+      [
+       "code",
+       "Ordinals.Notions"
+      ],
+      " y ",
+      [
+       "code",
+       "Ordinals.InductiveRecursiveCodesInterpretations"
+      ],
+      ", commit ",
+      [
+       "code",
+       "6b9192cabd"
+      ],
+      ", ",
+      [
+       "a",
+       "https://github.com/martinescardo/TypeTopology/tree/6b9192cabdc3210982f46ce598b7822e6b2713a5/source",
+       "https://github.com/martinescardo/TypeTopology/tree/6b9192cabdc3210982f46ce598b7822e6b2713a5/source"
+      ],
+      ", consultado el 1 de enero de 2027."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "16"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "M. H. Escardó, en colaboración con M. Bezem, T. Coquand y P. Dybjer, ",
+      [
+       "em",
+       "Ordinals.BuraliForti"
+      ],
+      ", TypeTopology, 2020–2021, líneas 804–842 añadidas el 26 de diciembre de 2026, commit ",
+      [
+       "code",
+       "05eac737d6"
+      ],
+      ", ",
+      [
+       "a",
+       "https://github.com/martinescardo/TypeTopology/blob/05eac737d6f466c6010448e05d2479d85c9c7ce5/source/Ordinals/BuraliForti.lagda",
+       "https://github.com/martinescardo/TypeTopology/blob/05eac737d6f466c6010448e05d2479d85c9c7ce5/source/Ordinals/BuraliForti.lagda"
+      ],
+      ", consultado el 1 de enero de 2027."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "17"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "M. H. Escardó, ",
+      [
+       "em",
+       "Unsafe.Type-in-Type-False"
+      ],
+      ", TypeTopology, 28 de septiembre y 11 de octubre de 2018, commit ",
+      [
+       "code",
+       "790a770300"
+      ],
+      ", ",
+      [
+       "a",
+       "https://github.com/martinescardo/TypeTopology/blob/790a770300ea889cdca004e47770db929652a0e1/source/Unsafe/Type-in-Type-False.lagda",
+       "https://github.com/martinescardo/TypeTopology/blob/790a770300ea889cdca004e47770db929652a0e1/source/Unsafe/Type-in-Type-False.lagda"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "18"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "M. H. Escardó y P. Oliva, ",
+      [
+       "em",
+       "The Herbrand functional interpretation of the double negation shift"
+      ],
+      ", Journal of Symbolic Logic 82(2) (2017), 590–607, ",
+      [
+       "a",
+       "doi:10.1017/jsl.2017.8",
+       "https://doi.org/10.1017/jsl.2017.8"
+      ],
+      ". Las referencias a páginas son a ",
+      [
+       "a",
+       "arXiv:1410.4353v2",
+       "https://arxiv.org/abs/1410.4353v2"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "19"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "H. Geuvers, ",
+      [
+       "em",
+       "Inconsistency of classical logic in type theory"
+      ],
+      ", nota, noviembre de 2007, ",
+      [
+       "a",
+       "https://www.cs.ru.nl/~herman/PUBS/newnote.pdf",
+       "https://www.cs.ru.nl/~herman/PUBS/newnote.pdf"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "20"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "J.-Y. Girard, ",
+      [
+       "em",
+       "Interprétation fonctionnelle et élimination des coupures de l’arithmétique d’ordre supérieur"
+      ],
+      ", Thèse de doctorat d’État, Université Paris VII, 1972, ",
+      [
+       "a",
+       "https://girard.perso.math.cnrs.fr/These.pdf",
+       "https://girard.perso.math.cnrs.fr/These.pdf"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "21"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "A. J. C. Hurkens, ",
+      [
+       "em",
+       "A simplification of Girard’s paradox"
+      ],
+      ", en Typed Lambda Calculi and Applications (TLCA ’95), Lecture Notes in Computer Science 902, Springer, 1995, 266–278, ",
+      [
+       "a",
+       "doi:10.1007/BFb0014058",
+       "https://doi.org/10.1007/BFb0014058"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "22"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "T. de Jong y M. H. Escardó, ",
+      [
+       "em",
+       "On small types in univalent foundations"
+      ],
+      ", Logical Methods in Computer Science 19(2) (2023), 8:1–8:33, ",
+      [
+       "a",
+       "doi:10.46298/LMCS-19(2:8)2023",
+       "https://doi.org/10.46298/lmcs-19(2:8)2023"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "23"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "T. de Jong, N. Kraus, F. Nordvall Forsberg y C. Xu, ",
+      [
+       "em",
+       "Set-theoretic and type-theoretic ordinals coincide"
+      ],
+      ", en 2023 38th Annual ACM/IEEE Symposium on Logic in Computer Science (LICS), 2023, 1–13, ",
+      [
+       "a",
+       "doi:10.1109/LICS56636.2023.10175762",
+       "https://doi.org/10.1109/LICS56636.2023.10175762"
+      ],
+      "; numeración de ",
+      [
+       "a",
+       "arXiv:2301.10696",
+       "https://arxiv.org/abs/2301.10696"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "24"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "N. Kraus, M. H. Escardó, T. Coquand y T. Altenkirch, ",
+      [
+       "em",
+       "Notions of anonymous existence in Martin-Löf type theory"
+      ],
+      ", Logical Methods in Computer Science 13(1) (2017), 15:1–15:36, ",
+      [
+       "a",
+       "doi:10.23638/LMCS-13(1:15)2017",
+       "https://doi.org/10.23638/LMCS-13(1:15)2017"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "25"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "F. W. Lawvere, ",
+      [
+       "em",
+       "Diagonal arguments and cartesian closed categories"
+      ],
+      ", en Category Theory, Homology Theory and their Applications II, Lecture Notes in Mathematics 92, Springer, 1969, 134–145, ",
+      [
+       "a",
+       "doi:10.1007/BFb0080769",
+       "https://doi.org/10.1007/BFb0080769"
+      ],
+      ". Reimpreso con comentario del autor en Reprints in Theory and Applications of Categories 15 (2006), 1–13, ",
+      [
+       "a",
+       "https://tac.mta.ca/tac/reprints/articles/15/tr15abs.html",
+       "https://tac.mta.ca/tac/reprints/articles/15/tr15abs.html"
+      ],
+      "; numeración de teoremas y secciones de la reimpresión."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "26"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "P. Martin-Löf, ",
+      [
+       "em",
+       "A theory of types"
+      ],
+      ", prepublicación, Stockholm University, 1971. ",
+      [
+       "a",
+       "🔎 find it",
+       "https://scholar.google.com/scholar?q=A+theory+of+types"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "27"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "P. Martin-Löf, ",
+      [
+       "em",
+       "An intuitionistic theory of types: predicative part"
+      ],
+      ", en H. E. Rose y J. C. Shepherdson (eds.), Logic Colloquium ’73, Studies in Logic and the Foundations of Mathematics 80, North-Holland, 1975, 73–118, ",
+      [
+       "a",
+       "doi:10.1016/S0049-237X(08)71945-1",
+       "https://doi.org/10.1016/S0049-237X(08)71945-1"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "28"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      [
+       "em",
+       "paradoxes"
+      ],
+      ", archivo de Rocq, fichero ",
+      [
+       "code",
+       "BuraliForti.v"
+      ],
+      " (Coq V6.3, enero de 1998), commit ",
+      [
+       "code",
+       "994551dd0e"
+      ],
+      ", ",
+      [
+       "a",
+       "https://github.com/rocq-archive/paradoxes/blob/994551dd0e4317ae20f3ae8848a2b841377939e3/BuraliForti.v",
+       "https://github.com/rocq-archive/paradoxes/blob/994551dd0e4317ae20f3ae8848a2b841377939e3/BuraliForti.v"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "29"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "S. Ramesh, ",
+      [
+       "em",
+       "Introspective Theories and Geminal Categories"
+      ],
+      ", PhD thesis, University of California, Berkeley, 2023, ",
+      [
+       "a",
+       "https://escholarship.org/uc/item/3mn0c475",
+       "https://escholarship.org/uc/item/3mn0c475"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "30"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      [
+       "em",
+       "Rocq standard library"
+      ],
+      ", fichero ",
+      [
+       "code",
+       "theories/Logic/Hurkens.v"
+      ],
+      ", commit ",
+      [
+       "code",
+       "f9dc47433a"
+      ],
+      ", ",
+      [
+       "a",
+       "https://github.com/rocq-prover/stdlib/blob/f9dc47433a7829e7430f8769a812b51a330b9953/theories/Logic/Hurkens.v",
+       "https://github.com/rocq-prover/stdlib/blob/f9dc47433a7829e7430f8769a812b51a330b9953/theories/Logic/Hurkens.v"
+      ],
+      ", consultado el 1 de enero de 2027."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "31"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "B. Russell, ",
+      [
+       "em",
+       "Letter to Frege"
+      ],
+      " (16 de junio de 1902), en J. van Heijenoort (ed.), From Frege to Gödel: A Source Book in Mathematical Logic, 1879–1931, Harvard University Press, 1967, 124–125. ",
+      [
+       "a",
+       "🔎 find it",
+       "https://scholar.google.com/scholar?q=Letter+to+Frege"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "32"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "A. Spiwack, ",
+      [
+       "em",
+       "Notes on axiomatising Hurkens’s paradox"
+      ],
+      ", ",
+      [
+       "a",
+       "arXiv:1507.04577",
+       "https://arxiv.org/abs/1507.04577"
+      ],
+      ", 2015."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "33"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "The Univalent Foundations Program, ",
+      [
+       "em",
+       "Homotopy Type Theory: Univalent Foundations of Mathematics"
+      ],
+      ", Institute for Advanced Study, 2013, ",
+      [
+       "a",
+       "https://homotopytypetheory.org/book",
+       "https://homotopytypetheory.org/book"
+      ],
+      ", ",
+      [
+       "a",
+       "arXiv:1308.0729",
+       "https://arxiv.org/abs/1308.0729"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "34"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "V. Voevodsky, ",
+      [
+       "em",
+       "Resizing rules – their use and semantic justification"
+      ],
+      ", transparencias de una charla en TYPES 2011, Bergen, 11 de septiembre de 2011, ",
+      [
+       "a",
+       "https://www.math.ias.edu/vladimir/sites/math.ias.edu.vladimir/files/2011_Bergen.pdf",
+       "https://www.math.ias.edu/vladimir/sites/math.ias.edu.vladimir/files/2011_Bergen.pdf"
+      ],
+      "."
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "35"
+     ]
+    },
+    {
+     "t": "p",
+     "x": [
+      "N. S. Yanofsky, ",
+      [
+       "em",
+       "A universal approach to self-referential paradoxes, incompleteness and fixed points"
+      ],
+      ", Bulletin of Symbolic Logic 9(3) (2003), 362–386, ",
+      [
+       "a",
+       "doi:10.2178/bsl/1058448677",
+       "https://doi.org/10.2178/bsl/1058448677"
+      ],
+      ", ",
+      [
+       "a",
+       "arXiv:math/0305282",
+       "https://arxiv.org/abs/math/0305282"
+      ],
+      "; numeración de teoremas y secciones de la versión de arXiv."
+     ]
+    }
+   ],
+   "leer": "a0000000063"
+  }
+ ],
+ "pdf": "https://zenodo.org/api/records/25868274/files/small_probes_es.pdf/content",
+ "macros": {},
+ "referencias": [
+  "Agda",
+  "Bakke",
+  "vdBM",
+  "BCDE",
+  "TTMoreGroups",
+  "BuraliForti",
+  "Christensen",
+  "Ciraulo",
+  "Coquand86",
+  "Coquand92",
+  "Coquand94",
+  "Coquand23",
+  "Dybjer",
+  "EscardoLFPTG",
+  "TTLib",
+  "TTBuraliForti",
+  "EscardoTiT",
+  "EscardoOliva",
+  "Geuvers",
+  "Girard72",
+  "Hurkens",
+  "dJE",
+  "dJKNX",
+  "KECA",
+  "Lawvere",
+  "MartinLof71",
+  "MartinLof75",
+  "Paradoxes",
+  "Ramesh",
+  "RocqHurkens",
+  "Russell1902",
+  "Spiwack",
+  "HoTT",
+  "Voevodsky11",
+  "Yanofsky"
+ ],
+ "grafo": "formal",
+ "modelo": 1,
+ "pdf_md5": "b426e347c81dc06a51921647cf60e41a"
+}
